@@ -2906,8 +2906,8 @@ function init(){
   setTimeout(function(){try{0}catch(e){}},900);document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';$('b_m').innerHTML=ic('menu',30);$('b_b').innerHTML=ic('back',30);$('q').placeholder=t('search');$('dv').innerHTML=ic('pin',18)+t('dv');
  try{msBoot()}catch(e){}
   $('nv').innerHTML=`<button class="on" onclick="cat='all';draw();scrollTo(0,0)">${ic('home')}<span>${t('nv')[0]}</span></button><button onclick="dr(1)">${ic('grid')}<span>${t('nv')[1]}</span></button><button onclick="openSearch()">${ic('search')}<span>${t('nv')[2]}</span></button><button id="nm" onclick="myStore()">${ic('user')}<span>${L==='ar'?'متجري':'Boutique'}</span><b class="nb" id="nb">${msUnread()||''}</b></button>`;
- $('ft').textContent='© '+new Date().getFullYear()+' SoukDz — سوق ديزاد · v242';draw();save();
- $('dr').innerHTML=`<div class="brand"><img src="data:image/webp;base64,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" alt="SoukDz" width="46" height="46" decoding="async"><div><div class="bn">Souk<b>Dz</b></div><div class="bt">سوق ديزاد · اشترِ · بع · اكتشف · v242</div></div></div><div class="dh"><div class="lg"><button class="${L==='ar'?'on':''}" onclick="setL('ar')">عربية</button><button class="${L==='fr'?'on':''}" onclick="setL('fr')">FR</button></div><button class="x" style="position:static" onclick="dr(0)">${ic('x',20)}</button></div><div class="dpath" id="dpath">${drPath()}</div><div class="dl">${t('cats')}</div>${drCats()}<div class="dl"></div>${t('lbl').map((l,i)=>`<div class="di" onclick="dr(0);page(${i})"><span>${ic(i===3?'chat':'doc',22)}</span>${l}</div>`).join('')}`}
+ $('ft').textContent='© '+new Date().getFullYear()+' SoukDz — سوق ديزاد · v247';draw();save();
+ $('dr').innerHTML=`<div class="brand"><img src="data:image/webp;base64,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" alt="SoukDz" width="46" height="46" decoding="async"><div><div class="bn">Souk<b>Dz</b></div><div class="bt">سوق ديزاد · اشترِ · بع · اكتشف · v247</div></div></div><div class="dh"><div class="lg"><button class="${L==='ar'?'on':''}" onclick="setL('ar')">عربية</button><button class="${L==='fr'?'on':''}" onclick="setL('fr')">FR</button></div><button class="x" style="position:static" onclick="dr(0)">${ic('x',20)}</button></div><div class="dpath" id="dpath">${drPath()}</div><div class="dl">${t('cats')}</div>${drCats()}<div class="dl"></div>${t('lbl').map((l,i)=>`<div class="di" onclick="dr(0);page(${i})"><span>${ic(i===3?'chat':'doc',22)}</span>${l}</div>`).join('')}`}
 var drOpen='';
 function drPath(){
   const A=L==='ar',home=A?'الرئيسية':'Accueil';
@@ -10312,35 +10312,8 @@ document.addEventListener('visibilitychange',gmWake);
 .rxitem small .d{color:#ffb340;font-weight:800}
 /* رسالة أسبق */
 .rxhint{margin:6px 4px 2px;font-size:12px;line-height:1.6;color:#9fb0c3;text-align:center}
-
-/* v243: النقطة الزرقاء حيّة — رمادية عند فقدان الإشارة، وزر العودة إلى موقعي */
-.smk.me.stale .in{background:#8b96a5!important;box-shadow:0 0 0 2px #fff,0 0 0 9px rgba(139,150,165,.28)!important}
-.smk.me.stale .cone{opacity:.3}
-.smk.meacc.stale .in{background:#8b96a51f!important;box-shadow:0 0 0 1px #8b96a566!important}
-.rxzoom .rxre{font-size:18px;line-height:1;padding:0}
-.rxzoom .rxre[hidden]{display:none}
-/* ===== بحث الوجهة: قائمة بأسلوب Google Maps (أيقونة حسب النوع، تمييز المطابق، رقم النتيجة) ===== */
-#rxList{width:100%}
-#rxList .rxrow{display:block;width:100%;min-height:0;padding:0;border:0;background:transparent;font-size:14px;font-weight:400;line-height:1.3}
-#rxList .rxrow:last-of-type{border-bottom:0}
-#rxList .rxitem{display:flex;flex-direction:row;align-items:center;gap:14px;width:100%;min-height:60px;padding:9px 6px;border:0;border-bottom:1px solid #ffffff10;border-radius:0;background:transparent;color:#e8eef5;text-align:start;font-family:inherit;font-size:14px;font-weight:400;line-height:1.3;cursor:pointer}
-#rxList .rxitem:active{background:#ffffff0a}
-#rxList .rxitem i{flex:0 0 40px;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:20px;line-height:1;background:#ff99001a;border-radius:50%;width:40px;height:40px;color:#ff9900}
-#rxList .rxitem i svg{width:20px;height:20px;stroke:#ff9900}
-#rxList .rxitem span{flex:1 1 auto;min-width:0;display:block}
-#rxList .rxitem b{display:block;font-size:15px;line-height:1.4;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#rxList .rxitem small{display:block;font-size:12.5px;line-height:1.4;color:#9fb0c0;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#rxList .rxitem small .d{color:#ffb340;font-weight:800}
-#rxList .rxitem b mark{background:#fde68a;color:#111827;border-radius:4px;padding:0 2px;font-weight:800}
-#rxList .rxitem .rxnum{display:inline-block;min-width:20px;height:20px;line-height:20px;border-radius:10px;background:#f97316;color:#fff;font-size:11px;font-weight:800;text-align:center;vertical-align:middle;margin-inline-start:8px}
-#rxList .rxitem small:empty{display:none}
-#rxList .rxmsg{margin:14px 8px;text-align:center;font-size:13px;line-height:1.7;color:#9fb0c0}
-#rxList .rxdel{flex:0 0 36px;width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:#8d9bab;font-size:15px;cursor:pointer}
-/* دبابيس نتائج البحث المرقّمة على الخريطة */
-.smk.gqp{cursor:pointer}
-.smk.gqp .in{width:28px;height:28px;left:-14px;top:-30px;border-radius:14px 14px 14px 0;background:#f97316;border:2px solid #fff;box-shadow:0 2px 6px #0007;transform:rotate(-45deg);display:flex;align-items:center;justify-content:center}
-.smk.gqp .in b{transform:rotate(45deg);color:#fff;font-size:12px;font-weight:800;font-family:inherit;line-height:1}
 </style>
+
 <script>
 /* ===== v242: نظام الخرائط والموقع النهائي =====
    1) الموقع فوراً: آخر موقع معروف (جلسة/هاتف) ثم ضبط GPS في الخلفية — دون انتظار الخريطة.
@@ -10358,7 +10331,7 @@ function gmRotChanged(){try{gmMaps().forEach(function(el){var M=el._sm;if(!M)ret
 if(typeof GM_ROWS!=='undefined')GM_ROWS.push(['rot','دوران الخريطة (Vector)']);
 
 /* ============================== الموقع الفوري ============================== */
-var GL={last:null,disp:null,cmps:null,pw:0,w:null,err:0,stale:false,lastAt:0,pos:null,subs:[],raf:0,a0:null,dispFix:null,nameAt:0,named:null,naming:0};
+var GL={last:null,cmps:null,pw:0};
 function glLoad(){try{var g=JSON.parse(localStorage.getItem('sd_fix')||'null');return (g&&isFinite(g.lat)&&isFinite(g.lon)&&g.at)?g:null}catch(e){return null}}
 function glSave(p){if(!p)return;try{localStorage.setItem('sd_fix',JSON.stringify(p))}catch(e){}}
 function glHav(a,b){return txHav(a.lat,a.lng!=null?a.lng:a.lon,b.lat,b.lng!=null?b.lng:b.lon)*1000}
@@ -10391,187 +10364,55 @@ setTimeout(glPrewarm,1200);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)glPrewarm()});
 var _wjHome241=wjHome;wjHome=function(){setTimeout(glPrewarm,200);setTimeout(function(){if(GM.state==='idle'&&rxPermState)rxPermState().then(function(st){if(st==='granted'&&typeof GM.load==='function')GM.load().catch(function(){})})},900);return _wjHome241.apply(this,arguments)};
 
-/* =====================================================================
-   تتبّع حيّ موحّد للموقع (Live GPS) — مراقب واحد watchPosition لكل التطبيق
-   • لا يتوقف بعد أول قراءة دقيقة (كان هذا سبب تجمّد النقطة الزرقاء)
-   • فلترة الاهتزاز (قراءة أقل دقة قريبة من السابقة) والقفزات المستحيلة (> 270 كم/س)
-   • حركة ناعمة للنقطة (تنعيم ~1 ثانية) والخريطة تتبعك تلقائياً حتى تحرّكها بيدك
-   • فقدان الإشارة > 15 ث ← «إشارة GPS ضعيفة — آخر موقع منذ N ث» ولا يُعرض الموقع القديم كحالي
-   • توفير البطارية: مراقب واحد، يتوقف حين لا توجد خريطة/صفحة تحتاجه أو حين يكون التطبيق مخفياً
-   ===================================================================== */
-function glSub(f){if(GL.subs.indexOf(f)<0)GL.subs.push(f)}
-function glUnsub(f){var i=GL.subs.indexOf(f);if(i>=0)GL.subs.splice(i,1)}
-function glNotify(ev){var f=GL.fix();for(var i=0;i<GL.subs.length;i++){try{GL.subs[i](f,ev||{})}catch(e){}}}
-GL.fix=function(){var d=GL.disp||GL.last;return d?{lat:d.lat,lon:d.lon,acc:GL.last?GL.last.acc:9999,hdg:GL.last?GL.last.hdg:null,spd:GL.last?GL.last.spd:null,at:GL.lastAt,prov:GL.provFix,stale:GL.stale,err:GL.err}:null};
-/* هل توجد صفحة/خريطة تحتاج الموقع الآن؟ */
-function glVis(el){return !!(el&&el.getClientRects().length)}
-function glNeed(){
-  if(TX.watch==='gl'||TX.loop)return true;
-  if(glVis(document.getElementById('trMap'))||glVis(document.getElementById('txDMap')))return true;
-  var ov=document.getElementById('ov');
-  if(typeof rxOn==='function'&&rxOn()&&ov&&ov.classList.contains('on'))return true;
-  if(glVis(document.getElementById('whFrom')))return true;
-  return false;
-}
-function glStart(){if(GL.w!=null||!navigator.geolocation)return;try{GL.w=navigator.geolocation.watchPosition(glFix,glErr,{enableHighAccuracy:true,maximumAge:1000,timeout:20000})}catch(e){GL.w=null}}
-function glStop(){if(GL.w!=null){try{navigator.geolocation.clearWatch(GL.w)}catch(e){}GL.w=null}if(TX.watch==='gl')TX.watch=null}
-function glSync(force){
-  if(!navigator.geolocation)return;
-  if(GL.w!=null){if(!glNeed())glStop();return}
-  if(document.hidden&&!(TX.loop||TX.watch==='gl'))return;
-  if(force){glStart();return}
-  rxPermState().then(function(st){
-    if(GL.w!=null)return;
-    if(st==='granted')glStart();
-    else if(st==='denied'&&typeof rxOn==='function'&&rxOn()&&(RX.gps==='load'||RX.gps===''||RX.prov)){RX.gps='denied';RX.prov=false;rxStatus();rxFromShow()}
-  });
-}
-/* قراءة فورية إضافية (زر «موقعي» أو فتح الصفحة): لا تنتظر المراقب */
-GL.now=function(cb){if(!navigator.geolocation){cb&&cb(null);return}
-  navigator.geolocation.getCurrentPosition(function(p){glFix(p);cb&&cb(GL.fix())},function(e){glErr(e);cb&&cb(null)},{enableHighAccuracy:true,timeout:12000,maximumAge:0});
-};
-function glFix(pos){
-  var c=pos&&pos.coords;if(!c||!isFinite(c.latitude)||!isFinite(c.longitude))return;
-  if(!gmInDZ(+c.latitude,+c.longitude))return; /* قراءات خارج الجزائر = خطأ */
-  var acc=Math.round(c.accuracy||9999),lat=+c.latitude.toFixed(6),lon=+c.longitude.toFixed(6),L=GL.last,now=Date.now();
-  var hdg=(c.heading!=null&&isFinite(c.heading))?+c.heading:null,spd=(c.speed!=null&&isFinite(c.speed))?+c.speed:null;
-  if(L){
-    var d=glHav({lat:L.lat,lon:L.lon},{lat:lat,lon:lon});
-    var ts=pos.timestamp||c.timestamp||now,dt=Math.max(.5,(ts-(L.ts||L.at))/1000); /* زمن القراءة من GPS نفسه لا من ساعة الاستقبال */
-    if(dt<60&&d/dt>75){return} /* قفزة مستحيلة (> 270 كم/س): تُهمَل */
-    if(acc>L.acc*1.3&&d<Math.max(L.acc*1.5,12)&&now-GL.lastAt<20000){GL.lastAt=now;GL.pos=pos;GL.stale=false;if(GL.err===2||GL.err===3)GL.err=0;return} /* اهتزاز: واقف */
-  }
-  GL.pos=pos;GL.last={lat:lat,lon:lon,acc:acc,at:now,ts:ts,hdg:hdg,spd:spd,name:(L&&L.name)||GEO.name||''};glSave(GL.last);
-  GL.lastAt=now;GL.stale=false;GL.err=0;
-  glApply(lat,lon,acc,hdg,spd,{});
-}
-function glErr(e){
-  var code=e&&e.code;
-  if(code===1){glStop();GL.err=1;if(GL.last)GL.stale=true;if(typeof rxOn==='function'&&rxOn()&&(RX.gps==='load'||RX.gps===''||RX.prov)){RX.gps='denied';RX.prov=false;rxStatus();rxFromShow()}glNotify({err:1});return}
-  GL.err=code||2;
-  if(GL.w!=null&&GL.lastAt&&Date.now()-GL.lastAt>10000&&!GL.stale){GL.stale=true;glNotify({stale:1})}
-}
-/* تطبيق موقع (حيّ أو مؤقت) على حالة التطبيق + تنعيم + إشعار المستهلكين + تسمية المكان */
-function glApply(lat,lon,acc,hdg,spd,o){
-  o=o||{};acc=Math.round(acc||9999);lat=+lat.toFixed(6);lon=+lon.toFixed(6);var now=Date.now();
-  if(o.prov){GL.provFix=true;GL.dispFix={lat:lat,lon:lon};GL.disp={lat:lat,lon:lon}}
-  else{GL.provFix=false}
-  GEO.lat=lat;GEO.lon=lon;GEO.fresh=now;GEO.hdg=(hdg!=null&&isFinite(hdg))?+hdg:null;GEO.spd=(spd!=null&&isFinite(spd))?+spd:null;geoStore();
-  window.GMFIX={pos:GL.pos||{coords:{latitude:lat,longitude:lon,accuracy:acc}},at:now};
-  var anim=!o.prov&&glAnimTo(lat,lon);
-  if(!anim)glNotify({prov:!!o.prov});else glNotify({anim:1,start:1});
-  if(!o.prov)glNameTick(!!o.forceName);
-}
-/* حركة ناعمة: ننزلق من الموقع المعروض إلى الجديد خلال ≤ 1.2 ث (مرة واحدة تقريباً كل ثانية من GPS) */
-function glAnimTo(lat,lon){
-  var f=GL.disp;GL.dispFix={lat:lat,lon:lon};
-  if(!f){GL.disp={lat:lat,lon:lon};return false}
-  var d=glHav(f,{lat:lat,lon:lon});
-  if(d>400||GL.aJump){GL.disp={lat:lat,lon:lon};GL.aJump=false;return false}
-  GL.a0={lat:f.lat,lon:f.lon,t0:performance.now(),dur:Math.min(1200,Math.max(500,d/40*1000))};
-  if(!GL.raf)GL.raf=requestAnimationFrame(glStep);
-  return true;
-}
-function glStep(){
-  var a=GL.a0;if(!a){GL.raf=0;return}
-  var t=Math.min(1,(performance.now()-a.t0)/a.dur),e=1-Math.pow(1-t,2);
-  GL.disp={lat:a.lat+(GL.dispFix.lat-a.lat)*e,lon:a.lon+(GL.dispFix.lon-a.lon)*e};
-  glNotify({anim:1});
-  if(t<1){GL.raf=requestAnimationFrame(glStep)}else{GL.raf=0;GL.a0=null;glNotify({anim:0})}
-}
-/* تسمية المكان: عكس الترميز من الإحداثيات الحالية فقط، مرة كل ≥ 6 ث وعند تغيّر المكان ≥ 80 م؛ النتيجة القديمة تُهمَل إن تحرّكت */
-function glNameTick(force){
-  if(GL.naming)return;var now=Date.now();
-  if(!force&&GL.named&&GEO.lat!=null&&glHav(GL.named,{lat:GEO.lat,lon:GEO.lon})<80)return;
-  if(!force&&now-GL.nameAt<6000)return;
-  GL.naming=1;GL.nameAt=now;var lat=GEO.lat,lon=GEO.lon;
-  var to=setTimeout(function(){GL.naming=0},9000);
-  wjRev(lat,lon,function(n){
-    clearTimeout(to);GL.naming=0;
-    if(GEO.lat==null||glHav({lat:lat,lon:lon},{lat:GEO.lat,lon:GEO.lon})>150)return;
-    GL.named={lat:lat,lon:lon};
-    if(n){GEO.name=n;geoStore();if(GL.last){GL.last.name=n;glSave(GL.last)}}
-    glNotify({name:1});
-  });
-}
-/* نبض: كشف فقدان الإشارة (بلا رسالة خطأ) + تشغيل/إيقاف المراقب حسب الحاجة */
-setInterval(function(){
-  if(GL.w!=null&&GL.lastAt&&Date.now()-GL.lastAt>15000&&!GL.stale){GL.stale=true;glNotify({stale:1})}
-  glSync(false);
-},3000);
-document.addEventListener('visibilitychange',function(){if(document.hidden){if(!(TX.loop||TX.watch==='gl'))glStop()}else{glPrewarm();glSync(false);if(GL.lastAt&&Date.now()-GL.lastAt>15000&&!GL.stale){GL.stale=true;glNotify({stale:1})}}});
-
-/* ---------- الراكب: تحديد الموقع الفوري ثم تتبّع حيّ ---------- */
 var _rxLocate241=rxLocate;
 rxLocate=function(){
   if(RX.step==='destpin'||RX.step==='cars'){var q0=wjMyPoint(),M0=rxM();if(q0&&M0){RX.userView=true;M0.setView(q0.lat,q0.lon,16);M0.onEnd()}else toast('لم يُحدَّد موقعك بعد');return}
   if(RX.step!=='search'&&RX.step!=='pick')return;
   if(!navigator.geolocation){RX.gps='fail';RX.acc=0;RX.prov=false;rxStatus();rxFromShow();return}
-  RX.userView=false;RX.viewKey='';RX.gseq++;RX.hint=null;RX.tapped=1;
-  /* 1) فوراً: آخر موقع معروف (≤ 10 دقائق) كقيمة مؤقتة — تظهر خلال أجزاء من الثانية */
-  if(RX.gps!=='ok'||GL.stale){var c=(GL.last&&Date.now()-GL.last.at<600000)?GL.last:glLoad();if(c&&isFinite(c.lat)&&isFinite(c.lon)){RX.prov=true;glApply(c.lat,c.lon,c.acc,c.hdg,c.spd,{prov:1})}}
-  if(RX.gps!=='ok'){RX.gps='load';rxStatus();rxFromShow()}
-  /* 2) إعادة التموضع فوراً على آخر موقع معروف (بلا انتظار) ثم مراقب مستمر + قراءة جديدة */
-  if(GL.disp&&(RX.step==='search'||RX.step==='pick'))rxDraw();
-  glSync(true);GL.now();
+  rxStopW();var g=++RX.gseq;RX.gps='load';RX.acc=0;RX.prov=false;rxStatus();rxFromShow();
+  var realAcc=null,nFix=0,err=null,netTried=false,named=null;
+  var end=function(){if(g===RX.gseq)rxStopW()};
+  var nameOf=function(p){named=p;var wait=Math.max(0,1100-(Date.now()-_rxLast));
+    setTimeout(function(){if(g!==RX.gseq||named!==p||!rxOn()||RX.step!=='search')return;_rxLast=Date.now();
+      wjRev(p.lat,p.lon,function(n){if(g!==RX.gseq||named!==p||!n||RX.step!=='search')return;RJ.fT=n;GEO.name=n;geoStore();GL.last.name=n;glSave(GL.last);rxFromShow()})},wait)};
+  var apply=function(lat,lon,acc,prov,hdg,spd){
+    if(g!==RX.gseq||!rxOn()||(RX.step!=='pick'&&RX.step!=='search'))return;
+    acc=Math.round(acc||9999);lat=+lat.toFixed(6);lon=+lon.toFixed(6);
+    var moved=(GEO.lat!=null&&RX.gps!=='')?glHav({lat:GEO.lat,lon:GEO.lon},{lat:lat,lon:lon}):1e9;
+    if(prov){if(realAcc!=null)return;if(RX.prov&&RX.gps==='ok'&&acc>=RX.acc&&moved<=Math.max(RX.acc,20))return}
+    else{if(realAcc!=null&&acc>=realAcc&&moved<=Math.max(realAcc,15))return;realAcc=acc;nFix++}
+    RX.acc=acc;RX.prov=!!prov;RX.gps='ok';
+    GEO.lat=lat;GEO.lon=lon;GEO.fresh=Date.now();GEO.hdg=(hdg!=null&&isFinite(hdg))?+hdg:null;GEO.spd=(spd!=null&&isFinite(spd))?+spd:null;geoStore();
+    GL.last={lat:lat,lon:lon,acc:acc,at:Date.now(),hdg:GEO.hdg,spd:GEO.spd,name:GEO.name||''};glSave(GL.last);
+    var p={lat:lat,lon:lon};
+    if(RX.step==='pick'){if(!RX.userView){RX.c=p;RX.z=Math.max(RX.z,17)}rxDraw();rxName()}
+    else{
+      var keep=!!(RJ.fT&&RJ.fC&&glHav(RJ.fC,p)<Math.max(60,acc));
+      rxSet('from',p,keep?RJ.fT:(prov&&GEO.name?GEO.name:rxT('موقعي الحالي','Ma position')));
+      rxFromShow();rnSoon();
+      if(!prov&&!keep)nameOf(p);
+      rxDraw();
+    }
+    rxStatus();
+    if(!prov&&acc<=20&&nFix>=2)end();
+  };
+  /* 1) فوراً: آخر موقع معروف (جلسة الجهاز الحالية أو المحفوظ في الهاتف، أقل من 10 دقائق) */
+  var f=window.GMFIX;
+  if(f&&f.pos&&f.pos.coords&&Date.now()-f.at<120000)apply(f.pos.coords.latitude,f.pos.coords.longitude,f.pos.coords.accuracy,true,f.pos.coords.heading,f.pos.coords.speed);
+  else{var c=(GL.last&&Date.now()-GL.last.at<600000)?GL.last:glLoad();if(c)apply(c.lat,c.lon,c.acc,true,c.hdg,c.spd)}
+  /* 2) قراءة سريعة (الشبكة أو مخزونة عند النظام) إن لم يصل GPS الدقيق بعد */
+  setTimeout(function(){if(g!==RX.gseq||realAcc!=null||!navigator.geolocation)return;
+    navigator.geolocation.getCurrentPosition(function(q){var a=q.coords.accuracy||9999;if(a>2000||(q.timestamp&&Date.now()-q.timestamp>120000))return;apply(q.coords.latitude,q.coords.longitude,a,true,q.coords.heading,q.coords.speed)},function(){},{enableHighAccuracy:false,timeout:6000,maximumAge:90000})},0);
+  /* 3) GPS الدقيق؛ نراقب حتى دقة ≤ 20 م (قراءتان) ثم نتوقف توفيراً للبطارية */
+  _rxW=navigator.geolocation.watchPosition(function(pos){apply(pos.coords.latitude,pos.coords.longitude,pos.coords.accuracy||9999,false,pos.coords.heading,pos.coords.speed)},
+    function(e){if(g!==RX.gseq)return;var code=e&&e.code;err=code||2;
+      if(code===1){rxStopW();if(realAcc==null&&!RX.prov){RX.gps='denied';rxStatus();rxFromShow()}return}
+      if(!netTried&&realAcc==null){netTried=true;navigator.geolocation.getCurrentPosition(function(q){var a=q.coords.accuracy||9999;if(a<=3000)apply(q.coords.latitude,q.coords.longitude,a,true,q.coords.heading,q.coords.speed)},function(){},{enableHighAccuracy:false,timeout:8000,maximumAge:0})}
+    },{enableHighAccuracy:true,timeout:20000,maximumAge:0});
+  _rxWT=setTimeout(function(){rxStopW();if(g!==RX.gseq||!rxOn())return;if(realAcc==null&&!RX.prov){RX.gps=err===1?'denied':'fail'}rxStatus();rxFromShow()},25000);
 };
-/* كتابة الانطلاق يدوياً توقف تحديث خانة الانطلاق فقط (المراقب يبقى للنقطة الزرقاء) */
-var _rxType241=rxType;rxType=function(q){if(RX.tgt==='from')RX.gseq++;RX.hint=null;return _rxType241(q)};
-var _rxMyPos241=rxMyPos;rxMyPos=function(){RX.userView=false;RX.viewKey='';var b=$('rx');if(b)b.classList.remove('typing');glSync(true);return _rxMyPos241.apply(this,arguments)};
-/* مستهلك صفحة الرحلة: يحدّث الانطلاق والخريطة مع كل قراءة */
-function glRx(fix,ev){
-  if(typeof rxOn!=='function'||!rxOn())return;
-  var st=RX.step,p={lat:fix.lat,lon:fix.lon};
-  if(ev.anim){rxMoveMe();if(ev.start){rxStatus();rxFromShow()}return}
-  if(ev.err||ev.stale){rxDraw();rxStatus();rxFromShow();return}
-  if(st==='pick'||st==='destpin'){if(st==='pick'&&!RX.userView&&!ev.name&&!fix.prov){RX.c=p;RX.z=Math.max(RX.z,17);rxDraw();rxName()}else rxDraw();rxStatus();return}
-  if(st==='cars'){rxDraw();rxStatus();return}
-  if(st!=='search')return;
-  if(ev.name){if(RX.gps==='ok'&&RJ.fC&&glHav(RJ.fC,p)<150&&GEO.name){RJ.fT=GEO.name;rxFromShow()}return}
-  if(RX.gps==='manual'){rxDraw();rxStatus();return}
-  var keep=!!(RJ.fT&&RJ.fC&&glHav(RJ.fC,p)<Math.max(60,fix.acc));
-  RX.acc=fix.acc;RX.prov=!!fix.prov;RX.gps='ok';
-  rxSet('from',p,keep?RJ.fT:((fix.prov&&GEO.name)?GEO.name:rxT('موقعي الحالي','Ma position')));
-  rxFromShow();rnSoon();rxDraw();rxStatus();
-}
-glSub(glRx);
-var _closeM241=closeM;closeM=function(){var r=_closeM241.apply(this,arguments);setTimeout(function(){glSync(false)},80);return r};
-/* الحالة النصية: فقدان الإشارة يُعرض بوضوح بدل «تم تحديد مكانك» */
-var _rxStatus241=rxStatus;rxStatus=function(){
-  var r=_rxStatus241.apply(this,arguments);
-  try{var e=$('rxGps');if(e&&RX.step==='search'&&RX.gps==='ok'&&GL.stale&&GL.lastAt){var s=Math.max(1,Math.round((Date.now()-GL.lastAt)/1000));e.className='rxgps weak';e.textContent='⚠ '+rxT('إشارة GPS ضعيفة — آخر موقع منذ ','GPS faible — dernière position il y a ')+s+rxT(' ث. قد لا يكون هذا موقعك الحالي.',' s. Ce n’est peut-être plus votre position.')}}catch(x){}
-  return r;
-};
-var _rxFromShow241=rxFromShow;rxFromShow=function(){
-  var r=_rxFromShow241.apply(this,arguments);
-  try{var e=$('rxFrom');if(e&&RX.step==='search'&&RX.gps==='ok'&&GL.stale&&document.activeElement!==e&&!(RJ.fT||'').match(/آخر موقع|Dernière position/))e.value=((RJ.fT&&RJ.fT!==rxT('موقعي الحالي','Ma position'))?RJ.fT+' · ':'')+rxT('آخر موقع معروف','Dernière position connue')}catch(x){}
-  return r;
-};
-/* صفحة «من أين لتحق؟» الرئيسية: نفس المنظومة */
-var _wjLocate241=wjLocate;wjLocate=function(){
-  if(!navigator.geolocation){RJ.gps='off';wjFromRefresh();return}
-  RJ.gps='load';wjFromRefresh();glSync(true);
-  var c=(GL.last&&Date.now()-GL.last.at<120000)?GL.last:null;
-  if(c&&isFinite(c.lat)){RJ.fC={lat:c.lat,lon:c.lon};RJ.from=geoNear(c.lat,c.lon);RJ.fromGps=RJ.from;RJ.fT=c.name||GEO.name||'';RJ.gps='ok';wjFromRefresh()}
-  GL.now(function(f){if(!f)return;RJ.fC={lat:f.lat,lon:f.lon};RJ.from=geoNear(f.lat,f.lon);RJ.fromGps=RJ.from;RJ.gps='ok';RJ.fT=RJ.fT||GEO.name||'';wjFromRefresh();glNameTick(true)});
-};
-function glHome(fix,ev){
-  if(ev.anim||ev.name||ev.err||ev.stale)return;var w=document.getElementById('whFrom');if(!w||RJ.gps!=='ok'||!RJ.fromGps||RJ.from!==RJ.fromGps)return;
-  RJ.fC={lat:fix.lat,lon:fix.lon};RJ.from=geoNear(fix.lat,fix.lon);RJ.fromGps=RJ.from;wjFromRefresh();
-}
-glSub(glHome);
-/* السائق: نفس المراقب (مراقب واحد فقط) */
-var _txGeoStart241=txGeoStart;txGeoStart=function(){if(!navigator.geolocation)return;if(TX.watch!=null)return;TX.watch='gl';glSync(true);GL.now(function(){})};
-var _txStop241=txStop;txStop=function(){if(TX.watch==='gl'){TX.watch=null}var r=_txStop241.apply(this,arguments);glSync(false);return r};
-function glTx(fix,ev){
-  if(!(TX.loop||TX.watch==='gl')||ev.anim||ev.name)return;
-  if(!fix.prov&&!ev.err&&!ev.stale)txGotPos({coords:{latitude:fix.lat,longitude:fix.lon,accuracy:fix.acc||9999,heading:fix.hdg,speed:fix.spd}});
-  if(GL.stale&&GL.lastAt)TX.gpsErr='إشارة GPS ضعيفة — آخر موقع منذ '+Math.max(1,Math.round((Date.now()-GL.lastAt)/1000))+' ث';
-  else if(/GPS ضعيفة/.test(TX.gpsErr||''))TX.gpsErr='';
-  if(typeof txPaintD==='function')txPaintD();
-}
-glSub(glTx);
-
+/* الكتابة في خانة الانطلاق توقف مراقبة الموقع (وإلا أعادت كتابة مكانك فوق ما كتبت) */
+var _rxType241=rxType;rxType=function(q){if(RX.tgt==='from')rxStopW();RX.hint=null;return _rxType241(q)};
 /* السائق: اتجاه وسرعة من GPS (لدوران الخريطة) */
 var _txGotPos241=txGotPos;txGotPos=function(p){_txGotPos241(p);var c=p&&p.coords;if(!c||!TX.pos)return;TX.pos.hdg=(c.heading!=null&&isFinite(c.heading))?+c.heading:null;TX.pos.spd=(c.speed!=null&&isFinite(c.speed))?+c.speed:null};
 
@@ -10608,9 +10449,6 @@ navUI=function(M,el){
 };
 var _navMode241=navMode;navMode=function(M,el,mode){_navMode241(M,el,mode);if(M.navOn){nhApply(M,el);nhBtn(el)}};
 var _navStop241=navStop;navStop=function(M,el){try{delete NH.st[el.id]}catch(e){}if(M){M.bearing=null;M.setHeading(0)}return _navStop241(M,el)};
-/* خرائط التتبّع: علامة الراكب تتحرك حيّاً مع كل قراءة */
-function glMaps(fix,ev){if(ev.name)return;var el=document.getElementById('trMap');var M=el&&el._sm;if(!M||!M.mk['p:me'])return;var d=GL.disp||fix;if(!d)return;var hdg=glHeading();M.marker('p:me',{lat:d.lat,lng:d.lon,cls:'me'+(hdg==null?' noc':'')+(GL.stale?' stale':''),label:'موقعي',html:'<i class="cone"></i>',rot:hdg||0});M.render()}
-glSub(glMaps);
 var _txMap241=txMap;
 txMap=function(el,pts,h){
   /* تتبع الرحلة: موقع الراكب نفسه يظهر مثل بقية الخرائط */
@@ -10618,7 +10456,7 @@ txMap=function(el,pts,h){
   if(el&&el.id==='trMap'&&me&&pts&&!pts.some(function(p){return p&&p.c==='me'}))pts=pts.concat([{lat:me.lat,lng:me.lng,c:'me'}]);
   _txMap241(el,pts,h);
   var M=el&&el._sm;if(!M)return;
-  var mm=M.mk['p:me'];if(mm){var inn=mm.el.querySelector('.in');if(inn&&!inn.querySelector('.cone'))inn.innerHTML='<i class="cone"></i>';mm.el.style.setProperty('--r',(glHeading()||0)+'deg');mm.el.classList.toggle('noc',glHeading()==null);mm.el.classList.toggle('stale',!!GL.stale)}
+  var mm=M.mk['p:me'];if(mm){var inn=mm.el.querySelector('.in');if(inn&&!inn.querySelector('.cone'))inn.innerHTML='<i class="cone"></i>';mm.el.style.setProperty('--r',(glHeading()||0)+'deg');mm.el.classList.toggle('noc',glHeading()==null)}
   if(!M.navOn)return;
   var car=M.mk['p:car'];if(!car)return;
   var gps=el.id==='txDMap'&&TX.pos?{hdg:TX.pos.hdg,spd:TX.pos.spd}:null;
@@ -10626,39 +10464,21 @@ txMap=function(el,pts,h){
   nhApply(M,el);
 };
 /* صفحة الطلب: مخروط اتجاه على موقعي، هالة الدقة، وزر بوصلة (اتجاه الحركة فوق + إعادة التركيز) */
-function rxHook(M){if(!M||M._h242)return;M._h242=1;var os=M.onStart,oe=M.onEnd;M.onStart=function(){M.chase=null;if(os)os.apply(this,arguments)};M.onEnd=function(){rxReBtn();if(oe)oe.apply(this,arguments)}}
-/* علامة «موقعي»: زرقاء حيّة، رمادية عند فقدان الإشارة، مع مخروط الاتجاه */
-function rxMeMarker(M,me){
-  var hdg=glHeading();
-  M.marker('me',{lat:me.lat,lng:me.lng,cls:'me'+(hdg==null?' noc':'')+(GL.stale?' stale':''),label:GL.stale?rxT('آخر موقع معروف','Dernière position'):'موقعي',html:'<i class="cone"></i>',rot:hdg||0});
-}
-/* زر «العودة إلى موقعي»: يظهر فقط عندما تكون الخريطة لا تتبعك (حرّكتها بيدك) */
-function rxReBtn(){var b=$('rxRe');if(b)b.hidden=!(RX.userView&&RX.step==='search'&&RX.gps!=='manual')}
-/* أثناء انزلاق النقطة (كل إطار) نحدّث العلامة فقط — خفيف وسلس */
-function rxMoveMe(){var M=rxM();if(!M)return;var d=GL.disp;if(!d)return;rxMeMarker(M,{lat:d.lat,lng:d.lon});M.render()}
+function rxHook(M){if(!M||M._h242)return;M._h242=1;var os=M.onStart;M.onStart=function(){M.chase=null;if(os)os()}}
+glOnHeading(function(){if(document.getElementById('rxMap')&&RX.step!=='cars')rxDraw()});
 var _rxDraw241=rxDraw;
 rxDraw=function(){
-  var M=rxM();if(!M)return;rxHook(M);rxHdBtn();
-  var me=GL.disp?{lat:GL.disp.lat,lng:GL.disp.lon}:lvMe(),from0=RJ.fC?ll(RJ.fC):null,t0=from0||me;
-  /* المفتاح الذي ستحسبه rxDraw الأصلية: نضبطه مسبقاً كي لا تقفز الخريطة (التوسيط يُدار بانسياب عبر chase) */
-  if(RX.step==='search'&&!RX.userView&&t0)RX.viewKey=t0.lat.toFixed(4)+','+t0.lng.toFixed(4);
   _rxDraw241();
-  M=rxM();if(!M)return;
-  var follow=!!me&&RX.step==='search'&&!RX.userView&&RX.gps!=='manual';
-  if(!me||RX.step==='cars'){M.remove('meacc');M.chase=null;M.setHeading(0);rxReBtn();return}
-  rxMeMarker(M,me);
-  /* الانطلاق = موقعي الحيّ: النقطة الزرقاء تكفي (الدبوس سيقفز قبلها) */
-  if(RX.step==='search'&&RX.gps!=='manual'&&RJ.fC&&GEO.lat!=null&&glHav(RJ.fC,{lat:GEO.lat,lon:GEO.lon})<2)M.remove('a');
+  var M=rxM();if(!M)return;rxHook(M);rxHdBtn();
+  var me=lvMe();
+  if(!me||RX.step==='cars'){M.remove('meacc');M.chase=null;M.setHeading(0);return}
   var hdg=glHeading(),acc=RX.prov?RX.acc:(RX.acc||0);
+  M.marker('me',{lat:me.lat,lng:me.lng,cls:'me'+(hdg==null?' noc':''),label:'موقعي',html:'<i class="cone"></i>',rot:hdg||0});
   if(acc>25&&acc<5000){var r=Math.min(400,acc/M.mpp()),am=M.marker('meacc',{lat:me.lat,lng:me.lng,cls:'meacc',html:''}),inn=am.el.querySelector('.in');if(inn)inn.style.width=inn.style.height=(r*2).toFixed(0)+'px'}
   else M.remove('meacc');
-  /* تتبّع تلقائي: الخريطة تتبع موقعك ما دمت لم تحرّكها بيدك؛ مع الاتجاه للأعلى عند تفعيل 🧭 */
+  var follow=NH.rx&&!RX.userView&&RX.step==='search';
   M.chase=follow?'me':null;
-  /* عند بدء التتبّع: إن كانت الخريطة مبعدة نقرّبها مرة واحدة إلى مستوى الشارع (مثل زر «موقعي» في Google Maps) */
-  if(follow&&!M._fl&&M.z<15.5)M.setView(me.lat,me.lng,16);
-  M._fl=!!follow;
-  M.setHeading(follow&&NH.rx&&GM.canRotate()&&hdg!=null?hdg:0);
-  rxReBtn();
+  M.setHeading(follow&&GM.canRotate()&&hdg!=null?hdg:0);
 };
 function rxHdBtn(){var b=$('rxHd');if(!b)return;b.classList.toggle('on',NH.rx);b.setAttribute('aria-pressed',String(NH.rx))}
 function rxHdToggle(){
@@ -10669,9 +10489,9 @@ function rxHdToggle(){
   rxHdBtn();rxDraw();
 }
 var _rxOpen241=rxOpen;
-rxOpen=function(){var r=_rxOpen241.apply(this,arguments);try{var z=document.querySelector('#rxMap .rxzoom');if(z&&!$('rxHd')){var b=document.createElement('button');b.type='button';b.id='rxHd';b.className='rxhd';b.setAttribute('aria-label','اتجاه الحركة');b.textContent='🧭';b.onclick=rxHdToggle;z.appendChild(b);var c=document.createElement('button');c.type='button';c.id='rxRe';c.className='rxhd rxre';c.hidden=true;c.setAttribute('aria-label','العودة إلى موقعي');c.textContent='📍';c.onclick=function(){rxMyPos()};z.appendChild(c)}}catch(e){}glSync(false);return r};
+rxOpen=function(){var r=_rxOpen241.apply(this,arguments);try{var z=document.querySelector('#rxMap .rxzoom');if(z&&!$('rxHd')){var b=document.createElement('button');b.type='button';b.id='rxHd';b.className='rxhd';b.setAttribute('aria-label','اتجاه الحركة');b.textContent='🧭';b.onclick=rxHdToggle;z.appendChild(b)}}catch(e){}return r};
 /* إعادة التركيز على موقعي تعيد ضبط اتجاه المستخدم */
-
+var _rxMyPos241=rxMyPos;rxMyPos=function(){RX.userView=false;return _rxMyPos241.apply(this,arguments)};
 
 /* ============================== بحث الأماكن بدقة ============================== */
 var GQ={cache:{},keys:[],tok:null};
@@ -10714,116 +10534,6 @@ GQ.parts=function(q){
 GQ.TR=[['اولاد','oulad'],['ولاد','oulad'],['ouled','oulad'],['aissa','isa'],['عيسي','isa'],['عيسي','isa'],['يعيش','yaich'],['yaiche','yaich'],['yich','yaich'],['بني','beni'],['عين','ain'],['بئر','bir'],['بو','bou'],['حي','hay'],['مدينه','ville'],['البليده','blida'],['بليده','blida'],['الجزاير','alger'],['وهران','oran'],['قسنطينه','constantine'],['سطيف','setif'],['بومرداس','boumerdes'],['بوفاريك','bougara'],['شلف','chlef'],['تيزي','tizi'],['تبسه','tebessa'],['قالمه','ghilaine'],['تيارت','tiaret'],['سوق','souk'],['سيدي','sidi'],['ذرع','draa'],['وادي','oued'],['جبل','djebel'],['باب','bab'],['قصر','ksar'],['مرج','merdja'],['رجم','redjem'],['fst','first'],['fstt','first'],['fort','first']];
 GQ.tr=function(t){for(var i=0;i<GQ.TR.length;i++){var a=GQ.TR[i];if(t===a[0])return a[1]}return t};
 GQ.trAll=function(H){return H.split(' ').map(GQ.tr).join(' ')};
-/* ================= تطابق صوتي عربي ↔ لاتيني (كتابة الدارجة الجزائرية) =================
-   «باي فوت» ≈ Five Foot، «لابلاج» ≈ La Plage، «شريعة» ≈ Chréa، «البليدة» ≈ Blida، «اولاد يعيش» ≈ Ouled Yaïch.
-   الطريقة: تحويل الحروف العربية إلى لاتينية بحسب النطق، ثم اختزال كل كلمة إلى «فئات صوتية»
-   (P=b/p/f/v · T=t/th · D=d · K=k/q/c · G=g · J=j/dj/ge · Z=s/z · S=sh/ch · H=h/kh/ع · V=حروف العلّة · M N L R)
-   والمقارنة بمسافة Levenshtein مرجّحة على السلسلة كاملة وعلى الهيكل الساكن (بلا حروف علّة)، وكلمة بكلمة. */
-GQ.AR={ا:'a',أ:'a',إ:'a',آ:'a',ٱ:'a',ب:'b',پ:'p',ت:'t',ث:'s',ج:'j',چ:'ch',ح:'h',خ:'kh',د:'d',ذ:'z',ر:'r',ز:'z',س:'s',ش:'sh',ص:'s',ض:'d',ط:'t',ظ:'z',ع:'a',غ:'gh',ف:'f',ڤ:'v',ق:'q',ك:'k',گ:'g',ل:'l',م:'m',ن:'n',ه:'h',ة:'a',و:'ou',ؤ:'u',ي:'i',ى:'a',ئ:'i',ء:''};
-GQ.trans=function(q,alt){
-  if(!/[\u0600-\u06FF]/.test(q||''))return '';
-  q=String(q).replace(/[\u064B-\u0652\u0640]/g,'').replace(/^ال(?=[\u0621-\u064A])/,'');
-  var out='',start=true;
-  for(var i=0;i<q.length;i++){
-    var ch=q[i],t=GQ.AR[ch];
-    if(t==null){out+=ch;start=/\s/.test(ch);continue}
-    if(ch==='ي'&&start)t='y';
-    if(alt){if(ch==='و')t='u';if(ch==='ي'&&!start)t='y';if(ch==='ق')t='k'}
-    out+=t;start=false;
-  }
-  return out.toLowerCase().replace(/\s+/g,' ').trim();
-};
-/* كلمات الدارجة الجزائرية التي تُكتب بالعربية عن أسماء لاتينية (النطق المحلي لا الترجمة الحرفية) */
-GQ.DZ={'باي':'five','بايي':'five','فاي':'five','فوت':'foot','بوت':'boot','شو':'show','لابلاج':'la plage','بلاج':'plage','سان':'saint','سانت':'sainte','سينت':'saint','سيدي':'sidi','اولاد':'ouled','أولاد':'ouled','اولاد':'oulad','بني':'beni','عين':'ain','بئر':'bir','بو':'bou','حومة':'houma','حي':'hai','مدينة':'ville','بلدية':'commune','جامعة':'universite','مستشفى':'hopital','مدرسة':'ecole','مطعم':'restaurant','مقهى':'cafe','صيدلية':'pharmacie','ملعب':'stade','سوق':'marche','ميناء':'port','مطار':'aeroport','محطة':'gare','حديقة':'jardin','شاطئ':'plage','جبل':'djebel','وادي':'oued','كهف':'grotte','قلعة':'casbah','دار':'dar','قصر':'ksar','باب':'bab','برج':'bordj','سي':'saint','لينا':'lina','بات':'pates','پات':'pates','پاتس':'pates','باتس':'pates','كومبلكس':'complex','كمبلكس':'complex','كليك':'click','سينما':'cinema','مول':'mall','ماركت':'market','سوبريت':'superette','طاكسي':'taxi','بيتزا':'pizza','بيزريا':'pizzeria','كافيتريا':'cafeteria','سانويت':'sandwich','صاندويتش':'sandwich','بيتش':'beach','بلاصة':'place','ساحة':'place','نهج':'rue','شارع':'rue','زنقة':'rue'};
-GQ.trans=function(q,alt){
-  if(!/[\u0600-\u06FF]/.test(q||''))return '';
-  q=String(q).replace(/[\u064B-\u0652\u0640]/g,'').replace(/^ال(?=[\u0621-\u064A])/,'');
-  /* كلمات الدارجة المعروفة تُستبدل بالكلمة اللاتينية المقابلة قبل التحويل الحرفي */
-  var words=q.split(/(\s+)/);
-  words=words.map(function(w){return GQ.DZ[w]?GQ.DZ[w]:w});
-  q=words.join('');
-  var out='',start=true;
-  for(var i=0;i<q.length;i++){
-    var ch=q[i],t=GQ.AR[ch];
-    if(t==null){out+=ch;start=/\s/.test(ch);continue}
-    if(ch==='ي'&&start)t='y';
-    if(alt){if(ch==='و')t='u';if(ch==='ي'&&!start)t='y';if(ch==='ق')t='k'}
-    out+=t;start=false;
-  }
-  out=out.toLowerCase().replace(/\s+/g,' ').trim();
-  /* oo قبل ساكن ختامي: fout→foot، bout→boot */
-  out=out.replace(/ou([tbdkglmnrsz])(\s|$)/g,'oo$1$2');
-  return out;
-};
-GQ.variants=function(q){var v=[String(q)],a=GQ.trans(q,false),b=GQ.trans(q,true);[a,b].forEach(function(x){if(x&&v.indexOf(x)<0)v.push(x)});return v.slice(0,3)};
-GQ.CL=function(w){
-  w=String(w||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ç/g,'s').replace(/[^a-z']/g,'');
-  var out='',i=0,n=w.length;
-  while(i<n){
-    var d=w.substr(i,2),c=w[i];
-    if(d==='sh'||d==='ch'){out+='S';i+=2;continue}
-    if(d==='kh'){out+='H';i+=2;continue}
-    if(d==='gh'){out+='G';i+=2;continue}
-    if(d==='ph'){out+='P';i+=2;continue}
-    if(d==='th'||d==='tt'||d==='dd'||d==='ss'||d==='ll'||d==='rr'||d==='nn'||d==='mm'){out+={th:'T',tt:'T',dd:'D',ss:'Z',ll:'L',rr:'R',nn:'N',mm:'M'}[d];i+=2;continue}
-    if(d==='dj'||d==='ge'||d==='gi'||d==='gy'||d==='gu'){out+='J';i+=2;continue}
-    if(/^(ou|au|ai|ay|ei|ey|ee|oo|aa|ii|io|ia|ua|ea|eu|oi|oy)$/.test(d)){out+='V';i+=2;continue}
-    if('bpfv'.indexOf(c)>=0){out+='P';i++;continue}
-    if(c==='t'){out+='T';i++;continue}
-    if(c==='d'){out+='D';i++;continue}
-    if(c==='k'||c==='q'||c==='c'||c==='x'){out+='K';i++;continue}
-    if(c==='g'){out+='G';i++;continue}
-    if(c==='j'){out+='J';i++;continue}
-    if(c==='s'||c==='z'){out+='Z';i++;continue}
-    if(c==='y'){out+=(i===0)?'Y':'V';i++;continue}
-    if(c==='h'||c==="'"){out+='H';i++;continue}
-    if('aeiou'.indexOf(c)>=0){out+='V';i++;continue}
-    if('lmnr'.indexOf(c)>=0){out+=c.toUpperCase();i++;continue}
-    i++;
-  }
-  return out;
-};
-GQ.ceq=function(a,b){if(a===b)return 1;if((a==='G'&&(b==='K'||b==='J'))||(b==='G'&&(a==='K'||a==='J')))return .85;if((a==='D'&&b==='T')||(a==='T'&&b==='D'))return .85;if((a==='V'&&b==='Y')||(a==='Y'&&b==='V'))return .9;if((a==='N'&&b==='M')||(a==='M'&&b==='N'))return .8;if((a==='H'&&b==='G')||(a==='G'&&b==='H'))return .75;return 0};
-GQ.wsim=function(a,b){
-  if(!a||!b)return 0;if(a===b)return 1;
-  var n=a.length,m=b.length,i,j,prev=new Array(m+1),cur=new Array(m+1);
-  for(j=0;j<=m;j++)prev[j]=j;
-  for(i=1;i<=n;i++){cur[0]=i;for(j=1;j<=m;j++){var sub=prev[j-1]+(1-GQ.ceq(a[i-1],b[j-1]));cur[j]=Math.min(sub,prev[j]+1,cur[j-1]+1)}var tmp=prev;prev=cur;cur=tmp}
-  return Math.max(0,1-prev[m]/Math.max(n,m));
-};
-GQ.pwords=function(t){
-  var raw=String(t||'').trim();if(!raw)return[];
-  var s=/[\u0600-\u06FF]/.test(raw)?GQ.trans(raw,false):raw.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
-  return s.split(/[^a-z']+/).filter(function(x){return x.length>1}).map(function(x){var cl=GQ.CL(x);return{w:x,len:x.length,cls:cl,skl:cl.replace(/[VY]/g,'')}});
-};
-/* 0..1 — تشابه صوتي بين النص المكتوب واسم النتيجة */
-GQ.pmatch=function(q,name){
-  var Q=GQ.pwords(q),N=GQ.pwords(name);if(!Q.length||!N.length)return 0;
-  var sim=function(A,B){var a=A.map(function(x){return x.cls}).join(''),b=B.map(function(x){return x.cls}).join(''),sa=A.map(function(x){return x.skl}).join(''),sb=B.map(function(x){return x.skl}).join('');return Math.max(GQ.wsim(a,b),(sa.length>1&&sb.length>1)?GQ.wsim(sa,sb):0)};
-  var N2=(N.length&&/^(el|al|le|la|les|the)$/.test(N[0].w))?N.slice(1):N;
-  var whole=Math.max(sim(Q,N),N2.length?sim(Q,N2):0),per=0,wsum=0;
-  Q.forEach(function(qw){var w=Math.min(qw.len,8)/8+.5;wsum+=w;var best=0;N.forEach(function(nw){var s=Math.max(GQ.wsim(qw.cls,nw.cls),(qw.skl.length>1&&nw.skl.length>1)?GQ.wsim(qw.skl,nw.skl):0);if(s>best)best=s});per+=w*best});
-  per=wsum?per/wsum:0;
-  return Math.max(whole,per);
-};
-/* أيقونة حسب نوع المكان (للقائمة بأسلوب Google Maps) */
-GQ.icon=function(types){
-  var t=(types||[]).join(' ');
-  if(/restaurant|food|cafe|bakery|meal_|bar$|ice_cream/.test(t))return'🍽️';
-  if(/lodging|hotel|hostel|guest_house|camping/.test(t))return'🛏️';
-  if(/school|university|college|library|kindergarten/.test(t))return'🎓';
-  if(/hospital|clinic|doctor|pharmacy|dentist|medical/.test(t))return /pharmacy/.test(t)?'💊':'🏥';
-  if(/place_of_worship|mosque|church/.test(t))return'🕌';
-  if(/gas_station|fuel|charging_station|car_wash|car_repair|parking/.test(t))return /parking/.test(t)?'🅿️':'⛽';
-  if(/supermarket|grocery|store|shopping|market|clothing|boutique|hardware|furniture|electronics|jewelry|bakery|butcher|beauty|haircare|spa/.test(t))return'🛒';
-  if(/bank|atm|finance|insurance/.test(t))return'🏦';
-  if(/bus_station|transit_station|train_station|airport|subway/.test(t))return'🚌';
-  if(/park|tourist_attraction|monument|museum|zoo|stadium|aquarium|natural_feature|beach/.test(t))return /stadium/.test(t)?'🏟️':'🌳';
-  if(/route|street_address|intersection|premise|plus_code/.test(t))return'🛣️';
-  if(/locality|political|administrative|neighborhood|sublocality|postal_code|ward/.test(t))return'🏙️';
-  if(/gym|spa|sports_complex|swimming|stadium|night_club|cinema|bowling/.test(t))return'🏟️';
-  return'📍';
-};
 GQ.match=function(q,hay){
   var H=GQ.trAll(GQ.norm(hay)),H0=GQ.norm(hay);if(!H)return 0;var hw=H.split(' '),hw0=H0.split(' '),T=GQ.toks(q).map(GQ.tr),hit=0,wsum=0;
   for(var i=0;i<T.length;i++){var t=T[i],w=Math.min(t.length,8)/8;wsum+=w;
@@ -10882,21 +10592,10 @@ GQ.text=function(text,bias,radius,still){
     GQ.remember(key,out);return out;
   });
 };
-/* البحث النصي بكل كتابات الاسم، تسلسلياً مع توقف مبكر عند وجود نتائج واثقة (توفير للحصة والوقت) */
-GQ.textAll=function(q,bias,radius,still){
-  var vs=GQ.variants(q),res=[],seen={};
-  var chain=Promise.resolve();
-  vs.forEach(function(v){chain=chain.then(function(){
-    var good=res.filter(function(c){return Math.max(GQ.match(q,c.name||c.title),GQ.pmatch(q,c.name||c.title))>=.8}).length;
-    if(good>=6)return;
-    return GQ.text(v,bias,radius,still).then(function(l){(l||[]).forEach(function(c){var k=(c.id||'')+'|'+GQ.norm(c.name||c.title)+'|'+(c.lat!=null?c.lat.toFixed(4)+','+c.lon.toFixed(4):'');if(seen[k])return;seen[k]=1;res.push(c)})},function(){return[]});
-  })});
-  return chain.then(function(){return res});
-};
 GQ.langs=function(text){return /[A-Za-z]/.test(text)?['ar','fr','en']:['ar','fr']};
 GQ.text1=function(text,bias,radius,lang){
   var body={textQuery:text,maxResultCount:10,languageCode:lang,regionCode:'dz'};
-  if(bias&&bias.scope!=='dz'&&bias.lat!=null)body.locationBias={circle:{center:{latitude:+bias.lat,longitude:+bias.lng},radius:radius||30000}};
+  if(bias)body.locationBias={circle:{center:{latitude:+bias.lat,longitude:+bias.lng},radius:radius||30000}};
   return gqFetch('https://places.googleapis.com/v1/places:searchText',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':GM.key,'X-Goog-FieldMask':'places.id,places.displayName,places.formattedAddress,places.location,places.types'},body:JSON.stringify(body)}).then(function(j){GM.placesOk();return (j.places||[]).map(GQ.fromPlace).map(function(c){if(c)c.lang=lang;return c}).filter(Boolean)},function(e){GM.placesFail(e);throw e});
 };
 GQ.details=function(id){
@@ -10914,119 +10613,87 @@ GQ.nearby=function(lat,lon){
 /* اقتراح أثناء الكتابة (SDK): يحمل placeId والمسافة، بلا إحداثيات */
 GQ.ac=function(q,bias){
   if(GM.placesDown())return Promise.reject(new Error('places_down'));
-  return GQ._ac(q,bias).catch(function(e){if(!/^gm_/.test(String(e&&e.message||'')))GM.placesFail(e);throw e});
+  return GQ._ac(q,bias).catch(function(e){GM.placesFail(e);throw e});
 };
 GQ._ac=function(q,bias){
-  if(GM.state==='fail')return Promise.reject(new Error('gm_fail'));
   return GM.load().then(function(lib){
     var P=lib.places;if(!GQ.tok)GQ.tok=new P.AutocompleteSessionToken();
     var req={input:q,includedRegionCodes:['dz'],language:GQ.lang(q),region:'dz',sessionToken:GQ.tok};
-    /* الوجهة: كل الجزائر — لا locationBias (لا تقييد ولا انحياز)؛ origin = موقعي لحساب المسافة المعروضة فقط (لا يحذف النتائج البعيدة).
-       الانطلاق: انحياف قريب 40 كم كما كان */
-    if(bias&&bias.lat!=null){req.origin={lat:+bias.lat,lng:+bias.lng};if(bias.scope!=='dz')req.locationBias={center:{lat:+bias.lat,lng:+bias.lng},radius:40000}}
+    if(bias){req.origin={lat:+bias.lat,lng:+bias.lng};req.locationBias={center:{lat:+bias.lat,lng:+bias.lng},radius:40000}}
     return P.AutocompleteSuggestion.fetchAutocompleteSuggestions(req).then(function(j){
       GM.placesOk();GM.note('search');GQ.tokUsed=true;
-      return (j.suggestions||[]).map(function(s,i){var p=s.placePrediction;if(!p)return null;
+      return (j.suggestions||[]).map(function(s){var p=s.placePrediction;if(!p)return null;
         var title=GQ.clean(p.mainText&&p.mainText.text||p.text||'').replace(/[،,]+/g,' ').trim(),sub=GQ.clean(p.secondaryText&&p.secondaryText.text||'');
         if(!title)return null;
-        return{gp:p,id:p.placeId||'',title:title,sub:sub,name:title,addr:sub,t:sub?title+'، '+sub:title,types:p.types||[],d:p.distanceMeters!=null?+p.distanceMeters:null,g:1,lat:null,lon:null,acRank:i};
+        return{gp:p,id:p.placeId||'',title:title,sub:sub,name:title,addr:sub,t:sub?title+'، '+sub:title,types:p.types||[],d:p.distanceMeters!=null?+p.distanceMeters:null,g:1,lat:null,lon:null};
       }).filter(Boolean);
     });
   });
 };
-GQ.ac=function(q,bias){
-  if(GM.placesDown())return Promise.reject(new Error('places_down'));
-  return GQ._ac(q,bias).catch(function(e){if(!/^gm_/.test(String(e&&e.message||'')))GM.placesFail(e);throw e});
+GQ.acCoords=function(q,bias,still){
+  return GQ.ac(q,bias).then(function(list){
+    /* نأخذ أفضل الاقتراحات تشابهاً مع النص (لا عتبة صارمة: Autocomplete يرتّب حسب الصلة)، ثم إحداثياتها عبر Details */
+    list=list.filter(function(c){return c.id});
+    list.forEach(function(c){c._m=Math.max(GQ.match(q,c.title),GQ.match(q,c.name||''),GQ.match(q,(c.title||'')+' '+(c.sub||''))*.8)});
+    list.sort(function(a,b){return b._m-a._m});
+    var pick=list.filter(function(c){return c._m>=.5}).slice(0,4);
+    if(!pick.length)pick=list.slice(0,3);
+    return Promise.all(pick.map(function(c){return GQ.details(c.id).then(function(p){if(!p)return null;p.d=c.d;p._m=c._m;return p},function(){return null})})).then(function(l){return l.filter(Boolean)});
+  }).catch(function(){return []});
 };
-/* كل كتابات الاسم (الأصل + النطق اللاتيني) → اقتراحات مدموجة بلا تكرار.
-   المتانة والسرعة: SDK Autocomplete وبحث REST النصي يُطلقان معاً؛ SDK هو المصدر المفضّل (أنواع وعناوين غنية)؛
-   إن لم يكن SDK محمّلاً/متعذراً (حصة/شبكة) تُعرض نتائج REST فوراً دون انتظار مهلة التحميل (20 ث). */
-GQ.acAll=function(q,bias,maxV){
-  var vs=GQ.variants(q).slice(0,maxV||2),seen={},out=[];
-  var sdkP=GM.state==='ok'?Promise.all(vs.map(function(v){return GQ.ac(v,bias).then(function(l){(l||[]).forEach(function(c){if(!c||!c.id||seen[c.id])return;seen[c.id]=1;out.push(c)})},function(){return[]})})).then(function(){return{src:'sdk',l:out}}):Promise.reject(new Error('gm_idle'));
-  var restP=(function(){
-    var ro=[],rseen={};
-    return GQ.text(vs[0],bias?{lat:bias.lat,lng:bias.lng,scope:bias.scope}:{scope:'dz'},0).then(function(l){(l||[]).forEach(function(c){if(!c||!c.id||rseen[c.id])return;rseen[c.id]=1;c.g=0;c.acRank=c.acRank==null?60:c.acRank;ro.push(c)});return{src:'rest',l:ro}},function(){return{src:'rest',l:[]}});
-  })();
-  var first=null;
-  var pick=function(r){if(r&&r.l&&r.l.length)return r;throw new Error('empty')};
-  /* أول مصدر ينجح بنتائج يفوز؛ إن فشل الجميع → رفض. (العدّاد المنفصل عن حالتَي النجاح/الفشل يمنع تعليق الوعد) */
-  var any=function(ps){return new Promise(function(res,rej){var done=false,fails=0;ps.forEach(function(p){p.then(function(v){if(!done){done=true;res(v)}},function(){fails++;if(!done&&fails>=ps.length){done=true;rej(new Error('all_failed'))}})})})};
-  return any([sdkP.then(pick),restP.then(pick)]).then(function(r){
-    if(r.src!=='sdk')return r.l;
-    /* SDK نجح: نكمل بقية الكتابات ثم نضم نتائج REST غير المكررة (إحداثياتها جاهزة) */
-    return sdkP.then(function(){return restP.catch(function(){return{l:[]}})}).then(function(rr){(rr.l||[]).forEach(function(c){if(!c||!c.id||seen[c.id])return;var dup=out.some(function(o){return o.lat!=null&&c.lat!=null&&txHav(o.lat,o.lon,c.lat,c.lon)*1000<150&&GQ.norm(o.title)===GQ.norm(c.title)});if(!dup){seen[c.id]=1;out.push(c)}});return out});
-  },function(){
-    /* كلاهما بلا نتائج: أعد ما توفّر (ربما فارغاً) بعد اكتمال SDK */
-    return sdkP.then(function(){return out},function(){return restP.then(function(r){return r.l},function(){return[]})});
-  });
-};
-/* إحداثيات أفضل الاقتراحات عبر Place Details (للعرض على الخريطة أو الاختيار) */
-GQ.acCoordsAll=function(list,q,bias,maxN){
-  list=(list||[]).filter(function(c){return c&&c.id&&c.lat==null});
-  if(!list.length)return Promise.resolve([]);
-  list.forEach(function(c){c._m=Math.max(GQ.match(q,c.title||''),GQ.pmatch(q,c.title||''),GQ.match(q,(c.title||'')+' '+(c.sub||''))*.8)});
-  list.sort(function(a,b){return(b._m-a._m)||((a.acRank||99)-(b.acRank||99))});
-  var pick=list.filter(function(c){return c._m>=.5}).slice(0,maxN||6);
-  if(!pick.length)pick=list.slice(0,Math.min(3,maxN||6));
-  return Promise.all(pick.map(function(c){return GQ.details(c.id).then(function(p){if(!p)return null;p.d=c.d;p.acRank=c.acRank;p.g=1;return p},function(){return null})})).then(function(l){return l.filter(Boolean)});
-};
-GQ.acCoords=function(q,bias,still){return GQ.acAll(q,bias,2).then(function(list){return GQ.acCoordsAll(list,q,bias,6)},function(){return[]})};
 GQ.centroid=function(l){var a=0,b=0;l.forEach(function(p){a+=p.lat;b+=p.lon});return{lat:a/l.length,lng:b/l.length}};
 GQ.rank=function(q,list,ctx,B){
-  var scope=(B&&B.scope==='dz')?'dz':'near',seen={},out=[],hasNames=ctx.names.length>0,street=GQ.STREET.test(q),parts1Loc=!hasNames&&GQ.parts(q).length===1&&!GQ.STREET.test(q)&&/^(oulad|ouled|beni|bordj|ain|bir|bou|el |douar|first|حي|اولاد|بني|بئر|عين|بو|مدينة|بلدية)/i.test(q.trim());
+  var seen={},out=[],hasNames=ctx.names.length>0,street=GQ.STREET.test(q),parts1Loc=!hasNames&&GQ.parts(q).length===1&&!GQ.STREET.test(q)&&/^(oulad|ouled|beni|bordj|ain|bir|bou|el |douar|first|حي|اولاد|بني|بئر|عين|بو|مدينة|بلدية)/i.test(q.trim());
   /* النص متعدد الأجزاء: كل جزء يُقاس وحده (اسم المحل لا يُعاقَب بسبب كلمات الحي) */
   var titleQ=ctx.names.length>1?ctx.names:(ctx.names.length?[ctx.names.join(' ')]:[q]);
-  (list||[]).forEach(function(c,idx){
+  (list||[]).forEach(function(c){
     if(!c)return;
     var key=c.id||(c.lat!=null?GQ.norm(c.title)+'|'+c.lat.toFixed(3)+','+c.lon.toFixed(3):GQ.norm(c.title)+'|'+(c.sub||''));
     if(seen[key])return;seen[key]=1;
-    if(c.acRank==null)c.acRank=50+idx;
     var hay=(c.name||c.title||'')+' '+(c.addr||'');
     c.titleScore=Math.max.apply(0,titleQ.map(function(nq){return GQ.match(nq,c.name||c.title||'')}));
-    c.phon=Math.max.apply(0,titleQ.map(function(nq){return GQ.pmatch(nq,c.name||c.title||'')}));
-    c.nameScore=Math.max.apply(0,titleQ.map(function(nq){return Math.max(GQ.match(nq,hay),GQ.pmatch(nq,hay)*.9)}));
+    c.nameScore=Math.max.apply(0,titleQ.map(function(nq){return GQ.match(nq,hay)}));
     var lp=ctx.locs.map(function(l){return l.title});if(ctx.near)lp=lp.concat([ctx.near.title]);
-    c.locScore=lp.length?lp.reduce(function(s,t){return s+Math.max(GQ.match(t,hay),GQ.pmatch(t,hay))},0)/lp.length:1;
+    c.locScore=lp.length?lp.reduce(function(s,t){return s+GQ.match(t,hay)},0)/lp.length:1;
     if(c.lat==null){c.dC=null}
     else if(ctx.near)c.dC=txHav(ctx.near.lat,ctx.near.lng,c.lat,c.lon)*1000;
     else if(ctx.locs.length){var ce=GQ.centroid(ctx.locs);c.dC=txHav(ce.lat,ce.lng,c.lat,c.lon)*1000}
     else c.dC=null;
-    if(c.d==null&&B&&B.lat!=null&&c.lat!=null)c.d=txHav(B.lat,B.lng,c.lat,c.lon)*1000;
-    var loc=GQ.isLoc(c),route=GQ.isRoute(c),bareLoc=!hasNames&&parts1Loc,locNamed=GQ.isLocName(c.name||c.title||'');
+    if(c.d==null&&B&&c.lat!=null)c.d=txHav(B.lat,B.lng,c.lat,c.lon)*1000;
+    var loc=GQ.isLoc(c),route=GQ.isRoute(c);
+    var bareLoc=!hasNames&&parts1Loc;
     c.typePref=loc?(bareLoc?1.2:(hasNames?.4:.9)):(route?(street?.9:.2):1);
-    if(locNamed&&!loc)c.typePref=Math.min(c.typePref,.15);
-    var prox=scope==='dz'?0:(c.dC!=null?1-Math.min(1,c.dC/(ctx.near?1500:6000)):(c.d!=null?1-Math.min(1,c.d/40000):.3));
-    var tBest=Math.max(c.titleScore,c.phon),trust=(c.g===1&&c.acRank<5);
-    c.score=.6*Math.min(1,tBest)+.2*Math.min(1,c.locScore)+.15*c.typePref+(scope==='dz'?0:.15*prox)-(c.acRank<50?c.acRank*.012:0);
-    c.ok=hasNames?(c.titleScore>=.6||c.nameScore>=.8||c.phon>=.7):(tBest>=.6||c.nameScore>=.75||(trust&&(c.phon>=.55||c.titleScore>=.4)));
-    if(locNamed&&!loc&&(hasNames||(bareLoc&&c.titleScore>=.6)))c.ok=false;
+    /* محل اسمه اسم بلدية/حي فقط («مطعم اولاد يعيش») ليس نتيجة لاسم المحل المطلوب */
+    if(hasNames&&!loc&&GQ.isLocName(c.name||c.title||'')){c.typePref=.1;c.ok=false;c.score*=.5}
+    /* استعلام بلدية فقط: مطعم/محل يحمل اسم البلدية ليس هو المطلوب */
+    if(bareLoc&&!loc&&c.titleScore>=.6&&GQ.isLocName(c.title)){c.typePref=.05;c.ok=false;c.score*=.6}
+    var prox=c.dC!=null?1-Math.min(1,c.dC/(ctx.near?1500:6000)):(c.d!=null?1-Math.min(1,c.d/40000):.3);
+    c.score=.5*Math.min(1,c.titleScore)+.2*Math.min(1,c.locScore)+.15*c.typePref+.15*prox;
+    c.ok=hasNames?(c.titleScore>=.6||c.nameScore>=.8):((loc||route)?(c.titleScore>=.6||c.nameScore>=.7):c.titleScore>=.6);
+    /* بلدية/حي بعيد جداً عن منطقة البحث: ليس اختياراً تلقائياً؛ يُعرض مع المسافة ليقرر المستخدم */
     c.far=false;
-    if(scope==='near'&&loc&&B&&B.lat!=null&&c.lat!=null){c.dB=txHav(B.lat,B.lng,c.lat,c.lon)*1000;var lim=ctx.near?15000:(ctx.locs.length?15000:25000);if(c.dB>lim){c.far=true;c.score*=.6;if(hasNames||ctx.locs.length)c.ok=false}}
+    if(loc&&B&&c.lat!=null){c.dB=txHav(B.lat,B.lng,c.lat,c.lon)*1000;var lim=ctx.near?15000:(ctx.locs.length?15000:25000);if(c.dB>lim){c.far=true;c.score*=.6;if(hasNames||ctx.locs.length)c.ok=false}}
     out.push(c);
   });
-  /* لا تكرار: نفس المكان (≤ 25 م) أو نفس الاسم والعنوان */
-  out=out.filter(function(c,i){if(c.lat==null)return true;return !out.some(function(o,j){return j<i&&o.lat!=null&&txHav(o.lat,o.lon,c.lat,c.lon)*1000<25&&GQ.norm(o.name||o.title)===GQ.norm(c.name||c.title)})});
-  if(scope==='near'){
-    (list&&out).forEach(function(c){if(!c||c.far||c.lat==null||!B||B.lat==null)return;var dB=txHav(B.lat,B.lng,c.lat,c.lon)*1000;if(dB<=25000)return;
-      var nearSame=out.some(function(o){return o!==c&&!GQ.isLoc(o)&&o.lat!=null&&o.titleScore>=.6&&c.titleScore>=.6&&Math.max(GQ.match(c.name||c.title,o.name||o.title),GQ.match(o.name||o.title,c.name||c.title))>=.7&&txHav(B.lat,B.lng,o.lat,o.lon)*1000<=25000});
-      if(nearSame){c.far=true;c.score*=.6;c.ok=false}});
-    var near=out.filter(function(c){return c.d!=null&&c.d<=45000});
-    if(near.length&&B&&!B.soft)out=out.filter(function(c){return c.d!=null&&c.d<=80000});
-  }
+  /* محل/نقطة بعيدة تحمل الاسم نفسه: تُعلَّم «بعيد» إن وُجد أقرب يحمل الاسم نفسه */
+  (list&&out).forEach(function(c){if(!c||c.far||c.lat==null||!B)return;var dB=txHav(B.lat,B.lng,c.lat,c.lon)*1000;if(dB<=25000)return;
+    var nearSame=out.some(function(o){return o!==c&&!GQ.isLoc(o)&&o.lat!=null&&o.titleScore>=.6&&c.titleScore>=.6&&Math.max(GQ.match(c.name||c.title,o.name||o.title),GQ.match(o.name||o.title,c.name||c.title))>=.7&&txHav(B.lat,B.lng,o.lat,o.lon)*1000<=25000});
+    if(nearSame){c.far=true;c.score*=.6;c.ok=false}});
+  /* لا أماكن بعيدة بلا سبب: إن وُجد قريب (≤ 45 كم) نحذف ما بعد 80 كم (مثل «أولاد عيسى» في بومرداس بدل «أولاد يعيش» بالبليدة) */
+  var near=out.filter(function(c){return c.d!=null&&c.d<=45000});
+  if(near.length&&B&&!B.soft)out=out.filter(function(c){return c.d!=null&&c.d<=80000});
   /* اسم محل بلا كلمات شارع: المحل أولى من الطريق الذي يحمل الاسم نفسه */
   if(!street&&hasNames){var est=out.filter(function(c){return c.ok&&!GQ.isRoute(c)});if(est.length)out=out.filter(function(c){return !c.ok||!GQ.isRoute(c)})}
-  out.sort(function(a,b){return (b.ok-a.ok)||(b.score-a.score)||(scope==='dz'?((a.acRank||99)-(b.acRank||99)):((a.dC!=null?a.dC:1e9)-(b.dC!=null?b.dC:1e9)))||(a.d||1e9)-(b.d||1e9)});
+  out.sort(function(a,b){return (b.ok-a.ok)||(b.score-a.score)||((a.dC!=null?a.dC:1e9)-(b.dC!=null?b.dC:1e9))||(a.d||1e9)-(b.d||1e9)});
   return out;
 };
-/* مركز البحث: الانطلاق → قريب (منّي)؛ الوجهة → كل الجزائر (المسافة للعرض فقط) */
 function gqBias(tgt){
   tgt=tgt||RX.tgt;var p=null,soft=false,me=lvMe();
   if(tgt==='to'&&RJ.fC)p=ll(RJ.fC);
   if(!p&&me)p=me;
   if(!p){var c=wjMyPoint();if(c&&c.lat!=null){p={lat:c.lat,lng:c.lon};soft=true}}
   if(!p){p={lat:RX.c.lat,lng:RX.c.lon};soft=true}
-  return{lat:+p.lat,lng:+p.lng,soft:soft,scope:tgt==='to'?'dz':'near'};
+  return{lat:+p.lat,lng:+p.lng,soft:soft};
 }
 /* الحل الكامل للنص المكتوب: يرجع {s:'one'|'many'|'none'|'stale', list, hint, msg}
    opts.type=1 (أثناء الكتابة): الاقتراحات opts.ac تُدمج في الترتيب، والجزء الأخير غير المكتمل يُعامل كاسم */
@@ -11105,9 +10772,20 @@ GQ.resolve=function(q,bias,still,opts){
     return{s:'many',list:good,hint:H};
   });
 };
-var _phSuggestBase=phSuggest;
-_phSuggestMulti=function(q,still,show){
-  if(GM.placesDown())return _gmSuggestOsm(q,still,show);
+/* عرض النتيجة: الاسم، ثم العنوان والمسافة */
+rxItem=function(o,k){
+  var title=o.title!=null?o.title:String(o.t).split('،')[0].trim(),sub=o.sub!=null?o.sub:String(o.t).split('،').slice(1).join('،').trim();
+  var d=(o.d!=null&&isFinite(o.d))?(o.d<1000?Math.round(o.d/10)*10+' م':(o.d/1000).toFixed(1)+' كم'):'';
+  return '<div class="rxrow"><button type="button" class="rxitem" onclick="rxPick('+k+')"><i>'+(o.rec?wjClock():ic('pin',20))+'</i><span><b dir="auto">'+esc(title)+'</b>'+((sub||d)?'<small dir="auto">'+esc(sub)+(sub&&d?' · ':'')+(d?'<span class="d">'+d+'</span>':'')+'</small>':'')+'</span></button>'
+    +(o.rec?'<button type="button" class="rxdel" onclick="rxDel('+k+')" aria-label="حذف '+esc(title)+'">✕</button>':'')+'</div>';
+};
+/* اقتراح أثناء الكتابة:
+   - نص بسيط: Autocomplete فقط (طلب واحد رخيص) — لا بحث نصي مع كل حرف
+   - نص متعدد الأجزاء (اسم، حي، قرب معلم): حلّ الأجزاء الثابتة مرة واحدة (تُحفظ في الذاكرة) ثم Autocomplete للاسم
+   الاقتراحات كلها تمرّ في ترتيب واحد يفضّل التطابق والقرب ويحذف البعيد. */
+var _phSuggest241=phSuggest;
+phSuggest=function(q,still,show){
+  if(!GM.on()||GM.placesDown())return _gmSuggestOsm(q,still,show);
   var B=gqBias(),parts=GQ.parts(q);
   var osm=function(){return _gmSuggestOsm(q,still,show)};
   var showRank=function(ac,names,locs,near){
@@ -11117,8 +10795,7 @@ _phSuggestMulti=function(q,still,show){
     if(l.length)show(l,false);else if(GM.placesDown())osm();else show([],false);
   };
   if(parts.length<=1){
-    if(GM.state==='fail')return nameSuggest(q,B).then(function(ac){if(!still())return;showRank(ac,[],[],null)},function(){if(!still())return;return osm()});
-    return GQ.ac(q,B).then(function(ac){if(!still())return;showRank(ac,[],[],null)},function(e){if(!/^gm_/.test(String(e&&e.message||'')))GM.placesFail(e);if(!still())return;if(GM.placesDown())return osm();return nameSuggest(q,B).then(function(ac){if(!still())return;showRank(ac,[],[],null)},function(){if(!still())return;return osm()})});
+    return GQ.ac(q,B).then(function(ac){if(!still())return;showRank(ac,[],[],null)},function(e){GM.placesFail(e);if(!still())return;return osm()});
   }
   /* متعدد الأجزاء: حدّد المركز من الأجزاء الثابتة (تُخزَّن نتائجها) ثم Autocomplete للاسم حوله */
   var endsSep=/[،,;]\s*$/.test(q),last=parts[parts.length-1],typingLast=!endsSep&&!last.near;
@@ -11144,141 +10821,26 @@ _phSuggestMulti=function(q,still,show){
     return nameSuggest(nm,center).then(function(ac){if(!still())return;showRank(ac,[nm],locs,near)});
   }).catch(function(e){if(still())return osm();throw e});
 };
-
-/* ================= محرّك البحث الجديد (الوجهة: كل الجزائر) =================
-   - الاقتراحات: Autocomplete بكل كتابات الاسم (أصلي + نطق لاتيني)، بلا انحياز جغرافي للوجهة، حتى 10 نتائج
-   - Enter/زر البحث: Text Search بكل اللغات (ar/fr/en) والكتابات، ثم Autocomplete، مدموجة ومُرتّبة بالتطابق فقط
-   - لا اختيار تلقائي أبداً: تُعرض النتائج (قائمة + دبابيس مرقّمة على الخريطة)، والاختيار للمستخدم */
-var _rxItem241=rxItem;
-rxItem=function(o,k){
-  var title=o.title!=null?o.title:String(o.t).split('،')[0].trim(),sub=(o.sub!=null?o.sub:String(o.t).split('،').slice(1).join('،').trim())||'';
-  var d=(o.d!=null&&isFinite(o.d))?'<span class="d">'+(o.d<1000?Math.round(o.d/10)*10+' م':(o.d/1000).toFixed(1)+' كم')+'</span>':'';
-  var hl=o._hl?String(o._hl):'';
-  var tm=function(t){var e=esc(t);if(!hl||!e)return e;var r=new RegExp('('+hl.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\s+/g,'\\s+')+')','ig');return r.test(e)?e.replace(r,'<mark>$1</mark>'):e};
-  var icon=o.icon||(o.rec?ic('pin',24):GQ.icon(o.types||[]));
-  var num=o.n?' <span class="rxnum">'+o.n+'</span>':'';
-  if(o.rec)return '<div class="rxrow"><button type="button" class="rxitem" onclick="rxPick('+k+')"><i>'+icon+'</i><span><b dir="auto">'+esc(title)+'</b>'+((sub||d)?'<small dir="auto">'+esc(sub)+(sub&&d?' · ':'')+(d||'')+'</small>':'')+'</span></button><button type="button" class="rxdel" onclick="rxDel('+k+')" aria-label="حذف '+esc(title)+'">✕</button></div>';
-  return '<div class="rxrow"><button type="button" class="rxitem" onclick="rxPick('+k+')"><i>'+icon+'</i><span><b dir="auto">'+tm(title)+num+'</b><small dir="auto">'+(sub?tm(sub):'')+(d?' · '+d:'')+'</small></span></button>';
-};
-/* دمج نتائج متعددة المصادر وإزالة التكرار: نفس placeId، أو نفس الاسم على مسافة ≤ 150 م */
-GQ.merge=function(lists){
-  var out=[],seen={};
-  (lists||[]).forEach(function(l){(l||[]).forEach(function(c){
-    if(!c)return;
-    if(!c.name&&c.title)c.name=c.title;if(!c.title&&c.name)c.title=c.name;
-    if(c.t==null)c.t=[c.title].concat(c.sub?[c.sub]:[]).filter(Boolean).join('، ');
-    if(c.types==null)c.types=[];
-    if(c.id&&seen[c.id])return;
-    var dup=out.some(function(o){return o.lat!=null&&c.lat!=null&&txHav(o.lat,o.lon,c.lat,c.lon)*1000<150&&GQ.norm(o.title)===GQ.norm(c.title)});
-    if(dup)return;seen[c.id]=1;out.push(c);
-  })});
-  return out;
-};
-/* اقتراح أثناء الكتابة (الوجهة): Autocomplete بكل الكتابات، بلا انحياز، النتائج الكاملة بلا حدّ مسافة */
-phSuggest=function(q,still,show){
-  if(GM.placesDown())return _gmSuggestOsm(q,still,show);
-  var B=gqBias(),tgt=RX.tgt;
-  /* الانطلاق، أو نص متعدد الأجزاء (اسم، حي، بلدية، قرب معلم): المحرّك متعدد الأجزاء (يفهم السياق ويحترم scope) */
-  if(tgt!=='to'||GQ.parts(q).length>1||/[،,;]\s*\S/.test(q)||/\bقرب\b/.test(q))return _phSuggestMulti(q,still,show);
-  var showRank=function(ac){
-    var l=GQ.rank(q,ac||[],{locs:[],near:null,names:[]},B).filter(function(c){return c.ok||c.titleScore>=.6}).slice(0,10);
-    if(l.length)show(l,false);else if(GM.placesDown())return _gmSuggestOsm(q,still,show);else show([],false);
-  };
-  GQ.acAll(q,B,2).then(function(ac){
-    if(!still())return;
-    showRank(ac);
-  },function(e){
-    if(!still())return;
-    if(!/^gm_/.test(String(e&&e.message||'')))GM.placesFail(e);
-    if(GM.placesDown())return _gmSuggestOsm(q,still,show);
-    /* كل المصادر بلا نتائج: OSM */
-    return _gmSuggestOsm(q,still,show);
-  });
-};
-/* Enter / زر البحث (الوجهة): بحث نصي بكل اللغات والكتابات + Autocomplete، قائمة ودبابيس، بلا اختيار تلقائي */
+/* زر «ابحث عن هذا العنوان»: حل كامل، نتيجة واحدة واضحة تُختار مباشرة، وإلا قائمة، وإلا «لم يُعثر» + تحديد يدوي */
 var _rxSubmit241=rxSubmit;
 rxSubmit=function(){
-  var t=RX.q.trim(),n=++_rxSN;
-  if(t.length<2){toast('اكتب حرفين على الأقل');return}
-  if(RX.tgt!=='to'){return _rxSubmit241.apply(this,arguments)}
+  if(!GM.on()||GM.placesDown())return _rxSubmit241.apply(this,arguments);
+  var t=RX.q.trim(),n=++_rxSN;if(t.length<3){toast('اكتب 3 أحرف على الأقل');return}
   phClear();RX.res=[];RX.find='load';RX.hint=null;rxList();
   var still=function(){return n===_rxSN&&rxOn()&&RX.step==='search'};
-  /* Google متعذرة (حصة/شبكة): المحلّل القديم (REST/OSM) لكن النتيجة قائمة أيضاً — لا اختيار تلقائي */
-  if(GM.placesDown()){
-    return GQ.resolve(t,gqBias('to'),still).then(function(res){
-      if(!still())return;
-      RX.find='done';RX.hint=res.hint||null;
-      if(res.s==='none'||!res.list.length){RX.res=[];rxList();toast('لم نجد «'+t+'» بدقة. حدّده على الخريطة أو جرّب اسماً آخر');return}
-      RX.res=res.list.slice(0,8).map(function(c,i){c._hl=t;c.n=i+1;return c});rxList();rxDrawPins();
-    },function(e){if(!still())return;GM.note('text',e);RX.find='error';rxList()});
-  }
-  /* نص متعدد الأجزاء (اسم، حي، بلدية، قرب معلم): المحلّل القدير يفهم الأجزاء — لكن النتيجة قائمة لا اختياراً تلقائياً */
-  var multi=GQ.parts(t).length>1||/[،,;]\s*\S/.test(t)||/\bقرب\b/.test(t);
-  if(multi){
-    return GQ.resolve(t,gqBias('to'),still).then(function(res){
-      if(!still())return;
-      RX.find='done';RX.hint=res.hint||null;
-      if(res.s==='none'||!res.list.length){RX.res=[];rxList();toast('لم نجد «'+t+'» بدقة. حدّده على الخريطة أو جرّب اسماً آخر');return}
-      /* النتائج التي تطابق الاسم المكتوب (الجزء الأول) أولاً؛ الأجزاء السياقية (حي/بلدية/معلم «قرب») ليست نتائج */
-      var nm=(GQ.parts(t).filter(function(p){return !p.near&&!GQ.isLocName(p.t)})[0]||{}).t||GQ.parts(t)[0]||t;
-      var hit=function(c){return Math.max(GQ.match(nm,c.name||c.title),GQ.pmatch(nm,c.name||c.title))>=.55};
-      var main=res.list.filter(hit),rest=res.list.filter(function(c){return !hit(c)});
-      RX.res=(main.length?main:res.list).map(function(c,i){c._hl=nm;c.n=i+1;return c});rxList();rxDrawPins();
-    },function(e){if(!still())return;GM.note('text',e);RX.find='error';rxList()});
-  }
-  return GQ.search(t,gqBias('to'),still).then(function(res){
+  GQ.resolve(t,gqBias(),still).then(function(res){
     if(!still())return;
-    RX.find='done';RX.hint=res.hint||null;rxList();
-    if(!res.list.length){toast('لم نجد «'+t+'». جرّب صياغة أخرى أو حدّد المكان على الخريطة');return}
-    RX.res=res.list;rxList();rxDraw();rxDrawPins();
-  },function(e){if(!still())return;GM.note('text',e);RX.find='error';rxList()});
+    RX.find='done';RX.hint=res.hint;rxList();
+    if(res.s==='none'){toast('لم نجد «'+t+'» بدقة. حدّده على الخريطة أو جرّب اسماً آخر');return}
+    RX.res=res.list;rxList();
+    if(res.s==='one'&&res.list.length===1){var k=RX.list.indexOf(res.list[0]);if(k>=0)rxPick(k)}
+  },function(e){if(!still())return;if(!GM.on())return _rxSubmit241();GM.note('text',e);RX.find='error';rxList()});
 };
-/* البحث الكامل (الوجهة): كل اللغات/الكتابات، دمج، ترتيب بالتطابق، دبابيس مرقّمة */
-GQ.search=function(q,B,still){
-  var langs=['ar','fr','en'],vs=GQ.variants(q);
-  /* المرحلة 1: Autocomplete (سريع) لكل كتابة — يُغني القائمة بالأنواع والعناوين */
-  var acP=GQ.acAll(q,B,3).catch(function(){return[]});
-  /* المرحلة 2: بحث نصي لكل لغة × كتابة (متوازٍ، لا يوقفه فشل أي لغة) */
-  var jobs=[];
-  vs.forEach(function(v){jobs.push(GQ.text(v,B,0,still).then(function(lst){return{ok:1,l:lst}},function(){return{ok:0,l:[]}}))});
-  jobs.push(acP.then(function(l){return{ok:1,l:l}}));
-  return Promise.all(jobs).then(function(rs){
-    if(still&&still()===false)return{list:[],hint:null};
-    var all=GQ.merge(rs.map(function(r){return r.l}));
-    /* Autocomplete بلا إحداثيات: جلب الإحداثيات لأفضل المطابقات فقط (Details محدودة)، إن لم تكفِ النتائج النصية */
-    var withCoords=all.filter(function(c){return c.lat!=null});
-    var need=Math.max(0,8-withCoords.length);
-    var extraP=need>0?GQ.acCoordsAll(all.filter(function(c){return c.lat==null}),q,B,need).catch(function(){return[]}):Promise.resolve([]);
-    return extraP.then(function(extra){
-    withCoords=GQ.merge([withCoords,extra]);
-    var L=GQ.rank(q,withCoords,{locs:[],near:null,names:[]},B).filter(function(c){return c.ok||c.titleScore>=.6}).slice(0,10);
-    var out=L.map(function(c,i){c._hl=q;c.n=i+1;return c});
-    return{list:out,hint:null};
-    });
-  });
-};
-/* إزالة دبابيس نتائج البحث (عند اختيار وجهة أو تغيير النص) */
-rxClearPins=function(){var M=rxM();if(M)(RX._pins||[]).forEach(function(id){M.remove(id)});RX._pins=[]};
-var _rxPickS=rxPick;
-rxPick=function(k){var o=RX.list&&RX.list[k];if(o&&RX.res&&RX.res.indexOf(o)>=0){rxClearPins()}return _rxPickS.apply(this,arguments)};
-/* دبابيس مرقّمة لنتائج البحث على الخريطة (لا تزاحم علامة الوجهة) */
-rxDrawPins=function(){
-  var M=rxM();
-  if(!M)return;
-  /* أزل الدبابيس السابقة */
-  (RX._pins||[]).forEach(function(id){M.remove(id)});
-  RX._pins=[];
-  (RX.res||[]).forEach(function(c,i){
-    if(c.lat==null)return;
-    M.marker('gqp'+i,{lat:+c.lat,lng:+c.lon,cls:'gqp',html:'<b>'+(i+1)+'</b>',label:c.title,onclick:function(){var k=RX.list.indexOf(c);if(k>=0)rxPick(k)}});
-    RX._pins.push('gqp'+i);
-  });
-};
-
+/* «متابعة» مع نص مكتوب دون اختيار اقتراح: نفس الحل الكامل */
 rsOne=function(t){
   var q=(RX.typed[t]||'').trim(),n=_rxSN;
   var same=function(){return rxOn()&&RX.step==='search'&&(RX.typed[t]||'').trim()===q&&n===_rxSN};
-  if(GM.placesDown()){
+  if(!GM.on()||GM.placesDown()){
     /* بدون Google: اقتراح Photon ثم اختيار واضح أو قائمة */
     var got=null;
     return _gmSuggestOsm(q,same,function(l){got=l}).then(function(){
@@ -11360,68 +10922,785 @@ wjRev=function(lat,lon,cb){
 };
 /* صفحة الفحص تبقى متاحة للمطوّر من الكونسول (gmDiagOpen()) دون أي زر على الخريطة */
 (function(){var o=window.gmDiagPaint;window.gmDiagPaint=function(){o();var b=document.getElementById('gmDiagBody');if(b)b.innerHTML+='<p><b>نوع خريطة Google: '+GM.rotType()+'</b>'+(GM.vector?'':'<small>الدوران مع اتجاه الحركة يعمل مع Map ID من نوع Vector (localStorage sd_gm_mapid)</small>')+'</p>'}})();
-/* ================= تحسينات الواجهة: كتابة أسرع، قائمة أطول، رسائل أوضح
-   (تُعرَّف في آخر الملف لتطغى على أغلفة Google التي تلفّ rxList/rxSubmit بقاعدة «3 أحرف») ================= */
-/* الكتابة: الاقتراحات تبدأ من حرفين للوجهة (3 للانطلاق)، مهلة 250 ms، وتُلغى النتائج الأقدم */
+</script>
+<style>
+/* v243 */
+.rxgps{white-space:pre-line}
+.smk.me.lost .in{background:#94a3b8;box-shadow:0 0 0 9px #94a3b833,0 2px 6px #0006}
+.smk.me.lost .cone{display:none}
+.rxzoom button.lvon{background:#2563eb;color:#fff}
+.rxzoom button.lvon svg{color:#fff;stroke:currentColor}
+</style>
+<script>
+/* ===== v243: تتبّع الموقع المباشر =====
+   السبب القديم: مراقبة GPS كانت تُوقَف بعد قراءتين دقيقتين أو بعد مدة قصيرة، فتتجمد النقطة الزرقاء.
+   الآن: مراقبة واحدة مستمرة ما دامت خريطة الراكب ظاهرة، وتتوقف عند إغلاقها أو إخفاء التطبيق (للبطارية). */
+var LV={watch:null,fix:null,rx:0,state:'idle',own:false,follow:true,pinFollow:false,inSet:false,named:null,nameAt:0,naming:0,seq:0,probeAt:0,restartAt:0,startAt:0,bad:0,paintAt:0};
+var LV_ME=/^(موقعي الحالي|Ma position|آخر موقع معروف)$/;
+var LV_OPT={enableHighAccuracy:true,maximumAge:0,timeout:20000};
+function lvfDist(a,b){return txHav(a.lat,a.lng!=null?a.lng:a.lon,b.lat,b.lng!=null?b.lng:b.lon)*1000}
+function lvfOnRx(){var o=$('ov');return !!($('rxMap')&&rxOn()&&(!o||o.classList.contains('on')))}
+function lvfOnTrip(){return !!($('trMap')&&typeof TR!=='undefined'&&TR.r&&/^(searching|accepted|arrived|started)$/.test(TR.r.status))}
+function lvfNeeded(){return !document.hidden&&(lvfOnRx()||lvfOnTrip())}
+function lvfStop(){
+  if(LV.watch!=null){try{navigator.geolocation.clearWatch(LV.watch)}catch(e){}LV.watch=null}
+}
+function lvfStart(){
+  if(LV.watch!=null||!navigator.geolocation||LV.state==='denied')return;
+  LV.startAt=Date.now();LV.watch=navigator.geolocation.watchPosition(lvfFix,lvfErr,LV_OPT);
+}
+/* قراءة جديدة فوراً: دقيقة، ومعها قراءة سريعة من الشبكة إن لم يكن لدينا موقع حيّ */
+function lvfProbe(quick){
+  if(!navigator.geolocation)return;LV.probeAt=Date.now();
+  navigator.geolocation.getCurrentPosition(function(p){lvfFix(p,true)},lvfErr,{enableHighAccuracy:true,maximumAge:0,timeout:12000});
+  if(quick)navigator.geolocation.getCurrentPosition(function(p){if(LV.state!=='live'&&p.coords.accuracy<=2000)lvfFix(p)},function(){},{enableHighAccuracy:false,maximumAge:10000,timeout:6000});
+}
+function lvfErr(e){
+  if(e&&e.code===1){
+    LV.state='denied';lvfStop();GEO.fresh=0;
+    if(lvfOnRx()&&(LV.own||!RJ.fC)){RX.gps='denied';rxStatus();rxFromShow();rxDraw()}
+    return;
+  }
+  if(!LV.fix||Date.now()-LV.rx>25000)lvfLost();
+}
+function lvfLost(){
+  if(LV.state==='denied'||LV.state==='lost')return;
+  if(!LV.fix){
+    if(Date.now()-LV.startAt<20000)return;
+    if(lvfOnRx()&&RX.gps==='load'){RX.gps='fail';rxStatus();rxFromShow()}return;
+  }
+  LV.state='lost';lvfPaint();
+}
+function lvfFix(pos,fresh){
+  var c=pos&&pos.coords;if(!c)return;
+  var now=Date.now(),ts=fresh?now:(pos.timestamp||now);
+  /* قراءة قديمة مخزّنة لا تُعرض على أنها مكانك الآن */
+  if(now-ts>30000)return;
+  var p={lat:+c.latitude.toFixed(6),lon:+c.longitude.toFixed(6),acc:Math.round(c.accuracy||9999),ts:ts,hdg:c.heading!=null&&isFinite(c.heading)?+c.heading:null,spd:c.speed!=null&&isFinite(c.speed)?+c.speed:null};
+  var old=LV.fix;
+  if(old&&LV.state==='live'){
+    if(p.ts<old.ts)return;
+    var d=lvfDist(old,p),age=now-LV.rx;
+    /* قراءة ضعيفة تتفق مع الموقع الدقيق: الإشارة حيّة، ونُبقي النقطة الأدق */
+    if(age<15000&&p.acc>Math.max(60,old.acc*3)&&d<p.acc+old.acc){LV.rx=now;return}
+    /* قفزة مستحيلة وبدقة أسوأ: ننتظر تأكيدها */
+    if(d>150&&p.acc>old.acc&&d/Math.max(1,(p.ts-old.ts)/1000)>70&&++LV.bad<3)return;
+    /* اهتزاز بسيط وأنت واقف */
+    if(d<Math.min(7,Math.max(3,p.acc*.4))){p.lat=old.lat;p.lon=old.lon;p.acc=Math.min(p.acc,old.acc)}
+  }
+  LV.bad=0;LV.fix=p;LV.rx=now;LV.state='live';
+  GEO.lat=p.lat;GEO.lon=p.lon;GEO.fresh=now;GEO.hdg=p.hdg;GEO.spd=p.spd;geoStore();
+  window.GMFIX={pos:pos,at:now};
+  if(typeof GL!=='undefined')GL.last={lat:p.lat,lon:p.lon,acc:p.acc,at:now,hdg:p.hdg,spd:p.spd,name:''};
+  lvfApply();
+}
+/* النقطة الزرقاء تنزلق إلى موضعها الجديد بدل القفز */
+function lvfMoveDot(el,id){
+  var M=el&&el._sm,m=M&&M.mk[id];if(!m||!LV.fix)return;
+  M.marker(id,{lat:LV.fix.lat,lng:LV.fix.lon,cls:m.el.className.replace(/^smk /,''),anim:900});
+}
+function lvfSetFrom(p){
+  LV.inSet=true;rxSet('from',{lat:p.lat,lon:p.lon},LV.named&&RJ.fT&&!LV_ME.test(RJ.fT)&&lvfDist(LV.named,p)<=60?RJ.fT:'موقعي الحالي');LV.inSet=false;RJ.fMine=true;
+}
+/* العنوان: يُطلب من جديد فقط بعد حركة حقيقية أو تحسّن كبير في الدقة، ولا يبقى عنوان مكان ابتعدت عنه */
+function lvfName(){
+  var p=LV.fix;if(!p||!LV.own||!RJ.fC)return;
+  var n=LV.named,far=n?lvfDist(n,p):1e9;
+  if(n&&far>60&&!LV_ME.test(RJ.fT)){RJ.fT='موقعي الحالي';GEO.name=''}
+  var need=!n||far>Math.max(35,Math.min(p.acc,120)*.6)||(n.acc>40&&p.acc<n.acc/2);
+  if(!need||Date.now()-LV.nameAt<5000)return;
+  var q={lat:p.lat,lon:p.lon,acc:p.acc},seq=++LV.seq;LV.named=q;LV.nameAt=Date.now();
+  wjRev(q.lat,q.lon,function(name){
+    if(seq!==LV.seq||!LV.own||!lvfOnRx())return;
+    if(!name){LV.named=null;return}
+    if(LV.fix&&lvfDist(q,LV.fix)>60){LV.named=null;return}
+    RJ.fT=name;GEO.name=name;geoStore();rxFromShow();rxStatus();
+  },q.acc);
+}
+function lvfApply(){
+  var p=LV.fix;if(!p)return;
+  if(lvfOnTrip()){lvfMoveDot($('trMap'),'p:me')}
+  if(!lvfOnRx())return;
+  var st=RX.step;
+  RX.acc=p.acc;RX.prov=false;
+  lvfMoveDot($('rxMap'),'me');
+  if(st==='search'){
+    if(LV.own){
+      RX.gps='ok';
+      var first=!RJ.fC;
+      if(first||lvfDist(RJ.fC,p)>Math.max(8,Math.min(p.acc,60)*.35)){lvfSetFrom(p);if(first)rnSoon()}
+      RJ.fMine=true;lvfName();rxFromShow();rxStatus();
+    }
+    rxDraw();
+  }else if(st==='pick'){
+    if(LV.pinFollow){
+      RX.gps='ok';var moved=lvfDist(RX.c,p);
+      if(moved>12){RX.c={lat:p.lat,lon:p.lon};RX.z=Math.max(RX.z,17);rxDraw();rxName()}else rxDraw();
+      rxStatus();
+    }else rxDraw();
+  }else if(st==='cars'){
+    /* إن ابتعدت كثيراً عن نقطة الانطلاق نحدّثها مع السعر أمامك، لا خفية */
+    if(LV.own&&RJ.fC&&RJ.tC&&p.acc<=60&&lvfDist(RJ.fC,p)>150&&!(typeof TR!=='undefined'&&TR.sending)&&RX.route&&!RX.route.loading){
+      lvfSetFrom(p);LV.named=null;toast('تحرّكت من مكانك، حدّثنا نقطة الانطلاق والسعر');lvfName();rxRoute();
+    }else{
+      if(LV.own&&RJ.fC&&lvfDist(RJ.fC,p)<=150)lvfName();
+      rxDraw();
+    }
+  }else rxDraw();
+}
+function lvfPaint(){
+  if(!lvfOnRx())return;
+  rxDraw();if(RX.step==='search'){rxFromShow();rxStatus()}else if(RX.step==='pick')rxStatus();
+}
+/* المشرف: يشغّل المراقبة عند الحاجة ويوقفها، ويكشف انقطاع الإشارة */
+function lvfTick(){
+  if(!lvfNeeded()){lvfStop();return}
+  var now=Date.now();
+  if(LV.watch==null){if(LV.state!=='denied'){lvfStart();lvfProbe(LV.state!=='live')}return}
+  if(!LV.fix){if(now-LV.startAt>21000)lvfLost();return}
+  var age=now-LV.rx;
+  /* وأنت واقف قد لا يرسل الهاتف قراءات: نسأله بدل أن نفترض أن الإشارة انقطعت */
+  if(age>10000&&now-LV.probeAt>9000)lvfProbe(false);
+  if(age>25000){
+    lvfLost();
+    if(now-LV.restartAt>30000){LV.restartAt=now;lvfStop();lvfStart()}
+  }
+  if(LV.state==='lost'&&now-LV.paintAt>4000){LV.paintAt=now;lvfPaint()}
+}
+setInterval(lvfTick,1000);
+document.addEventListener('visibilitychange',function(){
+  if(document.hidden){lvfStop();return}
+  if(LV.state==='denied')LV.state='idle';
+  if(LV.fix&&Date.now()-LV.rx>10000)LV.state='lost';
+  if(lvfNeeded()){lvfStart();lvfProbe(true);lvfPaint()}
+});
+/* زر «موقعي»: قراءة حقيقية جديدة الآن، ثم متابعة مستمرة */
+rxLocate=function(){
+  if(!navigator.geolocation){RX.gps='fail';rxStatus();rxFromShow();return}
+  var st=RX.step,live=LV.state==='live'&&Date.now()-LV.rx<6000;
+  if(LV.state==='denied')LV.state='idle';
+  if(!live){LV.state='idle';LV.fix=null;GEO.fresh=0}
+  RX.userView=false;
+  if(st==='search'){
+    LV.own=true;LV.follow=true;LV.named=null;LV.nameAt=0;
+    if(!live){RX.gps='load';RX.acc=0;RJ.fC=null;RJ.fT='';RJ.fMine=false;rxStatus();rxFromShow()}
+  }else if(st==='pick'){LV.pinFollow=true;if(!live){RX.gps='load';rxStatus()}}
+  else{
+    var M=rxM();if(live&&M){RX.userView=true;M.chase=null;M.setView(LV.fix.lat,LV.fix.lon,16);M.onEnd&&M.onEnd()}
+  }
+  lvfStop();lvfStart();lvfProbe(true);
+  if(live)lvfApply();else rxDraw();
+};
+var _lvOpen=rxOpen;
+rxOpen=function(){
+  var fresh=LV.state==='live'&&Date.now()-LV.rx<6000;
+  LV.own=true;LV.follow=true;LV.pinFollow=false;LV.named=null;LV.nameAt=0;LV.seq++;RJ.fMine=false;
+  if(!fresh){LV.state='idle';LV.fix=null;GEO.fresh=0}
+  var r=_lvOpen.apply(this,arguments);lvfTick();return r;
+};
+/* متى تتوقف نقطة الانطلاق عن اتباعك: حين تختار أنت مكاناً آخر */
+var _lvSet=rxSet;rxSet=function(t){var r=_lvSet.apply(this,arguments);if(t==='from'&&!LV.inSet){LV.own=false;RJ.fMine=false}return r};
+var _lvType=rxType;rxType=function(q){if(RX.tgt==='from'){LV.own=false;RJ.fMine=false;LV.seq++}return _lvType.apply(this,arguments)};
+var _lvOnMap=rxOnMap;
+rxOnMap=function(){
+  if(RX.tgt==='from'){LV.wasOwn=LV.own;LV.own=false;LV.pinFollow=false;LV.seq++}
+  return _lvOnMap.apply(this,arguments);
+};
+var _lvConfirm=rxConfirm;
+rxConfirm=function(){
+  var pick=RX.step==='pick',was=LV.wasOwn,k=pick?{lat:RX.c.lat,lon:RX.c.lon}:null;
+  var r=_lvConfirm.apply(this,arguments);
+  if(pick&&RX.step!=='pick'){
+    /* أكّدت الدبوس على مكانك الحالي نفسه: تبقى «موقعي الحالي» */
+    if((was||LV.pinFollow)&&LV.state==='live'&&k&&lvfDist(k,LV.fix)<15){LV.own=true;RJ.fMine=true;rxFromShow()}
+    LV.pinFollow=false;
+  }
+  return r;
+};
+var _lvReq=rxRequest;
+rxRequest=function(){
+  /* لا نرسل للسائق موقعاً انقطعت إشارته دون أن تؤكده */
+  if(LV.own&&LV.state==='lost'&&RX.step==='cars'){RX.pinKey='';toast('إشارة موقعك منقطعة: تأكد من مكانك على الخريطة')}
+  return _lvReq.apply(this,arguments);
+};
+var _lvZoom=rxZoom;
+rxZoom=function(d){
+  var keep=LV.follow&&!RX.userView&&RX.step==='search';
+  var r=_lvZoom.apply(this,arguments);
+  if(keep){RX.userView=false;var M=rxM();if(M){M.chase='me';LV.zoom=Math.max(M.min,Math.min(M.max,M.z+d))}}
+  return r;
+};
+var _lvDraw=rxDraw;
+rxDraw=function(){
+  var M=lvfOnRx()?rxM():null,following=M&&M.lvFollowing,z=M?M.z:0;
+  var r=_lvDraw.apply(this,arguments);
+  M=lvfOnRx()?rxM():null;if(!M)return r;
+  if(!M.lvHook){M.lvHook=true;var os=M.onStart;M.onStart=function(){LV.follow=false;LV.pinFollow=false;M.chase=null;M.lvFollowing=false;if(os)os();lvfButton()}}
+  if(M.mk.me){
+    var el=M.mk.me.el,lost=LV.state==='lost';if(el.classList.contains('lost')!==lost)el.classList.toggle('lost',lost);
+  }
+  var f=LV.follow&&!RX.userView&&RX.step==='search'&&!!M.mk.me;
+  if(f){M.chase='me';if(following&&z){M.z=LV.zoom||z;LV.zoom=0}M.render()}
+  M.lvFollowing=f;lvfButton();
+  return r;
+};
+function lvfButton(){
+  var b=document.querySelector('#rxMap .rxzoom button[aria-label="GPS"]');if(!b)return;
+  var on=LV.follow&&!RX.userView&&RX.step==='search'&&LV.state==='live';
+  if(b.classList.contains('lvon')!==on){b.classList.toggle('lvon',on);b.setAttribute('aria-pressed',String(on))}
+}
+function lvfField(){
+  var e=$('rxFrom');if(!e||!LV.own||!RJ.fC||RX.gps!=='ok'||(document.activeElement===e&&RX.tgt==='from'&&RX.q))return;
+  e.value=LV.state==='lost'?'آخر موقع معروف':'موقعي الحالي';
+}
+var _lvShow=rxFromShow;rxFromShow=function(){var r=_lvShow.apply(this,arguments);lvfField();return r};
+var _lvFocus=rxFocus;rxFocus=function(){var r=_lvFocus.apply(this,arguments);lvfField();var e=$('rxFrom');if(e&&RX.tgt==='from'&&e.value)e.select();return r};
+var _lvStatus=rxStatus;
+rxStatus=function(){
+  var r=_lvStatus.apply(this,arguments),e=$('rxGps');
+  if(!e||!LV.fix||RX.gps!=='ok'||!((RX.step==='search'&&LV.own)||(RX.step==='pick'&&LV.pinFollow)))return r;
+  var a=LV.fix.acc,acc=a<1000?a+' م':(a/1000).toFixed(1)+' كم',addr=RX.step==='search'&&RJ.fT&&!LV_ME.test(RJ.fT)?RJ.fT:'';
+  var t,cls;
+  if(LV.state==='lost'){cls='weak';var s=Math.round((Date.now()-LV.rx)/1000);t='⚠️ انقطعت إشارة GPS منذ '+(s<90?s+' ث':Math.round(s/60)+' د')+' — هذا آخر موقع معروف وليس مكانك الآن'}
+  else if(a>50){cls='weak';t='🟠 الموقع غير دقيق ± '+acc+' — نحسّنه تلقائياً، أو صحّحه على الخريطة'}
+  else{cls='ok';t='🟢 تتبّع مباشر · الدقة ± '+acc}
+  if(addr)t+='\n📍 '+(a>50||LV.state==='lost'?'تقريباً: ':'')+addr;
+  e.className='rxgps '+cls;if(e.textContent!==t)e.textContent=t;
+  return r;
+};
+var _lvLbl=wjFromLbl;wjFromLbl=function(){var t=_lvLbl.apply(this,arguments);return LV_ME.test(t)?'موقع الزبون على الخريطة':t};
+/* العنوان: لا يُستعمل عنوان محل أو منشأة اسماً لمكانك */
+gmAddr=function(j){
+  var biz=/^(establishment|point_of_interest|premise|subpremise|plus_code|store|food|restaurant)$/,plus=/^[23456789CFGHJMPQRVWX]{4,8}\+[23456789CFGHJMPQRVWX]{2,3}\s*/;
+  var best=((j&&j.results)||[]).filter(function(r){return r.formattedAddress&&!(r.types||[]).some(function(x){return biz.test(x)})})[0];
+  if(!best)return '';
+  return String(best.formattedAddress).split(/[،,]/).map(function(s){return s.trim().replace(plus,'')}).filter(function(s){return s&&!/^(الجزائر|Algeria|Algérie)$/.test(s)}).slice(0,2).join('، ');
+};
+/* «قرب …» فقط إذا كانت الدقة 25 م أو أفضل والمعلم على بعد 40 م على الأكثر */
+function lvfLandmark(lat,lon){
+  return gqFetch('https://places.googleapis.com/v1/places:searchNearby',{method:'POST',headers:{'Content-Type':'application/json','X-Goog-Api-Key':GM.key,'X-Goog-FieldMask':'places.displayName,places.primaryType,places.location'},body:JSON.stringify({locationRestriction:{circle:{center:{latitude:+lat,longitude:+lon},radius:40}},maxResultCount:10,languageCode:'ar',regionCode:'dz',rankPreference:'DISTANCE'})}).then(function(j){
+    var p=(j.places||[]).filter(function(p){var l=p.location;return GM_MARK.test(p.primaryType||'')&&p.displayName&&l&&lvfDist({lat:+lat,lng:+lon},{lat:l.latitude,lng:l.longitude})<=40})[0];
+    return p?GQ.clean(p.displayName.text).replace(/[،,]+/g,' ').slice(0,40):'';
+  },function(){return ''});
+}
+wjRev=function(lat,lon,cb,acc){
+  if(!GM.on())return _gmRevOsm(lat,lon,cb);
+  var done=false,finish=function(n){if(done)return;done=true;clearTimeout(to);cb(n||'')};
+  var osm=function(){if(done)return;_gmRevOsm(lat,lon,finish);setTimeout(function(){finish('')},2500)};
+  var to=setTimeout(osm,6000);
+  gqFetch('https://geocode.googleapis.com/v4/geocode/location/'+(+lat).toFixed(6)+','+(+lon).toFixed(6)+'?languageCode=ar&regionCode=dz&key='+encodeURIComponent(GM.key)).then(function(j){
+    GM.note('geo');var n=gmPlaceName(j);
+    if(acc>25)return finish(n);
+    return lvfLandmark(lat,lon).then(function(m){finish(m&&n.indexOf(m)<0?[n,'قرب '+m].filter(Boolean).join('، '):n)});
+  }).catch(function(e){GM.note('geo',e);clearTimeout(to);osm()});
+};
+</script>
+<script>
+/* ===== v244: بحث الوجهة مثل Google Maps =====
+   - اقتراحات أثناء الكتابة من كل الجزائر (دون حد مسافة)؛ موقعك يُستعمل لعرض المسافة فقط.
+   - Google مباشرة عبر مكتبة الخريطة (Autocomplete + Text Search)؛ الخدمة الاحتياطية فقط عند عطل Google، ومع إظهار السبب.
+   - الأسماء الأجنبية بالنطق العربي («باي فوت»): قاموس + ما يتعلمه التطبيق من اختياراتك + كتابة لاتينية تقريبية.
+   - Enter أو زر البحث: بحث كامل، والنتائج مرقّمة على الخريطة وفي القائمة. */
+var GS={cache:{},keys:[],alias:{},note:'',lastErr:''};
+try{GS.alias=JSON.parse(localStorage.getItem('sd_gs_alias')||'{}')||{}}catch(e){GS.alias={}}
+function gsNorm(v){return String(v==null?'':v).normalize('NFD').replace(/[̀-ًͯ-ْـ]/g,'').toLowerCase().replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[’'`´\-_.]/g,' ').replace(/\s+/g,' ').trim()}
+function gsAr(s){return /[؀-ۿ]/.test(s)}
+function gsLang(s){return gsAr(s)?'ar':'fr'}
+/* كلمات يكتبها الجزائريون بالحروف العربية وأصلها فرنسي/إنجليزي */
+GS.LOAN={'باي فوت':'five foot','فايف فوت':'five foot','لابلاج':'la plage','لا بلاج':'la plage','لابلاش':'la plage','ماكدونالدز':'mcdonalds','ماكدونالد':'mcdonalds','بيتزا':'pizza','بيتزيريا':'pizzeria','كافي':'cafe','كافيه':'cafe','كافيتيريا':'cafeteria','ريستو':'resto','ريستوران':'restaurant','اوتيل':'hotel','لوتيل':'hotel','بنك':'banque','لابوست':'la poste','لا بوست':'la poste','البوسطه':'poste','بوسطه':'poste','لاغار':'la gare','لا غار':'la gare','لاقار':'la gare','ايكول':'ecole','ليسي':'lycee','كلينيك':'clinique','فارماسي':'pharmacie','فارمسي':'pharmacie','سوبيرات':'superette','سوبرات':'superette','مارشي':'marche','لافيل':'la ville','سيتي':'cite','بارك':'parc','ستاد':'stade','كومبليكس':'complexe','كوبليكس':'complexe','كمبلكس':'complexe','موبيليس':'mobilis','اوريدو':'ooredoo','جازي':'djezzy','مول':'mall','سنتر':'centre','سونطراك':'sonatrach','نفطال':'naftal','لاسام':'la samam','ابوراسيون':'operation'};
+GS.SEED={'باي فوت':'Five Foot Complex'};
+GS.LOANN={};Object.keys(GS.LOAN).forEach(function(k){GS.LOANN[gsNorm(k)]=GS.LOAN[k]});
+GS.LOANK=Object.keys(GS.LOANN).sort(function(a,b){return b.length-a.length});
+/* كتابة لاتينية تقريبية للنطق العربي (للبحث الاحتياطي فقط) */
+GS.LET={'ا':'a','ب':'b','ت':'t','ث':'th','ج':'dj','ح':'h','خ':'kh','د':'d','ذ':'d','ر':'r','ز':'z','س':'s','ش':'ch','ص':'s','ض':'d','ط':'t','ظ':'z','ع':'a','غ':'gh','ف':'f','ق':'k','ك':'k','ل':'l','م':'m','ن':'n','ه':'h','و':'ou','ي':'i','ى':'a','ة':'a','ء':'','أ':'a','إ':'i','آ':'a','ئ':'i','ؤ':'ou','گ':'g','ڤ':'v','پ':'p',' ':' '};
+function gsRule(q){return gsNorm(q).split('').map(function(c){return GS.LET[c]!=null?GS.LET[c]:(/[a-z0-9 ]/.test(c)?c:'')}).join('').replace(/\s+/g,' ').trim()}
+function gsVariants(q){
+  var n=gsNorm(q),ex=[],add=function(v){v=String(v||'').trim();if(v&&gsNorm(v)!==n&&ex.indexOf(v)<0)ex.push(v)};
+  if(GS.alias[n])add(GS.alias[n]);
+  if(GS.SEED[n])add(GS.SEED[n]);
+  if(gsAr(q)){
+    var s=' '+n+' ',ch=false;
+    GS.LOANK.forEach(function(k){if(s.indexOf(' '+k+' ')>=0){s=s.replace(' '+k+' ',' '+GS.LOANN[k]+' ');ch=true}});
+    if(ch)add(s.trim());
+    if(/^(اولاد|ولاد)\b/.test(n))add(n.replace(/^(اولاد|ولاد)/,/^اولاد/.test(n)?'ولاد':'اولاد'));
+    if(/^(اولاد|ولاد)\b/.test(n))add('ouled '+gsRule(n.replace(/^(اولاد|ولاد)\s*/,'')));
+  }else if(/^ouled?\b|^oulad\b/.test(n)){add(n.replace(/^ouled?|^oulad/,'oulad'));add(n.replace(/^ouled?|^oulad/,'ouled'))}
+  return{ex:ex.slice(0,3),rule:gsAr(q)?gsRule(q):''};
+}
+function gsErr(e){
+  var m=String(e&&e.message||e||''),c=(/\b([45]\d\d)\b/.exec(m)||[])[1]||'';
+  if(/PERMISSION_DENIED|\b403\b|not authorized|API.*not.*enabled|blocked/i.test(m))return 'مفتاح Google لا يسمح بخدمة الأماكن (403)';
+  if(/RESOURCE_EXHAUSTED|\b429\b|quota|limit/i.test(m))return 'انتهى الحد اليومي للمفتاح التجريبي (429)';
+  if(/Failed to fetch|network|NetworkError|offline|timeout|abort/i.test(m)||(typeof navigator!=='undefined'&&navigator.onLine===false))return 'لا يوجد اتصال بالإنترنت';
+  return 'خطأ Google'+(c?' ('+c+')':'')+': '+m.slice(0,60);
+}
+function gsMe(){return (typeof lvMe==='function'&&lvMe())||null}
+function gsDist(o){
+  if(o.d!=null&&isFinite(o.d))return o.d;
+  var me=gsMe();if(!me||o.lat==null)return null;
+  return Math.round(txHav(me.lat,me.lng,o.lat,o.lon)*1000);
+}
+function gsClean(v){return GQ.clean(String(v==null?'':v))}
+function gsKey(o){return o.id?'i:'+o.id:'n:'+gsNorm(o.title)+'|'+gsNorm(o.sub||'')}
+function gsRemember(k,v){GS.cache[k]=v;GS.keys.push(k);while(GS.keys.length>150)delete GS.cache[GS.keys.shift()]}
+/* اقتراحات Autocomplete: كل الجزائر. origin للمسافة فقط (لا تقييد) */
+function gsAC(q,lang){
+  var key='a:'+lang+'|'+q;if(GS.cache[key])return Promise.resolve(GS.cache[key]);
+  return GM.load().then(function(lib){
+    var P=lib.places;if(!GQ.tok)GQ.tok=new P.AutocompleteSessionToken();
+    var req={input:q,includedRegionCodes:['dz'],language:lang,region:'dz',sessionToken:GQ.tok},me=gsMe();
+    if(me)req.origin={lat:me.lat,lng:me.lng};
+    return P.AutocompleteSuggestion.fetchAutocompleteSuggestions(req);
+  }).then(function(j){
+    var l=(j.suggestions||[]).map(function(s){
+      var p=s.placePrediction;if(!p)return null;
+      var raw=String(p.mainText&&p.mainText.text||p.text&&p.text.text||'').trim(),title=gsClean(raw).replace(/[،,]+/g,' ').trim();
+      if(!title)return null;
+      var sub=gsClean(p.secondaryText&&p.secondaryText.text||'').split(/[،,]/).map(function(x){return x.trim()}).filter(function(x){return x&&!/^(الجزائر|Algeria|Algérie)$/.test(x)}).slice(0,3).join('، ');
+      var hl=(title===raw&&p.mainText&&p.mainText.matches)||[];
+      return{gp:p,id:p.placeId||'',title:title,name:title,sub:sub,addr:sub,t:sub?title+'، '+sub:title,types:p.types||[],d:p.distanceMeters!=null?+p.distanceMeters:null,hl:hl,g:1,lat:null,lon:null};
+    }).filter(Boolean);
+    GM.placesOk&&GM.placesOk();GM.note('search');gsRemember(key,l);return l;
+  });
+}
+/* بحث نصي: نتائج بإحداثيات حقيقية (مثل زر البحث في Google Maps) */
+function gsText(q,bias,lang){
+  var key='x:'+lang+'|'+q+'|'+(bias?bias.lat.toFixed(2)+','+bias.lng.toFixed(2):'');if(GS.cache[key])return Promise.resolve(GS.cache[key]);
+  return GM.load().then(function(lib){
+    var req={textQuery:q,fields:['id','displayName','formattedAddress','location','types'],maxResultCount:12,language:lang,region:'dz'};
+    if(bias)req.locationBias={lat:+bias.lat,lng:+bias.lng};
+    return lib.places.Place.searchByText(req);
+  }).then(function(j){
+    var l=((j&&j.places)||[]).map(function(p){
+      var l=p.location;if(!l)return null;
+      var lat=typeof l.lat==='function'?l.lat():l.lat,lng=typeof l.lng==='function'?l.lng():l.lng;if(!gmInDZ(+lat,+lng))return null;
+      var name=gsClean(p.displayName&&p.displayName.text||p.displayName||'').replace(/[،,]+/g,' ').trim();
+      var adr=gsClean(p.formattedAddress||'').split(/[،,]/).map(function(x){return x.trim()}).filter(function(x){return x&&x!==name&&!/^(الجزائر|Algeria|Algérie)$/.test(x)});
+      var title=name||adr.shift();if(!title)return null;
+      var sub=adr.slice(0,3).join('، ');
+      var o={id:p.id||'',title:title,name:title,sub:sub,addr:sub,t:sub?title+'، '+sub:title,types:p.types||[],lat:+lat,lon:+lng,g:1,d:null};
+      o.d=gsDist(o);return o;
+    }).filter(Boolean);
+    GM.placesOk&&GM.placesOk();GM.note('text');gsRemember(key,l);return l;
+  });
+}
+function gsMerge(lists,max){
+  var seen={},out=[];
+  lists.forEach(function(l){(l||[]).forEach(function(o){
+    var k=gsKey(o),k2='n:'+gsNorm(o.title)+'|'+gsNorm(o.sub||'');
+    if(seen[k]||seen[k2])return;seen[k]=seen[k2]=1;out.push(o);
+  })});
+  return out.slice(0,max||8);
+}
+/* الاقتراحات أثناء الكتابة */
+GS.suggest=function(q,still,show){
+  if(!GM.on())return Promise.reject(new Error('google_off'));
+  var V=gsVariants(q),P={main:[],ex:[],txt:[]},lang=gsLang(q),fails=0,tot=0,first=null;
+  var emit=function(more){if(still()){var l=gsMerge([P.ex,P.main,P.txt],8);if(l.length||!more)show(l,more)}};
+  var run=function(f,dst,max){tot++;return f().then(function(l){P[dst]=P[dst].concat(l);emit(true)},function(e){fails++;if(!first)first=e;GS.lastErr=gsErr(e);return null})};
+  var jobs=[run(function(){return gsAC(q,lang)},'main')];
+  V.ex.forEach(function(v){jobs.push(run(function(){return gsAC(v,gsLang(v))},'ex'))});
+  return Promise.all(jobs).then(function(){
+    if(!still())return;
+    if(fails&&fails>=tot)throw first||new Error('search_failed');
+    /* نتائج قليلة: بحث نصي (بالكتابة الأصلية والتقريبية) حتى لا تُترك قائمة فارغة */
+    var have=gsMerge([P.ex,P.main],8).length;
+    if(have>=4)return emit(false);
+    var more=[run(function(){return gsText(q,null,lang)},'txt')],me=gsMe();
+    if(me)more.push(run(function(){return gsText(q,me,lang)},'txt'));
+    if(V.rule&&have<2)more.push(run(function(){return gsText(V.rule,me,'fr')},'txt'));
+    return Promise.all(more).then(function(){emit(false)});
+  });
+};
+/* البحث الكامل (Enter / زر ابحث / متابعة) */
+GS.full=function(q){
+  if(!GM.on())return Promise.reject(new Error('google_off'));
+  var V=gsVariants(q),lang=gsLang(q),me=gsMe(),P={ex:[],t:[],ac:[]},fails=0,tot=0,first=null;
+  var run=function(f,dst){tot++;return f().then(function(l){P[dst]=P[dst].concat(l)},function(e){fails++;if(!first)first=e;GS.lastErr=gsErr(e)})};
+  var jobs=[run(function(){return gsText(q,null,lang)},'t')];
+  if(me)jobs.push(run(function(){return gsText(q,me,lang)},'t'));
+  V.ex.forEach(function(v){jobs.push(run(function(){return gsText(v,null,gsLang(v))},'ex'))});
+  return Promise.all(jobs).then(function(){
+    if(fails&&fails>=tot)throw first||new Error('search_failed');
+    var have=gsMerge([P.ex,P.t],12).length,more=[];
+    if(have<3){more.push(run(function(){return gsAC(q,lang)},'ac'));if(V.rule)more.push(run(function(){return gsText(V.rule,me,'fr')},'t'))}
+    return Promise.all(more);
+  }).then(function(){return gsMerge([P.ex,P.t,P.ac],12)});
+};
+/* ---------- الاقتراح أثناء الكتابة: أسرع، من حرفين لثلاثة، والبديل عند عطل Google فقط ---------- */
 phType=function(){
   var t=RX.q.trim(),n=_rxSN;clearTimeout(PH.timer);
-  var min=RX.tgt==='to'?2:3;
-  if(t.length<min){RX.ac='';if(RX.step==='search'&&RX.tgt==='to'){RX.find='';rxList()}return}
-  RX.ac='load';RX.acQ=t;rxList();
+  if(t.length<3){RX.ac='';return}
+  RX.ac='load';RX.acQ=t;RX.gsNote='';rxList();
   PH.timer=setTimeout(function(){
     var still=function(){return n===_rxSN&&rxOn()&&RX.step==='search'&&RX.q.trim()===t};
     if(!still())return;
-    var done=function(l){if(!still())return;RX.sug=l;RX.sugQ=t;RX.ac='done';rxList()};
-    Promise.resolve().then(function(){return phSuggest(t,still,done)}).catch(function(e){
+    var put=function(l,more){if(!still())return;RX.sug=l;RX.sugQ=t;RX.ac=more?'load':'done';rxList()};
+    GS.suggest(t,still,put).catch(function(e){
       if(!still()||(e&&e.message==='stale'))return;
+      GS.lastErr=gsErr(e);RX.gsNote='نتائج احتياطية لأن بحث Google لم يعمل: '+GS.lastErr;
+      return _gmSuggestOsm(t,still,put);
+    }).catch(function(e){
+      if(!still())return;
       if(RX.sugQ!==t||!RX.sug.length){RX.sug=[];RX.sugQ=t;RX.ac='error'}else RX.ac='done';
       rxList();
     });
-  },250);
+  },t.length<=3?40:110);
 };
-/* تغيير الحقل/النص: يلغي بحث Enter جارياً ويخفي نتائجه القديمة */
-var _rxTypeS=rxType;
-rxType=function(q){
-  if(RX.find==='done'||RX.find==='error'||RX.find==='load'){RX.res=[];RX.find='';if(RX._pins){var M=rxM();if(M)(RX._pins||[]).forEach(function(id){M.remove(id)});RX._pins=[]}}
-  _rxTypeS(q);
-};
-var _rxFocusS=typeof rxFocus==='function'?rxFocus:null;
-if(_rxFocusS)rxFocus=function(t){if(RX.res&&RX.res.length){RX.res=[];RX.find='';rxDrawPins()}return _rxFocusS.apply(this,arguments)};
-/* القائمة: حتى 10 نتائج، رسائل واضحة، «حدّد على الخريطة» عند الحاجة فقط */
-rxList=function(){
-  var el=$('rxList');if(!el)return;
-  if(!el._kf){el._kf=1;el.addEventListener('pointerdown',function(e){if(rxTyping())e.preventDefault()})}
-  var t=RX.q.trim(),out=[],sb=$('rxSb'),names={};
-  var recs=(RJ.recent||[]).filter(function(r){return r.lat!=null});
-  var rec=function(r){return{t:r.t,lat:r.lat,lon:r.lon,rec:1}};
-  var results=RX.find==='done'?RX.res:[];
-  var server=results.length?results:(RX.sugQ&&RX.sugQ===t?RX.sug:(RX.ac==='load'&&RX.sugQ&&t.indexOf(RX.sugQ)===0?RX.sug:[]));
-  if(!t)out=recs.map(rec);
-  else{
-    recs.forEach(function(r){if(out.length<3&&phScore(t,r.t).ok)out.push(rec(r))});
-    out.forEach(function(o){names[o.t]=1});
-    (server||[]).forEach(function(o){if(!names[o.t]&&out.length<10)out.push(o)});
+/* ---------- البحث الكامل ---------- */
+function gsPins(list){
+  var M=rxM();if(!M||RX.step!=='search')return;
+  RX.srOn=true;RX.userView=true;LV.follow=false;M.chase=null;
+  var shown={},pts=[];
+  list.filter(function(o){return o.lat!=null}).slice(0,9).forEach(function(o,i){
+    var id='sr'+i;shown[id]=1;pts.push({lat:o.lat,lng:o.lon});
+    M.marker(id,{lat:o.lat,lng:o.lon,cls:'srp',label:o.title,html:'<b>'+(i+1)+'</b>',onclick:function(){var k=RX.list.findIndex(function(r){return r===o||(r.lat===o.lat&&r.lon===o.lon&&r.title===o.title)});if(k>=0)rxPick(k)}});
+  });
+  M.keep('sr',shown);
+  if(pts.length){
+    var me=gsMe();
+    if(pts.length===1)M.setView(pts[0].lat,pts[0].lng,15.5);
+    else{
+      var near=me?pts.filter(function(p){return txHav(me.lat,me.lng,p.lat,p.lng)<60}):[];
+      M.fit(pts,{t:56,b:40,l:44,r:44});
+    }
+    RX.c={lat:M.lat,lon:M.lng};RX.z=M.z;
   }
-  RX.list=out;
-  var hasServer=!!(server&&server.length),msg='';
-  if(sb)sb.hidden=!(t.length>=2&&RX.find!=='load'&&RX.ac!=='load'&&!results.length);
-  if(RX.find==='load')msg='جاري البحث…';
-  else if(RX.find==='error')msg='تعذّر البحث. تحقق من الإنترنت أو حدّد على الخريطة';
-  else if(RX.find==='done'&&!RX.res.length)msg='لم نجد «'+esc(t)+'». جرّب اسماً آخر أو حدّده على الخريطة';
-  else if(t&&t.length<2)msg='اكتب حرفين على الأقل…';
-  else if(t&&RX.ac==='load'&&!hasServer)msg='نبحث…';
-  else if(t&&RX.ac==='error')msg='تعذّر جلب الاقتراحات. تحقق من الإنترنت أو اضغط «ابحث»';
-  else if(t&&RX.ac==='done'&&!hasServer&&!results.length)msg='لا اقتراحات بعد — أكمل الكتابة أو اضغط «ابحث» لتشغيل البحث الكامل';
-  var showMap=!(results.length>1);
-  el.innerHTML=(msg?'<p class="rxmsg" role="status">'+msg+'</p>':'')+out.map(rxItem).join('')+(t&&showMap?'<button type="button" class="rxmapline" onclick="rxOnMap()">'+ic('pin',18)+'حدّد المكان على الخريطة</button>':'');
-  /* إخفاء شارة «حدّد على الخريطة» العلوية عندما تُعرض نتائج البحث */
-  var rm=document.querySelector('#rxMap .rxmapline');if(rm)rm.hidden=results.length>1;
+  rxList();
+}
+function gsPinsClear(){var M=rxM();RX.srOn=false;if(M)M.keep('sr',{})}
+var _gsDraw=rxDraw;
+rxDraw=function(){
+  var r=_gsDraw.apply(this,arguments);
+  if(RX.srOn&&RX.step!=='search')gsPinsClear();
+  return r;
 };
-/* الأغلفة القديمة (GM) تفرض 3 أحرف على زر البحث: نتجاوزها بعد التعريف */
-var _rxSubmitS=rxSubmit;
-rxSubmit=function(){return _rxSubmitS.apply(this,arguments)};
-</script>
+var _gsSubmitOld=rxSubmit;
+rxSubmit=function(){
+  var t=RX.q.trim(),n=++_rxSN;
+  if(t.length<2){toast('اكتب حرفين على الأقل');return}
+  if(!GM.on()){_rxSN--;return _gsSubmitOld.apply(this,arguments)}
+  phClear();RX.res=[];RX.find='load';RX.gsNote='';rxList();
+  if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+  var bx=$('rx');if(bx)bx.classList.remove('typing');
+  var still=function(){return n===_rxSN&&rxOn()&&RX.step==='search'};
+  GS.full(t).then(function(list){
+    if(!still())return;
+    RX.res=list;RX.find='done';rxList();
+    if(list.length===1&&list[0].lat!=null){var k=RX.list.indexOf(list[0]);if(k>=0){rxPick(k);return}}
+    gsPins(list);
+  },function(e){
+    if(!still())return;
+    GS.lastErr=gsErr(e);RX.gsNote='نتائج احتياطية لأن بحث Google لم يعمل: '+GS.lastErr;
+    _rxSN--;_gsSubmitOld.call(window);
+  });
+};
+/* «متابعة» والنص المكتوب بلا اختيار: نفس البحث الكامل */
+GQ.resolve=function(q,bias,still,opts){
+  return GS.full(q).then(function(list){
+    if(still&&!still())return{s:'stale',list:[],hint:null};
+    if(!list.length)return{s:'none',list:[],hint:null,msg:''};
+    var nq=gsNorm(q),same=list.filter(function(o){return gsNorm(o.title)===nq});
+    var one=list.length===1||(same.length===1&&list[0]===same[0]);
+    return one?{s:'one',list:[list[0]],hint:null}:{s:'many',list:list.slice(0,8),hint:null};
+  });
+};
+/* ما يتعلمه التطبيق: «باي فوت» ← Five Foot Complex بعد أن تختاره مرة */
+var _gsPick=rxPick;
+rxPick=function(k){
+  var o=RX.list&&RX.list[k],q=RX.q;
+  try{
+    if(o&&!o.rec&&o.g&&q&&gsAr(q)&&/[A-Za-z]/.test(o.title)&&!/[؀-ۿ]/.test(o.title)&&!GS.SEED[gsNorm(q)]){
+      GS.alias[gsNorm(q)]=o.title;var ks=Object.keys(GS.alias);if(ks.length>150)delete GS.alias[ks[0]];
+      localStorage.setItem('sd_gs_alias',JSON.stringify(GS.alias));
+    }
+  }catch(e){}
+  gsPinsClear();
+  return _gsPick.apply(this,arguments);
+};
+var _gsType=rxType;rxType=function(q){if(RX.srOn)gsPinsClear();RX.gsNote='';return _gsType.apply(this,arguments)};
+/* ---------- شكل القائمة ---------- */
+GS.IC={
+ pin:'<path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+ city:'<path d="M4 21V9l6-3v15M10 21V4l10 5v12M2 21h20"/>',
+ road:'<path d="M8 3L5 21M16 3l3 18M12 4v3M12 10v4M12 17v3"/>',
+ school:'<path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/>',
+ food:'<path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M17 3c-2 2-3 5-3 8h3v10"/>',
+ cafe:'<path d="M4 8h13v6a5 5 0 01-5 5H9a5 5 0 01-5-5zM17 9h2a2 2 0 010 5h-2M7 3v2M11 3v2"/>',
+ hosp:'<path d="M5 4h14v16H5zM12 8v8M8 12h8"/>',
+ mosque:'<path d="M12 3c-1 2-4 3-4 7h8c0-4-3-5-4-7zM6 10v11M18 10v11M4 21h16M9 21v-5a3 3 0 016 0v5"/>',
+ hotel:'<path d="M3 19V7M3 14h18v5M21 14v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/>',
+ store:'<path d="M4 9l1-5h14l1 5M4 9a2 2 0 004 0 2 2 0 004 0 2 2 0 004 0 2 2 0 004 0M5 11v9h14v-9"/>',
+ fuel:'<path d="M5 21V5a2 2 0 012-2h6a2 2 0 012 2v16M5 21h10M15 9h2a2 2 0 012 2v6a1.5 1.5 0 003 0V9l-3-3M7 8h6"/>',
+ park:'<path d="M12 3c-4 3-6 6-6 9a6 6 0 0012 0c0-3-2-6-6-9zM12 18v4"/>',
+ bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18"/>',
+ bus:'<path d="M5 4h14a1 1 0 011 1v12H4V5a1 1 0 011-1zM4 12h16M7 20v-3M17 20v-3"/>'
+};
+GS.KIND=[
+ [/^(administrative_area_level_1)$/,'city','ولاية'],[/^(administrative_area_level_2)$/,'city','دائرة'],[/^(administrative_area_level_3|administrative_area_level_4|locality)$/,'city','بلدية'],
+ [/^(sublocality|sublocality_level_1|neighborhood)$/,'city','حي'],[/^(route|street_address|intersection)$/,'road','شارع'],
+ [/^(university)$/,'school','جامعة'],[/^(school|primary_school|secondary_school)$/,'school','مدرسة'],
+ [/^(mosque)$/,'mosque','مسجد'],[/^(hospital)$/,'hosp','مستشفى'],[/^(doctor|dentist|health|medical_lab)$/,'hosp','صحة'],[/^(pharmacy|drugstore)$/,'hosp','صيدلية'],
+ [/^(cafe|coffee_shop)$/,'cafe','مقهى'],[/^(restaurant|food|meal_takeaway|fast_food_restaurant|pizza_restaurant|bakery)$/,'food','مطعم'],
+ [/^(hotel|lodging|guest_house)$/,'hotel','فندق'],[/^(supermarket|grocery_store|convenience_store)$/,'store','سوبرماركت'],
+ [/^(shopping_mall)$/,'store','مركز تجاري'],[/^(store|clothing_store|shoe_store|electronics_store)$/,'store','محل'],
+ [/^(bank|atm)$/,'bank','بنك'],[/^(gas_station)$/,'fuel','محطة وقود'],[/^(park|stadium|sports_complex|playground|amusement_park|beach)$/,'park','ترفيه ورياضة'],
+ [/^(train_station|bus_station|transit_station|airport|subway_station)$/,'bus','محطة'],[/^(city_hall|local_government_office|courthouse|post_office|police|fire_station)$/,'bank','إدارة']
+];
+function gsKind(o){
+  var t=o.types||[];
+  for(var i=0;i<GS.KIND.length;i++){var k=GS.KIND[i];if(t.some(function(x){return k[0].test(x)}))return{i:k[1],l:k[2]}}
+  return{i:'pin',l:''};
+}
+function gsDistTxt(d){
+  if(d==null||!isFinite(d))return '';
+  return d<950?(Math.max(10,Math.round(d/10)*10)+' م'):(d<10000?(d/1000).toFixed(1):Math.round(d/1000))+' كم';
+}
+function gsHl(o){
+  var t=String(o.title),h=(o.hl||[]).filter(function(m){return m&&m.endOffset>m.startOffset}).sort(function(a,b){return a.startOffset-b.startOffset});
+  if(!h.length)return esc(t);
+  var out='',p=0;h.forEach(function(m){if(m.startOffset<p)return;out+=esc(t.slice(p,m.startOffset))+'<mark>'+esc(t.slice(m.startOffset,m.endOffset))+'</mark>';p=m.endOffset});
+  return out+esc(t.slice(p));
+}
+rxItem=function(o,k){
+  if(o.rec){
+    var a=String(o.t).split('،'),tt=a.shift().trim(),rest=a.join('،').trim();
+    return '<div class="rxrow"><button type="button" class="rxitem gsi" onclick="rxPick('+k+')"><i class="gk">'+wjClock()+'</i><span><b dir="auto">'+esc(tt)+'</b>'+(rest?'<small dir="auto">'+esc(rest)+'</small>':'')+'</span></button><button type="button" class="rxdel" onclick="rxDel('+k+')" aria-label="حذف '+esc(tt)+'">✕</button></div>';
+  }
+  var title=o.title!=null?o.title:String(o.t).split('،')[0].trim(),sub=o.sub!=null?o.sub:String(o.t).split('،').slice(1).join('،').trim();
+  var K=gsKind(o),d=gsDistTxt(gsDist(o)),line=[K.l,sub].filter(Boolean).join(' · ');
+  var ix=(RX.srOn&&RX.find==='done'&&o.lat!=null)?(RX.res||[]).findIndex(function(r){return r===o||(r.lat===o.lat&&r.lon===o.lon&&r.title===o.title)}):-1;
+  var num=ix>=0&&ix<9?'<i class="gk gn">'+(ix+1)+'</i>':'<i class="gk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+GS.IC[K.i]+'</svg></i>';
+  return '<div class="rxrow"><button type="button" class="rxitem gsi" onclick="rxPick('+k+')">'+num+'<span><b dir="auto">'+gsHl(o)+'</b>'+(line?'<small dir="auto">'+esc(line)+'</small>':'')+'</span>'+(d?'<em class="gsd">'+d+'</em>':'')+'</button></div>';
+};
+var _gsList=rxList;
+rxList=function(){
+  var r=_gsList.apply(this,arguments),el=$('rxList');
+  if(el&&RX.gsNote&&RX.q.trim().length>=3){var p=document.createElement('p');p.className='rxmsg warn';p.textContent=RX.gsNote;el.insertBefore(p,el.firstChild)}
+  return r;
+};
+(function(){
+  var s=document.createElement('style');
+  s.textContent='.gsi .gk{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffffff14;color:#cbd5e1}.gsi .gk svg{width:21px;height:21px;stroke:currentColor}'
+   +'.gsi .gk.gn{background:#ff9900;color:#17110a;font-weight:800;font-size:15px;font-style:normal}.gsi mark{background:none;color:#fff;font-weight:800}.gsi b{font-weight:500}'
+   +'.gsi small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.gsi span{flex:1}.gsi .gsd{flex:none;font-style:normal;font-size:12.5px;color:#9fb0c3;margin-inline-start:6px;white-space:nowrap}'
+   +'.smk.srp .in{width:30px;height:30px;left:-15px;top:-15px;border-radius:50%;background:#ff9900;color:#17110a;border:2.5px solid #fff;box-shadow:0 2px 8px #0008;display:grid;place-items:center;font:800 14px system-ui}.smk.srp{z-index:6}';
+  document.head.appendChild(s);
+})();
 
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a635c7c6cf47cc47',t:'MTc5NjE2Njc4NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a635c7c6cf47cc47',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</script>
+<script>
+/* ===== v245: واجهة السائق الجديدة + شريط «متصل كسائق» في الأعلى ===== */
+var DR={};
+/* ---- 1) الشريط: أسفل رأس الصفحة مباشرة، ويختفي داخل صفحات الطاكسي ---- */
+function drPillPos(){
+  var p=$('txPill');if(!p)return;
+  var h=document.querySelector('header'),b=h?h.getBoundingClientRect().bottom:0;
+  var loc=document.querySelector('header + *'),lb=loc?loc.getBoundingClientRect().bottom:0;
+  var top=Math.max(8,Math.max(b,(lb>b&&lb-b<80)?lb:0)+6);
+  p.style.top=Math.round(top)+'px';
+}
+(function(){
+  var raf=0,f=function(){if(raf)return;raf=requestAnimationFrame(function(){raf=0;drPillPos()})};
+  window.addEventListener('scroll',f,{passive:true});window.addEventListener('resize',f);
+  document.addEventListener('scroll',f,{passive:true,capture:true});
+  var _p=txPill;txPill=function(){var r=_p.apply(this,arguments);drPillPos();return r};
+  setTimeout(f,300);
+})();
+/* ---- 2) واجهة السائق ---- */
+function drInitial(n){return esc(String(n||'?').trim().charAt(0).toUpperCase())}
+function drKpi(){
+  var body=$('txdBody'),s=TX.st;if(!body||!s||!s.reg||s.reg.status!=='approved')return;
+  var e=$('drvKpi');if(!e){e=document.createElement('div');e.id='drvKpi';body.appendChild(e)}
+  var g=s.reg,t=TX.stats,on=s.online,r=s.ride;
+  body.classList.toggle('drvride',!!r);body.classList.toggle('drvon',!!on);
+  var mp=$('txDMap');body.classList.toggle('drvnomap',!mp||mp.style.display==='none');
+  var k=function(l,v,u){return '<div><small>'+l+'</small><b>'+v+'</b>'+(u?'<i>'+u+'</i>':'')+'</div>'};
+  var h='<div class="drvme"><span class="drvav">'+drInitial(g.name)+'<u class="'+(on?'on':'')+'"></u></span><span class="drvnm"><b dir="auto">'+esc(g.name)+'</b><small dir="auto">'+esc(g.car)+' · '+esc(g.color)+'</small></span>'
+    +'<span class="drvplate" dir="ltr">'+esc(g.plate)+'</span></div>';
+  if(t)h+='<div class="drvk">'+k('أرباح اليوم',txM(t.today_sum),'')+k('رحلات اليوم',+t.today_n,'رحلة')+k('التقييم',t.rating?'★ '+(+t.rating):'—','')+'</div>';
+  if(!on&&!r)h+='<button type="button" class="drvgo" onclick="txToggle()"'+(TX.act?' disabled':'')+'><span>'+(TX.act?'لحظة…':'ابدأ العمل الآن')+'</span><small>تظهر للزبائن القريبين وتصلك الطلبات</small></button>';
+  txSet(e,h);
+}
+var _drPaint=txPaintD;
+txPaintD=function(){
+  var r=_drPaint.apply(this,arguments);
+  try{drKpi()}catch(e){}
+  return r;
+};
+(function(){
+  var s=document.createElement('style');
+  s.textContent=[
+  /* شريط الحالة */
+  '#txPill{bottom:auto!important;top:96px;z-index:70}#txPill button{min-height:34px!important;padding:0 14px!important;font-size:13px!important;border-radius:20px!important;box-shadow:0 6px 18px #0007}',
+  'body:has(#txd.txpage) #txPill,body:has(#rx) #txPill{display:none!important}',
+  /* الصفحة: خريطة أولاً */
+  '#txd.txpage{padding:0 0 24px}#txd .wjh{padding:10px 14px 10px}',
+  '#txdBody{position:relative;display:flex;flex-direction:column}',
+  '#txdBody>*{order:5}',
+  '#txdBody #txDMap{order:0;margin:0!important;border-radius:0 0 30px 30px;min-height:300px;box-shadow:0 12px 30px #0006}',
+  '#txdBody #txDMap:not(.navfull){height:50dvh!important}#txdBody #txDMap.navfull{min-height:0;border-radius:0}',
+  '#txdBody.drvride #txDMap:not(.navfull){height:46dvh!important}',
+  '#txdBody #txDEta{order:1;padding:0 14px}',
+  '#txdBody #drvKpi{order:2;padding:16px 14px 4px}',
+  '#txdBody #txCls{order:3;padding:0 14px}',
+  '#txdBody #txRide{order:4;padding:0 14px}',
+  '#txdBody #txNote{order:6;padding:0 14px}#txdBody #txStat{order:7;padding:0 14px}',
+  '#txdBody.drvnomap #txTop{position:relative;top:auto;margin:6px 14px 0}',
+  /* مفتاح الاتصال فوق الخريطة */
+  '#txdBody #txTop{position:absolute;top:10px;left:12px;right:12px;z-index:8;order:0;pointer-events:none}',
+  '#txdBody #txTop>*{pointer-events:auto}',
+  '#txdBody.drvride #txTop{display:none}',
+  '#txdBody:not(.drvride) #txDMap .smz{top:84px}',
+  '#txdBody.drvride #drvKpi{display:none}',
+  '#txTop .txme{display:none}',
+  '#txTop .txwarn{margin:7px 0 0;background:#3b0a0aee;border:1px solid #ef444477;color:#ffc9c4;padding:9px 12px;border-radius:14px;font-size:12.5px}',
+  '#txTop .txswitch{padding:9px 14px;border-radius:30px;gap:12px;background:#0b141cd9;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1.5px solid #ffffff2b;box-shadow:0 8px 22px #0008}',
+  '#txTop .txswitch i{width:50px;height:28px}#txTop .txswitch i:after{width:20px;height:20px;top:4px}#txTop .txswitch.on i:after{inset-inline-start:26px}',
+  '#txTop .txswitch b{font-size:14.5px}#txTop .txswitch small{font-size:11px;margin-top:1px}',
+  '#txTop .txswitch.on{border-color:#22c55e;background:#06281bdb}',
+  /* بطاقة السائق والأرقام */
+  '.drvme{display:flex;align-items:center;gap:12px}',
+  '.drvav{position:relative;flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:linear-gradient(145deg,#ffb340,#ff7a00);color:#1b1206;font-weight:900;font-size:22px}',
+  '.drvav u{position:absolute;right:-1px;bottom:0;width:15px;height:15px;border-radius:50%;background:#64748b;border:3px solid #0e1621}.drvav u.on{background:#22c55e}',
+  '.drvnm{flex:1;min-width:0}.drvnm b{display:block;font-size:17px;color:#fff;text-align:start}.drvnm small{display:block;margin-top:2px;font-size:12.5px;color:#9fb0c0;text-align:start}',
+  '.drvplate{flex:none;padding:6px 11px;border-radius:9px;background:#fff;color:#111;font-weight:900;font-size:13px;letter-spacing:.5px;border:2px solid #111;box-shadow:0 0 0 2px #fff}',
+  '.drvk{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:9px;margin-top:14px}',
+  '.drvk div{padding:12px 8px;border-radius:18px;background:linear-gradient(160deg,#16222f,#101a25);border:1px solid #ffffff14;text-align:center}',
+  '.drvk div:first-child{background:linear-gradient(150deg,#3a2606,#1c1305);border-color:#ff990055}',
+  '.drvk small{display:block;font-size:11.5px;color:#9fb0c0}.drvk b{display:block;margin-top:4px;font-size:19px;color:#fff;white-space:nowrap}.drvk div:first-child b{color:#ffb340;font-size:20px}.drvk i{font-style:normal;font-size:10.5px;color:#8696a8}',
+  '.drvgo{display:block;width:100%;margin-top:14px;padding:15px;border:0;border-radius:20px;background:linear-gradient(135deg,#22c55e,#15803d);color:#fff;font-family:inherit;box-shadow:0 10px 24px #16a34a55;cursor:pointer}',
+  '.drvgo span{display:block;font-size:18px;font-weight:900}.drvgo small{display:block;margin-top:3px;font-size:12px;opacity:.88}.drvgo:disabled{opacity:.6}',
+  /* انتظار الطلبات */
+  '#txRide .txwaitbox{margin-top:14px;padding:16px;border-radius:22px;background:linear-gradient(160deg,#0f2a1d,#0b1a14);border:1px solid #16a34a55}',
+  '#txRide .txwaitbox b{font-size:17px;color:#e8fff1}',
+  /* بطاقة الرحلة الجارية */
+  '#txRide .txcard.live{margin-top:14px;padding:16px;border-radius:26px;background:linear-gradient(170deg,#17222f,#0f1822);border:1px solid #ff990044;box-shadow:0 14px 34px #0007}',
+  '#txRide .txstep{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:20px;background:#ff99001f;border:1px solid #ff990066;color:#ffb340;font-size:14.5px;margin-bottom:12px}',
+  '#txRide .txstep:before{content:"";width:9px;height:9px;border-radius:50%;background:#ff9900;box-shadow:0 0 0 4px #ff990033}',
+  '#txRide .txwho{padding:11px 12px;border-radius:18px;background:#0c141c;border:1px solid #ffffff10}',
+  '#txRide .txcall{width:64px;height:56px;border-radius:16px;background:linear-gradient(145deg,#22c55e,#15803d);box-shadow:0 6px 16px #16a34a55}',
+  '#txRide .txroute{margin-top:12px}',
+  '#txRide .txprice{margin-top:12px;padding:12px 14px;border-radius:18px;background:#0c141c;border:1px solid #ffffff10}',
+  '#txRide .txprice strong{color:#ffb340}',
+  '#txRide .txbtn.nav{margin-top:12px;border-radius:18px;background:#1d4ed8;color:#fff}',
+  '#txRide .txbtn.yes.xl{border-radius:20px;min-height:60px;background:linear-gradient(135deg,#ffb340,#ff8a00);color:#1b1206;font-weight:900;box-shadow:0 10px 26px #ff990055}',
+  '#txRide .txhint{display:none}',
+  /* الإحصاءات */
+  '#txStat .txh4{margin:20px 2px 10px;font-size:14.5px;color:#cfd9e4}',
+  '#txStat .txstats div{border-radius:18px;background:linear-gradient(160deg,#16222f,#101a25)}',
+  '#txStat .txhist{padding:13px 12px;margin-bottom:8px;border-radius:16px;background:#101a25;border:1px solid #ffffff10}',
+  '#txNote .txhint{font-size:12px;line-height:1.8;color:#7f8fa1;margin:14px 4px 0}'
+  ].join('\n');
+  document.head.appendChild(s);
+})();
+
+</script>
+<script>
+/* ===== v246: قائمة الحساب (الدائرة أعلى الصفحة) + الملف الشخصي ===== */
+var AC={};
+function acId(){var s=sbSess();var h=String(s&&s.uid||'').replace(/-/g,'').slice(0,12).toUpperCase();return s?'SD-'+h.slice(0,4)+'-'+h.slice(4,8)+'-'+h.slice(8,12):''}
+function acWil(n){var w=(typeof WL!=='undefined'?WL:[]).filter(function(x){return +x.n===+n})[0];return w?w.n+' – '+w.ar:''}
+function acClose(){var e=$('acSheet');if(!e)return;e.classList.remove('on');setTimeout(function(){if(e&&!e.classList.contains('on'))e.remove()},220);document.body.classList.remove('acopen')}
+function acOpen(){
+  var s=sbSess();if(!s){gtOpen();return}
+  acClose();var p=SBP||{},nm=p.full_name||'',em=s.email||p.email||'';
+  var e=document.createElement('div');e.id='acSheet';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label','حسابي');
+  e.innerHTML='<div class="acbk" onclick="acClose()"></div><div class="acbox"><i class="acgrab"></i>'
+   +'<div class="acwho"><span class="sbav big">'+sbAvatar(p)+'</span><div class="acnm"><b dir="auto">'+esc(nm||'حسابي')+'</b>'+(em?'<small dir="ltr">'+esc(em)+'</small>':'')+'</div></div>'
+   +'<div class="acrow"><button type="button" class="acup" onclick="acUpgrade()"><span class="acic">★</span><span><b>ترقية الحساب</b><small>قريباً</small></span></button>'
+   +'<button type="button" class="acpr" onclick="acProfile()"><span class="acic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span><span><b>الملف الشخصي</b><small>رقمك وإعلاناتك</small></span></button></div>'
+   +'<div class="aclist">'+(p.is_admin?'<button type="button" onclick="acClose();adOpen()"><span>لوحة التحكم</span><em>›</em></button>':'')
+   +'<button type="button" onclick="acClose();sbOpen(null,true)"><span>تعديل بياناتي (الاسم والهاتف والولاية)</span><em>›</em></button></div>'
+   +'<button type="button" class="aclo" onclick="acLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>تسجيل الخروج</button></div>';
+  document.body.appendChild(e);document.body.classList.add('acopen');
+  requestAnimationFrame(function(){e.classList.add('on')});
+  sbPull().then(function(){if($('acSheet')&&sbSess()){var n=$('acSheet').querySelector('.acnm b'),pp=SBP||{};if(n&&pp.full_name)n.textContent=pp.full_name}},function(){});
+}
+function acUpgrade(){toast('ترقية الحساب قريباً إن شاء الله ★')}
+function acLogout(){acClose();
+  ask2({t:'تسجيل الخروج؟',m:'يمكنك الدخول من جديد في أي وقت.',yes:'نعم، اخرج',no:'بقاء',ok:function(){sbLogout();closeM();toast('تم تسجيل الخروج')}});
+}
+function acCopy(btn,t){
+  var done=function(){btn.classList.add('ok');btn.textContent='✓ نُسخ';setTimeout(function(){btn.classList.remove('ok');btn.textContent='نسخ'},1600)};
+  try{navigator.clipboard.writeText(t).then(done,function(){toast(t)})}catch(e){toast(t)}
+}
+function acProfile(){
+  var s=sbSess();if(!s)return;acClose();var p=SBP||{},ads=myAds(),sold=ads.filter(function(a){return msIsSold(a.id)}).length,lk=msLikeCount(),id=acId();
+  var row=function(l,v,x){return v?'<div class="acf"><small>'+l+'</small><b dir="auto"'+(x?' style="direction:ltr;text-align:right"':'')+'>'+esc(v)+'</b></div>':''};
+  stOpen('<div class="stp" id="acProf">'+stHead('الملف الشخصي','closeM()')+'<div class="sbbox">'
+   +'<div class="acpc"><span class="sbav big">'+sbAvatar(p)+'</span><b dir="auto">'+esc(p.full_name||'—')+'</b>'+(s.email?'<small dir="ltr">'+esc(s.email)+'</small>':'')+'</div>'
+   +'<div class="acid"><span><small>رقم الهوية الخاص بك (ID)</small><strong dir="ltr">'+esc(id)+'</strong></span><button type="button" onclick="acCopy(this,\''+id+'\')">نسخ</button></div>'
+   +'<div class="acst"><div><b>'+ads.length+'</b><small>إعلان نشرته</small></div><div><b>'+sold+'</b><small>تم بيعها</small></div><div><b>'+lk+'</b><small>إعجاب</small></div></div>'
+   +'<div class="acfs">'+row('الولاية',acWil(p.wilaya))+row('رقم الهاتف',p.phone||p.auth_phone||'',1)+row('الدخول عبر',p.provider?sbProv(p.provider):'')+row('عضو منذ',p.created_at?String(p.created_at).slice(0,10):'')+'</div>'
+   +'<button type="button" class="acedit" onclick="sbOpen(null,true)">تعديل بياناتي</button>'
+   +'<p class="achint">اذكر رقم الـ ID عند التواصل مع الدعم ليسهل الوصول إلى حسابك.</p></div></div>');
+}
+var _acHdr=sbHeader;
+sbHeader=function(){_acHdr.apply(this,arguments);var b=$('b_u');if(b)b.onclick=function(){if(sbSess())acOpen();else gtOpen()}};
+sbHeader();
+(function(){var s=document.createElement('style');s.textContent=[
+'#acSheet{position:fixed;inset:0;z-index:99980;display:flex;flex-direction:column;justify-content:flex-end;direction:rtl;visibility:hidden}#acSheet.on{visibility:visible}',
+'.acbk{position:absolute;inset:0;background:#000a;opacity:0;transition:opacity .2s;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}#acSheet.on .acbk{opacity:1}',
+'.acbox{position:relative;padding:10px 16px calc(18px + env(safe-area-inset-bottom));border-radius:30px 30px 0 0;background:linear-gradient(180deg,#141e2a,#0b121a);border-top:1px solid #ffffff1f;box-shadow:0 -18px 50px #000c;transform:translateY(100%);transition:transform .24s cubic-bezier(.2,.8,.2,1)}#acSheet.on .acbox{transform:none}',
+'.acgrab{display:block;width:44px;height:5px;border-radius:5px;background:#ffffff33;margin:2px auto 14px}',
+'.acwho{display:flex;align-items:center;gap:14px;padding:4px 2px 16px}.acwho .sbav.big{flex:none;width:68px;height:68px;font-size:28px}',
+'.acnm{min-width:0;flex:1}.acnm b{display:block;font-size:19px;color:#fff;text-align:start;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.acnm small{display:block;margin-top:4px;font-size:13.5px;color:#a9b8c8;text-align:start;overflow:hidden;text-overflow:ellipsis}',
+'.acrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}',
+'.acrow button{display:flex;align-items:center;gap:10px;padding:13px 12px;border-radius:20px;border:1px solid #ffffff1c;background:#111b26;color:#fff;font-family:inherit;text-align:start;cursor:pointer;min-height:66px}',
+'.acrow b{display:block;font-size:15px}.acrow small{display:block;margin-top:2px;font-size:11.5px;color:#9fb0c0}',
+'.acic{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:13px;background:#ffffff14;font-size:20px}.acic svg{width:22px;height:22px}',
+'.acrow .acup{background:linear-gradient(145deg,#3a2606,#1e1405);border-color:#ff990066}.acup .acic{background:linear-gradient(145deg,#ffcf6b,#ff9900);color:#2a1a02}.acup small{color:#f5c26b}',
+'.acrow .acpr .acic{background:#2563eb33;color:#8db4ff}',
+'.aclist{margin-top:12px;border-radius:20px;border:1px solid #ffffff14;background:#0e1620;overflow:hidden}',
+'.aclist button{display:flex;align-items:center;justify-content:space-between;width:100%;padding:15px 16px;border:0;border-top:1px solid #ffffff10;background:none;color:#e6edf5;font-family:inherit;font-size:14.5px;cursor:pointer;text-align:start}.aclist button:first-child{border-top:0}.aclist em{font-style:normal;color:#7f8fa1;font-size:20px}',
+'.aclo{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;min-height:56px;border-radius:20px;border:1.5px solid #ef444477;background:linear-gradient(145deg,#4a1212,#2a0b0b);color:#ffb4ab;font-family:inherit;font-size:16.5px;font-weight:800;cursor:pointer}.aclo svg{width:22px;height:22px}',
+'.aclo:active{transform:scale(.98)}',
+'.acpc{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 14px;border-radius:26px;background:linear-gradient(170deg,#18222e,#0e151d);border:1px solid #ffffff14}',
+'.acpc .sbav.big{width:92px;height:92px;font-size:38px}.acpc b{font-size:21px;color:#fff;margin-top:6px}.acpc small{font-size:14px;color:#a9b8c8}',
+'.acid{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:14px 16px;border-radius:22px;background:linear-gradient(145deg,#3a2606,#1c1305);border:1px solid #ff990066}',
+'.acid small{display:block;font-size:12px;color:#f5c26b}.acid strong{display:block;margin-top:4px;font-size:24px;letter-spacing:1.5px;color:#ffb340;text-align:start}',
+'.acid button{flex:none;padding:10px 18px;border-radius:14px;border:1px solid #ff990088;background:#ff990022;color:#ffcf6b;font-family:inherit;font-weight:800;cursor:pointer}.acid button.ok{background:#16a34a;border-color:#16a34a;color:#fff}',
+'.acst{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:12px}.acst div{padding:14px 6px;border-radius:20px;background:#111b26;border:1px solid #ffffff14;text-align:center}.acst b{display:block;font-size:26px;color:#fff}.acst small{display:block;margin-top:3px;font-size:11.5px;color:#9fb0c0}',
+'.acst div:first-child{border-color:#ff990066;background:linear-gradient(160deg,#2b1c05,#111b26)}.acst div:first-child b{color:#ffb340}',
+'.acfs{margin-top:12px;border-radius:20px;border:1px solid #ffffff14;background:#0e1620;overflow:hidden}.acf{display:flex;justify-content:space-between;gap:12px;padding:14px 16px;border-top:1px solid #ffffff10}.acf:first-child{border-top:0}.acf small{color:#8d9bab;font-size:13px}.acf b{color:#fff;font-size:14.5px}',
+'.acedit{width:100%;margin-top:14px;min-height:54px;border-radius:18px;border:1px solid #ffffff22;background:#131d29;color:#fff;font-family:inherit;font-size:15.5px;font-weight:800;cursor:pointer}',
+'.achint{margin:14px 6px 0;text-align:center;font-size:12px;line-height:1.8;color:#7f8fa1}'
+].join('\n');document.head.appendChild(s)})();
+
+</script>
+<script>
+/* ===== v247: صفحة الدخول: «إنشاء حساب» و«تسجيل الدخول» بوضوح ===== */
+var GTG='<svg class="gticon" viewBox="0 0 48 48" aria-hidden="true"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4H24v7.6h11c-.5 2.5-1.9 4.6-4 6v5h6.5c3.8-3.5 6.1-8.6 6.1-14.6z"/><path fill="#34A853" d="M24 44c5.4 0 9.9-1.8 13.2-4.9l-6.5-5c-1.8 1.2-4.1 1.9-6.7 1.9-5.2 0-9.6-3.5-11.2-8.3H6.1v5.2C9.4 39.5 16.2 44 24 44z"/><path fill="#FBBC05" d="M12.8 27.7a12 12 0 010-7.4v-5.2H6.1a20 20 0 000 17.8z"/><path fill="#EA4335" d="M24 12c2.9 0 5.5 1 7.6 2.9l5.7-5.7A19.2 19.2 0 0024 4C16.2 4 9.4 8.5 6.1 15.1l6.7 5.2C14.4 15.5 18.8 12 24 12z"/></svg>';
+var GTP='<svg class="gticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M9 5h6M11 19h2"/></svg>';
+var GTM='<svg class="gticon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>';
+function gtMail(m){gtSkip();sbOpen(m==='login'?'login':'signup',true)}
+gtOpen=function(){
+  clearInterval(_gtT);_gtBusy=false;
+  gtShell('<h2>أهلاً بك في SoukDz</h2><p class="gtsub">أنشئ حسابك أو سجّل دخولك لتبيع وتشتري وتستعمل الطاكسي</p>'
+   +'<button type="button" class="gtbtn gtcta" onclick="gtMode(\'signup\')">إنشاء حساب جديد</button>'
+   +'<button type="button" class="gtbtn gtcta2" onclick="gtMode(\'login\')">تسجيل الدخول</button>'
+   +'<div class="gtdivider">أو</div><button type="button" class="gtlink" onclick="gtSkip()">‹ &nbsp; تصفح بدون حساب</button>');
+};
+function gtMode(m){
+  clearInterval(_gtT);_gtBusy=false;var up=m==='signup',last=sbLoad('sd_lastg'),h='';
+  h+='<h2>'+(up?'إنشاء حساب جديد':'تسجيل الدخول')+'</h2><p class="gtsub">'+(up?'اختر الطريقة الأسهل لك. يُنشأ لك حساب برقم ID خاص بك.':'اختر الطريقة التي أنشأت بها حسابك')+'</p>';
+  if(!up&&last&&last.email)h+='<button type="button" class="gtbtn main" onclick="gtGoogle(true)"><span>المتابعة بهذا الحساب<small dir="ltr">'+esc(last.email)+'</small></span></button>';
+  h+='<button type="button" class="gtbtn'+(!up&&last&&last.email?'':' main')+'" onclick="gtGoogle()">'+GTG+(up?'إنشاء حساب بـ Google':'الدخول بـ Google')+'</button>'
+   +'<button type="button" class="gtbtn" onclick="gtPhone()">'+GTP+(up?'إنشاء حساب برقم الهاتف':'الدخول برقم الهاتف')+'</button>'
+   +'<button type="button" class="gtbtn" onclick="gtMail(\''+m+'\')">'+GTM+(up?'إنشاء حساب بالبريد الإلكتروني':'الدخول بالبريد وكلمة السر')+'</button>'
+   +'<div class="gtdivider">أو</div>'
+   +'<button type="button" class="gtlink" onclick="gtMode(\''+(up?'login':'signup')+'\')">'+(up?'لديك حساب؟ <u>سجّل الدخول</u>':'ليس لديك حساب؟ <u>أنشئ حساباً</u>')+'</button>'
+   +'<button type="button" class="gtlink gtbk" onclick="gtOpen()">رجوع</button>';
+  gtShell(h);
+}
+(function(){var s=document.createElement('style');s.textContent=[
+'.gtbtn.gtcta{background:linear-gradient(135deg,#ffb340,#ff8a00);border-color:#ff9900;color:#1b1206;font-size:17px;min-height:58px;box-shadow:0 10px 26px #ff990044}',
+'.gtbtn.gtcta2{background:#ffffff0f;border:1.5px solid #ffffff55;color:#fff;font-size:17px;min-height:58px}',
+'.gtlink u{text-decoration:none;color:#ffb340}.gtlink.gtbk{color:#9fb0c0;font-size:13.5px}'
+].join('\n');document.head.appendChild(s)})();
+(function(){var g=document.getElementById('sbGate');if(g&&/سجل الدخول للمتابعة/.test(g.innerText||''))gtOpen()})();
+
+</script>
 </body>
 </html>
