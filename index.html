@@ -12154,7 +12154,7 @@ function fdConfirm(){
   var items=[],k;for(k in FD.cart.it)items.push({id:+k.split(':')[1],qty:FD.cart.it[k]});
   if(!FD.key)FD.key='o'+Date.now().toString(36)+Math.random().toString(36).slice(2,8);
   FD.busy=1;var b=$('fdGoBtn');fdBusy(b,1);
-  sbRpc('fd_place_order',{p:{rest_id:r.id,mode:FD.mode,items:items,name:nm,phone:ph,address:del?note:null,note:null,lat:del?FD.addr.lat:null,lng:del?FD.addr.lng:null,key:FD.key}}).then(function(o){
+  sbRpc('fd_place_order',{p:{rest_id:r.id,mode:FD.mode,items:items,name:nm,phone:ph,address:del?note:null,note:null,lat:del?FD.addr.lat:null,lng:del?FD.addr.lng:null,key:FD.key,branch_id:FD.brSel||null}}).then(function(o){
     FD.busy=0;FD.key='';FD.ord=o;FD.cart={rid:null,it:{},sn:{}};FD.save();FD.stack=[];toast('تم إرسال طلبك إلى المطعم');fdGo('track',null,0,1);
   }).catch(function(e){FD.busy=0;fdBusy($('fdGoBtn'),0);toast(fdErr(e))});
 }
@@ -12439,8 +12439,8 @@ function foDash(){
   var SL={pending:['قيد المراجعة','سيظهر مطعمك للزبائن بعد موافقة الإدارة'],approved:['مفعّل','مطعمك ظاهر للزبائن'],rejected:['مرفوض',r.reason||'عدّل بياناتك ثم تواصل مع الإدارة'],suspended:['موقوف',r.reason||'تواصل مع الإدارة']};
   h+='<section class="fobox fohead"><div><h2>'+esc(r.name)+'</h2><p>'+esc(r.tagline||'')+'</p><span class="fost '+r.status+'">'+SL[r.status][0]+'</span></div>'+(ok?'<button type="button" class="fosw'+(r.is_open?' on':'')+'" onclick="foToggle()"><i></i><span>'+(r.is_open?'مفتوح':'مغلق')+'</span></button>':'')+'</section>';
   if(!ok)h+='<p class="fohint pad">'+esc(SL[r.status][1])+'</p>';
-  h+='<div class="fotabs">'+[['orders','الطلبات','list'],['menu','القائمة','bag'],['stats','الإحصائيات','chart'],['settings','الإعدادات','gear']].map(function(t){return '<button type="button" class="'+(FO.tab===t[0]?'on':'')+'" onclick="foTab(\''+t[0]+'\')">'+fdI(t[2])+t[1]+'</button>'}).join('')+'</div>';
-  if(FO.tab==='orders')h+=foOrdersH(ok);else if(FO.tab==='menu')h+=foMenuH(items);else if(FO.tab==='stats')h+=foStatsH();else h+=foSetH(r);
+  h+='<div class="fotabs">'+[['orders','الطلبات','list'],['menu','القائمة','bag'],['stats','الإحصائيات','chart'],['branches','الفروع','list'],['settings','الإعدادات','gear']].map(function(t){return '<button type="button" class="'+(FO.tab===t[0]?'on':'')+'" onclick="foTab(\''+t[0]+'\')">'+fdI(t[2])+t[1]+'</button>'}).join('')+'</div>';
+  if(FO.tab==='orders')h+=foOrdersH(ok);else if(FO.tab==='menu')h+=foMenuH(items);else if(FO.tab==='stats')h+=foStatsH();else if(FO.tab==='branches')h+=foBranchesH();else h+=foSetH(r);
   return h+'<div class="fdsp"></div>';
 }
 function foOrdersH(ok){
@@ -13556,6 +13556,90 @@ _t7css.textContent='.trsrch{margin:8px 14px 0;padding:10px 12px;border-radius:12
 document.head.appendChild(_t7css);
 document.addEventListener('focusin',function(e){var t=e.target;if(t&&(t.id==='rxQ'||t.id==='rxFrom')){var b=$('rx');if(b)b.classList.add('typing');try{setTimeout(function(){t.scrollIntoView({block:'start'})},60)}catch(x){}}});
 document.addEventListener('focusout',function(e){var t=e.target;if(t&&(t.id==='rxQ'||t.id==='rxFrom'))setTimeout(function(){var a=document.activeElement;if(a&&(a.id==='rxQ'||a.id==='rxFrom'))return;var b=$('rx');if(b)b.classList.remove('typing')},200)});
+
+</script>
+<script>
+/* ===== v258: فروع المطاعم (الزبون + صاحب المطعم) ===== */
+FD.br={};FD.brSel=null;
+function fbLoad(rid){
+  if(FD.br[rid]!==undefined)return;FD.br[rid]=null;
+  sbRpc('fd_branches',{p_rest:rid}).then(function(a){FD.br[rid]=a||[];if(FD.brSel&&!FD.br[rid].some(function(b){return b.id===FD.brSel}))FD.brSel=null;if(FD.br[rid].length===1&&FD.br[rid][0].is_open)FD.brSel=FD.br[rid][0].id;try{fdRender(true)}catch(e){}},function(){FD.br[rid]=[]});
+}
+function fbPick(id){FD.brSel=id;try{fdRender(true)}catch(e){}}
+function fbBox(rid){
+  var a=FD.br[rid];if(!a||!a.length)return '';
+  return '<section class="fdbox" id="fbBox"><h3>اختر الفرع</h3>'+a.map(function(b){
+    var on=FD.brSel===b.id;
+    return '<button type="button" class="fdpay'+(on?' on':'')+'" '+(b.is_open?'':'disabled ')+'onclick="fbPick('+b.id+')"><span><b>'+esc(b.name)+(b.is_open?'':' · مغلق')+'</b><small>'+esc(b.address)+(b.fee_self!=null?' · توصيل '+FD.fmt(b.fee_self):'')+'</small></span></button>';
+  }).join('')+'</section>';
+}
+var _fbCart=fdCart;
+fdCart=function(){
+  var h=_fbCart.apply(this,arguments),rid=FD.cart&&FD.cart.rid;
+  if(!rid)return h;fbLoad(rid);
+  var box=fbBox(rid);if(!box)return h;
+  var k='<section class="fdbox"><h3>بياناتك</h3>',i=h.indexOf(k);
+  return i<0?h:h.slice(0,i)+box+h.slice(i);
+};
+var _fbConfirm=fdConfirm;
+fdConfirm=function(){
+  var rid=FD.cart&&FD.cart.rid,a=rid&&FD.br[rid];
+  if(a&&a.length&&!FD.brSel){toast('اختر الفرع أولاً');var e=$('fbBox');if(e)e.scrollIntoView({block:'center'});return}
+  return _fbConfirm.apply(this,arguments);
+};
+var _fbErr=fdErr;
+fdErr=function(e){
+  var x=String(e&&e.code||'')+' '+String(e&&e.message||e||'');
+  if(/branch_required/.test(x))return 'اختر الفرع أولاً';
+  if(/branch_closed/.test(x))return 'هذا الفرع مغلق حالياً. اختر فرعاً آخر';
+  if(/branch_not_found/.test(x)){FD.br={};FD.brSel=null;return 'هذا الفرع لم يعد متاحاً. اختر فرعاً آخر'}
+  if(/too_many_branches/.test(x))return 'بلغت الحد الأقصى للفروع (20)';
+  return _fbErr(e);
+};
+/* ---- صاحب المطعم ---- */
+FO.br=undefined;FO.bf=null;
+function fbOLoad(){sbRpc('fd_owner_branches',{}).then(function(a){FO.br=a||[];if(FO.view==='dash'&&FO.tab==='branches')foRender(1)}).catch(function(e){FO.br=[];toast(fdErr(e))})}
+var _fbTabLoad=foTabLoad;
+foTabLoad=function(){if(FO.tab==='branches'){fbOLoad();return}return _fbTabLoad.apply(this,arguments)};
+function fbOForm(){
+  var f=FO.bf,h='<section class="fobox"><h3>'+(f.id?'تعديل الفرع':'فرع جديد')+'</h3>';
+  var inp=function(k,l,ph,t,m){return '<label class="fdlb" for="fb_'+k+'">'+l+'</label><input id="fb_'+k+'" class="fdin" '+(t?'type="'+t+'" inputmode="decimal" ':'')+'maxlength="'+(m||80)+'" placeholder="'+(ph||'')+'" value="'+esc(f[k]==null?'':f[k])+'" oninput="FO.bf.'+k+'=this.value">'};
+  h+=inp('name','اسم الفرع','مثال: فرع وسط المدينة',0,60)+inp('address','عنوان الفرع','الحي والشارع',0,200)+inp('phone','هاتف الفرع (اختياري)','05XXXXXXXX',0,10)+inp('hours','أوقات العمل (اختياري)','مثال: 10:00 - 23:00',0,120)
+   +inp('fee_self','رسوم توصيل هذا الفرع (د.ج) — اتركه فارغاً لاستعمال رسوم المطعم','',1,5)+inp('radius_km','نطاق التوصيل بالكيلومتر — اتركه فارغاً للنطاق العام','مثال: 5',1,4);
+  h+='<label class="fdlb">طرق التوصيل في هذا الفرع</label>'+[['mode_self','توصيل المطعم'],['mode_soukdz','سائقو Souk DZ'],['mode_pickup','استلام من الفرع']].map(function(m){
+    var v=f[m[0]];return '<label class="fdpay'+(v!==false?' on':'')+'" style="display:flex;gap:8px"><input type="checkbox" '+(v!==false?'checked ':'')+'onchange="FO.bf.'+m[0]+'=this.checked;this.parentNode.classList.toggle(\'on\',this.checked)"><span>'+m[1]+'</span></label>'}).join('');
+  h+='<div class="fdln"><span>الموقع</span><b>'+(f.lat?(+f.lat).toFixed(5)+' , '+(+f.lng).toFixed(5):'غير محدد')+'</b></div><div class="foacts"><button type="button" onclick="fbGps(this)">'+fdI('pin')+'استعمل موقعي الحالي للفرع</button></div>';
+  h+='<div class="foacts"><button type="button" class="fdbtn" onclick="fbSave(this)">حفظ الفرع</button><button type="button" onclick="FO.bf=null;foRender(1)">إلغاء</button></div></section>';
+  return h;
+}
+function fbGps(b){
+  if(!navigator.geolocation){toast('الموقع غير متاح على هذا الجهاز');return}
+  fdBusy(b,1);navigator.geolocation.getCurrentPosition(function(p){FO.bf.lat=p.coords.latitude;FO.bf.lng=p.coords.longitude;foRender(1)},function(){fdBusy(b,0);toast('تعذّر تحديد الموقع. فعّل GPS ثم أعد المحاولة')},{enableHighAccuracy:true,timeout:15000,maximumAge:10000});
+}
+function fbSave(b){
+  var f=FO.bf;if(!f)return;
+  if(String(f.name||'').trim().length<2){toast('اكتب اسم الفرع');return}
+  if(String(f.address||'').trim().length<3){toast('اكتب عنوان الفرع');return}
+  if(!f.lat){toast('حدد موقع الفرع بزر «استعمل موقعي الحالي»');return}
+  if(f.phone&&!/^0[567]\d{8}$/.test(String(f.phone).replace(/\s/g,''))){toast('هاتف الفرع غير صحيح');return}
+  var p={id:f.id||null,name:f.name,address:f.address,phone:String(f.phone||'').replace(/\s/g,''),hours:f.hours||'',lat:f.lat,lng:f.lng,
+    fee_self:f.fee_self===''||f.fee_self==null?null:+f.fee_self,radius_km:f.radius_km===''||f.radius_km==null?null:+f.radius_km,
+    mode_self:f.mode_self===false?false:null,mode_soukdz:f.mode_soukdz===false?false:null,mode_pickup:f.mode_pickup===false?false:null};
+  fdBusy(b,1);sbRpc('fd_owner_save_branch',{p:p}).then(function(){FO.bf=null;toast('تم حفظ الفرع ✓');fbOLoad()}).catch(function(e){fdBusy(b,0);toast(fdErr(e))});
+}
+function fbEdit(id){var b=(FO.br||[]).filter(function(x){return x.id===id})[0];if(!b)return;FO.bf=Object.assign({},b);foRender(1)}
+function fbSet(id,field,on,btn){fdBusy(btn,1);sbRpc('fd_owner_set_branch',{p_id:id,p_field:field,p_on:!!on}).then(function(){fbOLoad()}).catch(function(e){fdBusy(btn,0);toast(fdErr(e))})}
+function foBranchesH(){
+  if(FO.bf)return fbOForm();
+  if(FO.br===undefined)return fdSkel(2);
+  var h='<div class="foacts"><button type="button" class="fdbtn" onclick="FO.bf={};foRender(1)">+ إضافة فرع</button></div>';
+  if(!FO.br.length)return h+'<p class="fohint pad">لا توجد فروع مضافة. مطعمك يستقبل الطلبات كمطعم واحد. عند إضافة أول فرع سيختار الزبون الفرع قبل الطلب.</p>';
+  return h+FO.br.map(function(b){
+    return '<section class="fobox"'+(b.active?'':' style="opacity:.55"')+'><h3>'+esc(b.name)+(b.active?'':' · معطّل')+'</h3><p class="fohint">'+esc(b.address)+'</p>'
+     +'<div class="fdln"><span>رسوم التوصيل</span><b>'+(b.fee_self!=null?FD.fmt(b.fee_self):'رسوم المطعم')+'</b></div><div class="fdln"><span>نطاق التوصيل</span><b>'+(b.radius_km?b.radius_km+' كم':'النطاق العام')+'</b></div>'
+     +'<div class="foacts"><button type="button" onclick="fbSet('+b.id+',\'open\','+(!b.is_open)+',this)">'+(b.is_open?'إغلاق الفرع':'فتح الفرع')+'</button><button type="button" onclick="fbEdit('+b.id+')">تعديل</button><button type="button" onclick="fbSet('+b.id+',\'active\','+(!b.active)+',this)">'+(b.active?'تعطيل':'تفعيل')+'</button></div></section>';
+  }).join('');
+}
 
 </script>
 </body>
