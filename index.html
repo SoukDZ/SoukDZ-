@@ -2201,7 +2201,7 @@ html{background:#04170e}
 <script>(function(){var n=0,N=32,bar=document.getElementById('spbar'),done=0,t0=Date.now();
 window.__sp=function(){if(done||!bar)return;n++;bar.style.transform='scaleX('+Math.min(.95,.08+.87*n/N).toFixed(3)+')'};
 var tp=0,fin=0;try{requestAnimationFrame(function(){tp=Date.now()})}catch(x){}
-window.__spDone=function(){if(done||fin)return;fin=1;var w=700-(Date.now()-(tp||t0));if(w>0){setTimeout(function(){fin=0;window.__spDone()},w);return}fin=0;done=1;var e=document.getElementById('sp');if(!e)return;if(bar)bar.style.transform='scaleX(1)';
+window.__spDone=function(){if(done||fin)return;fin=1;var w=2000-(Date.now()-(tp||t0));if(w>0){setTimeout(function(){fin=0;window.__spDone()},w);return}fin=0;done=1;var e=document.getElementById('sp');if(!e)return;if(bar)bar.style.transform='scaleX(1)';
  var go=function(){e.classList.add('out');setTimeout(function(){if(e.parentNode)e.parentNode.removeChild(e);var c=document.getElementById('spcss');if(c&&c.parentNode)c.parentNode.removeChild(c);window.__spMs=Date.now()-(tp||t0)},320)};
  (window.requestAnimationFrame?requestAnimationFrame(function(){requestAnimationFrame(go)}):go())};
 window.addEventListener('error',function(){setTimeout(function(){window.__spDone()},1500)});
