@@ -14378,7 +14378,8 @@ LS.classify=function(e){
   var c=e&&e.code;
   if(!window.isSecureContext)return Promise.resolve('insecure');
   return LS.queryPerm().then(function(perm){
-    if(c===1)return perm==='granted'?'off':'denied';
+    /* code 1 لا يعني دائماً «مرفوض نهائياً»: إن كان الإذن granted فالمغلق هو خدمة الموقع (مثلاً «لا شكراً» في نافذة Google)، وإن كان prompt/غير معروف فالمتصفح يستطيع السؤال من جديد */
+    if(c===1)return perm==='granted'?'off':perm==='denied'?'denied':'ask';
     if(c===2)return 'off';
     if(c===3)return 'timeout';
     return 'timeout';
@@ -14496,7 +14497,8 @@ LS.enable=function(){
     if(r.p){LS.got(r.p,LS.kind==='acc');return}
     LS.lastErr=r.e;
     LS.classify(r.e).then(function(k){
-      if(!LS.dlg)return;LS.open(k);
+      if(!LS.dlg)return;if(k==='ask')k='denied'; /* سألنا المتصفح للتو بنقرة المستخدم ولم يُمنح: لا فائدة من إعادة السؤال، نعرض الخطوات */
+      LS.open(k);
       LS.msg(k==='denied'?'ما زال الإذن مرفوضاً.':k==='off'?'الموقع ما زال مغلقاً.':k==='timeout'?'انتهت المهلة. أعد المحاولة.':'');
     });
   });
@@ -14557,12 +14559,30 @@ try{Object.defineProperty(navigator,'geolocation',{value:shim,configurable:true}
 /* واجهة للأكواد الجديدة */
 LS.get=function(o){o=o||{};return new Promise(function(res,rej){if(o.purpose)LS.setPurpose(o.purpose);if(o.accuracy)LS.strict(o.accuracy,30000);navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:o.high!==false,timeout:o.timeout||20000,maximumAge:o.maxAge||0})})};
 
+/* ---------- فحص عند دخول قسم يحتاج الموقع ----------
+   كل دخول (أو عودة) يفحص الإذن من جديد: إن كان مرفوضاً تظهر رسالة التفعيل. لا شيء يُحفظ عن رفض سابق.
+   لا تتكرر الرسالة داخل القسم نفسه: لا تظهر إن كانت مفتوحة أو أُغلقت قبل أقل من 8 ثوانٍ. */
+LS.entry=function(purpose){
+  LS.setPurpose(purpose);
+  if(!window.isSecureContext||LS.dlg)return;
+  setTimeout(function(){
+    if(LS.dlg||Date.now()-LS.dismissedAt<8000)return;
+    LS.queryPerm().then(function(st){
+      if(st==='denied'&&!LS.dlg&&Date.now()-LS.dismissedAt>=8000&&!document.hidden){LS.lastErr=LS.lastErr||{code:1,message:'denied'};LS.open('denied')}
+    });
+  },400);
+};
+function entry(name,purpose){
+  var f=window[name];if(typeof f!=='function')return;
+  window[name]=function(){var r=f.apply(this,arguments);try{LS.entry(purpose)}catch(e){}return r};
+}
 /* ---------- ربط الأقسام: الغرض (سبب الطلب) والدقة المطلوبة ---------- */
 function wrap(name,purpose,acc){
   var f=window[name];if(typeof f!=='function')return;
   window[name]=function(){LS.setPurpose(purpose);if(acc)LS.strict(acc,45000);return f.apply(this,arguments)};
 }
 [['wjLocate','ride'],['rxLocate','ride'],['rxOpen','ride'],['geoGet','service'],['fdGps','food'],['pcLocate','delivery'],['txToggle','driver',200],['fddToggle','driver',200],['foGps','store',100],['fbGps','store',100]].forEach(function(a){wrap(a[0],a[1],a[2])});
+[['rxOpen','ride'],['txDriver','driver']].forEach(function(a){entry(a[0],a[1])});
 })();
 
 </script>
