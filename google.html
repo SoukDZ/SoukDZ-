@@ -14170,47 +14170,80 @@ document.head.appendChild(s);
 </script>
 <script>window.__sp&&__sp()</script>
 <script>
-/* v260: ملاحة السائق — خريطة اتجاه الحركة، علامة بلا تأخير، كاميرا تتبع، تكبير حسب السرعة.
-   تعمل على خريطة السائق (#txDMap) فقط. خريطة الراكب والمحرك المشترك لا يتغيران. */
+/* v260b: ملاحة السائق — نسخة مصحّحة.
+   (1) فلترة موثوقية GPS قبل أي استعمال: لا قراءة ضعيفة/قديمة/مهتزة تُحرّك السيارة أو تُحسب منها سرعة أو اتجاه أو دوران، ولا تصل إلى Supabase.
+   (2) علامة السيارة بلا تأخير + دوران الخريطة مع اتجاه الحركة + كاميرا تتابع + تكبير حسب السرعة.
+   (3) حاوية خريطة Google النقطية تُكبَّر حول مركز الشاشة نفسه لتغطي الزوايا عند الدوران (وتُقاس).
+   تعمل على خريطة السائق (#txDMap) فقط. */
 (function(){
 if(window.__noDN)return;
-var DN=window.DN={fix:null,disp:null,hT:null,hD:null,vS:0,t:0,raf:0,to:0,follow:true,userAt:0,zUserAt:0,pend:null,anchor:null,jump:null,resumeMs:12000,n:{fix:0,rej:0,hold:0,snap:0},err:0,lastFrame:0,frames:0,maxStep:0};
+var DN=window.DN={fix:null,disp:null,trusted:null,hT:null,hD:null,hR:0,hTt:0,vS:0,t:0,raf:0,to:0,follow:true,userAt:0,zUserAt:0,pend:null,jump:null,resumeMs:12000,
+  lastTs:0,quality:'none',weakAt:0,src:'?',log:[],n:{fix:0,fwd:0,hold:0,weak:0,stale:0,old:0,rej:0,snap:0},err:0,maxStep:0,
+  GOOD:50,OK:100,WEAK:250};
 var R=Math.PI/180;
 function nrm(d){return((d%360)+360)%360}
 function dif(a,b){return((a-b)%360+540)%360-180}
 function mdist(a,b){return txHav(a.lat,a.lng,b.lat,b.lng)*1000}
 function okH(h){return h!=null&&isFinite(h)&&h>=0&&h<=360}
+function okS(s){return s!=null&&isFinite(s)&&s>=0}
 
-/* ---------- قراءة GPS: ترشيح الشاذ، تثبيت الاهتزاز عند الوقوف، واستخراج الاتجاه والسرعة ---------- */
-DN.onFix=function(p){
-  var c=p&&p.coords;if(!c||c.latitude==null||c.longitude==null)return;
-  var now=Date.now(),pt={lat:+c.latitude,lng:+c.longitude},acc=+c.accuracy||30;
-  if(p.timestamp&&now-p.timestamp>20000){DN.n.rej++;return}
-  var f=DN.fix,rep=(c.speed!=null&&isFinite(c.speed)&&c.speed>=0)?+c.speed:null,hr=okH(c.heading)?+c.heading:null,v=0;
-  if(f){
-    var d=mdist(f,pt),dt=Math.max(.05,(now-f.t)/1000);
-    if(acc>250&&f.acc<=100){DN.n.rej++;return}
-    if(d>120&&d/dt>70){ /* قفزة مستحيلة: نقبلها فقط إذا تكررت */
-      if(DN.jump&&mdist(DN.jump,pt)<60)DN.jump=null;else{DN.jump=pt;DN.n.rej++;return}
-    }else DN.jump=null;
-    v=rep!=null?rep:(d>Math.max(3,acc*.5)?d/dt:0);
-    if(v<.8&&d<Math.max(3,Math.min(acc*.6,15))){f.t=now;f.acc=acc;f.v=0;f.vN=0;f.vE=0;DN.n.hold++;return}
-  }else v=rep||0;
-  var tgt=null;
-  if(hr!=null&&v>=1.5){tgt=hr;DN.anchor=pt}
-  else if(v>=1.2){var an=DN.anchor||(f&&{lat:f.lat,lng:f.lng})||pt;if(mdist(an,pt)>=10){tgt=smBearing(an,pt);DN.anchor=pt}}
-  else if(!DN.anchor)DN.anchor=pt;
-  if(tgt!=null&&DN.hT!=null&&Math.abs(dif(tgt,DN.hT))>110&&v<5){ /* انعكاس مفاجئ بسرعة بطيئة: نتأكد بقراءة ثانية */
+/* مصدر القراءة: لا نفترضه من الدقة وحدها. قراءة GPS الحقيقية غالباً تحمل سرعة/اتجاه/ارتفاعاً؛ قراءة الشبكة لا تحملها. */
+function guessSrc(c,acc){
+  if(c.altitude!=null||c.altitudeAccuracy!=null||okS(c.speed)||okH(c.heading))return 'gps';
+  return acc<=30?'gps?':'network?';
+}
+function quality(acc){return acc<=DN.GOOD?'good':acc<=DN.OK?'ok':acc<=DN.WEAK?'weak':'bad'}
+
+/* ---------- القبول: يُعيد القراءة (أو نسخة بالموقع الموثوق الأخير) التي تتابع طريقها إلى بقية التطبيق، أو null لإسقاطها ---------- */
+function hold(T,acc,now,p){
+  DN.n.hold++;
+  if(DN.fix){DN.fix.v=0;DN.fix.vN=0;DN.fix.vE=0;DN.fix.t=now;DN.fix.acc=acc}
+  return{coords:{latitude:T.lat,longitude:T.lng,accuracy:acc,heading:null,speed:null},timestamp:now};
+}
+DN.accept=function(p){
+  var c=p&&p.coords;if(!c||c.latitude==null||c.longitude==null)return null;
+  var now=Date.now(),ts=p.timestamp||now;if(ts>now+5000)ts=now;
+  var pt={lat:+c.latitude,lng:+c.longitude},acc=+c.accuracy;if(!isFinite(acc)||acc<=0)acc=25;
+  var rep=okS(c.speed)?+c.speed:null,hr=okH(c.heading)?+c.heading:null,src=guessSrc(c,acc);
+  DN.src=src;DN.log.push({t:now%1e7,lat:+pt.lat.toFixed(5),lng:+pt.lng.toFixed(5),acc:Math.round(acc),spd:rep,hdg:hr,src:src,age:Math.round((now-ts)/1000)});if(DN.log.length>40)DN.log.shift();
+  DN.n.fix++;
+  if(DN.lastTs&&ts<DN.lastTs-800){DN.n.stale++;return null}      /* قراءة أقدم من قراءة سبق قبولها (كاش/تسابق مصادر) */
+  var T=DN.trusted;
+  if(T&&now-ts>20000){DN.n.old++;return null}                      /* قراءة قديمة */
+  DN.lastTs=Math.max(DN.lastTs,ts);DN.quality=quality(acc);
+  if(!T){                                                          /* أول قراءة: نقبلها حتى لو ضعيفة، لكن بلا اتجاه/سرعة */
+    DN.trusted={lat:pt.lat,lng:pt.lng,ts:ts,acc:acc};
+    DN.fix={lat:pt.lat,lng:pt.lng,t:Math.min(now,ts),acc:acc,v:0,vN:0,vE:0};DN.n.fwd++;return p;
+  }
+  if(acc>DN.WEAK){DN.n.weak++;return hold(T,acc,now,p)}            /* ضعيفة جداً: نحتفظ بآخر موقع موثوق */
+  var relocated=false,d=mdist(T,pt),dt=Math.max(.3,(ts-T.ts)/1000),iv=d/dt;
+  var moving=(rep!=null&&rep>=1.5&&acc<=DN.OK)||d>Math.max(acc,8);  /* حركة حقيقية: سرعة Doppler، أو إزاحة تتجاوز دائرة الخطأ */
+  if(!moving)return hold(T,acc,now,p);
+  if(iv>70&&d>120){                                                /* قفزة مستحيلة: لا تُقبل إلا إن تكررت */
+    if(DN.jump&&mdist(DN.jump,pt)<Math.max(60,acc)){DN.jump=null;relocated=true;DN.hT=DN.hT}else{DN.jump=pt;DN.n.rej++;return hold(T,acc,now,p)}
+  }else DN.jump=null;
+  var v=rep!=null?rep:(acc<=DN.OK&&dt<=3&&!relocated?Math.min(iv,70):0),tgt=null;
+  if(hr!=null&&v>=1.5&&acc<=DN.OK)tgt=hr;                          /* اتجاه GPS الحقيقي */
+  else if((rep==null||rep>=1.5)&&acc<=DN.GOOD&&T.acc<=DN.GOOD&&iv>=1.2&&d>=Math.max(10,.6*(acc+T.acc)))tgt=smBearing(T,pt);  /* أو من إزاحة بين قراءتين جيدتين */
+  if(tgt!=null&&DN.hT!=null&&Math.abs(dif(tgt,DN.hT))>110&&v<5){   /* انعكاس مفاجئ بسرعة بطيئة: نتأكد بقراءة ثانية */
     if(DN.pend!=null&&Math.abs(dif(tgt,DN.pend))<45)DN.pend=null;else{DN.pend=tgt;tgt=null}
   }else if(tgt!=null)DN.pend=null;
-  if(tgt!=null){if(DN.hT!=null&&DN.hTt&&now-DN.hTt<2500&&now-DN.hTt>200){var r=dif(tgt,DN.hT)/((now-DN.hTt)/1000);r=Math.max(-100,Math.min(100,r));DN.hR=(DN.hR||0)*.4+r*.6}else DN.hR=0;DN.hT=tgt;DN.hTt=now;if(DN.hD==null)DN.hD=tgt}
-  var hv=DN.hT,mv=v>=1&&hv!=null;
-  DN.fix={lat:pt.lat,lng:pt.lng,t:now,acc:acc,v:v,vN:mv?v*Math.cos(hv*R):0,vE:mv?v*Math.sin(hv*R):0};
-  DN.n.fix++;
+  if(tgt!=null){
+    if(DN.hT!=null&&DN.hTt&&now-DN.hTt<2500&&now-DN.hTt>200){var r=dif(tgt,DN.hT)/((now-DN.hTt)/1000);r=Math.max(-100,Math.min(100,r));DN.hR=(DN.hR||0)*.4+r*.6}else DN.hR=0;
+    DN.hT=tgt;DN.hTt=now;if(DN.hD==null)DN.hD=tgt;
+  }
+  var hv=DN.hT,mv=v>=1&&hv!=null&&acc<=DN.OK&&now-DN.hTt<6000;
+  DN.trusted={lat:pt.lat,lng:pt.lng,ts:ts,acc:acc};
+  DN.fix={lat:pt.lat,lng:pt.lng,t:Math.min(now,ts),acc:acc,v:mv?v:0,vN:mv?v*Math.cos(hv*R):0,vE:mv?v*Math.sin(hv*R):0};
+  DN.n.fwd++;return p;
 };
 
-/* ---------- حلقة العرض: علامة السيارة + الدوران + الكاميرا + التكبير ---------- */
+/* ---------- حلقة العرض ---------- */
 function zoomFor(v){return v<3?17.2:v<9?17:v<15?16.5:v<24?16:15.5}
+function sizeBox(el){
+  var W=el.clientWidth,H=el.clientHeight,R2=Math.ceil(Math.hypot(W,H));
+  if(el._dnR!==R2){el._dnR=R2;el.style.setProperty('--dnR',R2+'px')}
+}
 function tick(now){
   DN.raf=0;
   var el=document.getElementById('txDMap'),M=el&&el._sm;
@@ -14219,7 +14252,7 @@ function tick(now){
   if(!f||!car||document.hidden||!el.clientWidth){DN.sched(400);return}
   var dt=DN.t?Math.min(.12,Math.max(.001,(now-DN.t)/1000)):.016;
   if(DN.t&&now-DN.t<28){DN.kick();return}
-  DN.t=now;DN.frames++;
+  DN.t=now;
   var t0=performance.now();
   var age=Math.min(1,(Date.now()-f.t)/1000);
   var oN=f.vN*age,oE=f.vE*age,mg=Math.hypot(oN,oE);if(mg>30){oN*=30/mg;oE*=30/mg}
@@ -14229,20 +14262,18 @@ function tick(now){
   else{var k=1-Math.exp(-dt/.16),a0={lat:DN.disp.lat,lng:DN.disp.lng};DN.disp.lat+=(tg.lat-DN.disp.lat)*k;DN.disp.lng+=(tg.lng-DN.disp.lng)*k;moved=mdist(a0,DN.disp)}
   if(moved>DN.maxStep&&moved<99)DN.maxStep=moved;
   car.lat=DN.disp.lat;car.lng=DN.disp.lng;car.to={lat:car.lat,lng:car.lng};car.a=null;
-  /* الاتجاه: نقترب منه بسلاسة وبأقصر دوران، دون قفزة */
   var hmoved=0;
   if(DN.hT!=null){
     if(DN.hD==null)DN.hD=DN.hT;
-    var he=DN.hT;if(DN.hR&&f.v>=3&&DN.hTt)he=nrm(he+DN.hR*Math.min(1,(Date.now()-DN.hTt)/1000));var dd=dif(he,DN.hD),st=dd*(1-Math.exp(-dt/.2)),mx=220*dt;if(Math.abs(st)>mx)st=mx*(st<0?-1:1);
+    var he=DN.hT;if(DN.hR&&f.v>=3&&DN.hTt)he=nrm(he+DN.hR*Math.min(1,(Date.now()-DN.hTt)/1000));
+    var dd=dif(he,DN.hD),st=dd*(1-Math.exp(-dt/.2)),mx=160*Math.min(dt,.04);if(Math.abs(st)>mx)st=mx*(st<0?-1:1);
     DN.hD=nrm(DN.hD+st);hmoved=Math.abs(st);
     var rr=car.el.querySelector('.rot');if(rr){var s='rotate('+DN.hD.toFixed(1)+'deg)';if(rr._dn!==s){rr._dn=s;rr.style.transform=s}}
   }
-  /* خريطة Google النقطية: نكبّر حاوية الخريطة لتغطي الزوايا عند الدوران */
   var ov=!!(window.GM&&GM.state==='ok'&&!GM.vector);
   if(el._ov!==ov){el._ov=ov;el.classList.toggle('dnover',ov)}
-  var W=el.clientWidth,H=el.clientHeight,R2=Math.ceil(Math.hypot(W,H));
-  if(el._dnR!==R2){el._dnR=R2;el.style.setProperty('--dnR',R2+'px')}
-  /* المتابعة */
+  sizeBox(el);
+  var H=el.clientHeight;
   var navOn=!!M.navOn,mode=M.navMode;
   if(!DN.follow&&!M.user&&!navOn)DN.follow=true;
   var following=DN.follow&&!M.user&&!(navOn&&(mode==='free'||mode==='all'));
@@ -14257,7 +14288,8 @@ function tick(now){
     if(rot){M.heading=hv;M.h=hv}else M.heading=0;
     var vt=(Date.now()-f.t<3000)?f.v:0;DN.vS+=(vt-DN.vS)*(1-Math.exp(-dt/2));
     if(Date.now()-DN.zUserAt>25000){
-      var tz=zoomFor(DN.vS);if(!DN.zInit){DN.zInit=1;if(M.z<15)M.z=tz}
+      var tz=zoomFor(DN.vS);if(DN.quality==='weak'||DN.quality==='bad')tz=Math.min(tz,16.5);
+      if(!DN.zInit){DN.zInit=1;if(M.z<15)M.z=tz}
       zdiff=tz-M.z;if(Math.abs(zdiff)>.005)M.z=Math.max(M.min,Math.min(M.max,M.z+zdiff*(1-Math.exp(-dt/1))));
     }
     var om=rot?H*.17*M.mpp():0;
@@ -14271,18 +14303,19 @@ function tick(now){
 }
 DN.kick=function(){if(DN.raf||DN.to)return;DN.raf=requestAnimationFrame(tick)};
 DN.sched=function(ms){if(DN.raf||DN.to)return;DN.to=setTimeout(function(){DN.to=0;DN.kick()},ms)};
+DN.dump=function(){return{state:{quality:DN.quality,src:DN.src,trusted:DN.trusted,n:DN.n},log:DN.log.slice()}};
 
 /* ---------- ربط خريطة السائق ---------- */
 function attach(M,el){
   if(M._dn)return;M._dn=1;
   var om=M.marker;
-  /* علامة السيارة يتحكم بها DN (موقع GPS الحقيقي بلا تأخير)؛ باقي العلامات كما هي */
   M.marker=function(id,o){var m=M.mk[id];if(id==='p:car'&&m&&DN.fix&&DN.disp)o=Object.assign({},o,{lat:m.lat,lng:m.lng,anim:0});return om.call(M,id,o)};
   var os=M.onStart;M.onStart=function(){DN.follow=false;DN.userAt=Date.now();DN.zUserAt=Date.now();if(os)return os.apply(this,arguments)};
   var zb=M.zoomBy;M.zoomBy=function(){DN.zUserAt=Date.now();return zb.apply(this,arguments)};
+  sizeBox(el);try{new ResizeObserver(function(){sizeBox(el);M.render&&M.render()}).observe(el)}catch(e){}
 }
 var _gp=txGotPos;
-txGotPos=function(p){_gp.apply(this,arguments);try{DN.onFix(p);DN.kick()}catch(e){DN.err++}};
+txGotPos=function(p){var q;try{q=DN.accept(p)}catch(e){DN.err++;q=p}if(q)_gp.call(this,q);try{DN.kick()}catch(e){DN.err++}};
 var _tm=txMap;
 txMap=function(el,pts,h){_tm.apply(this,arguments);try{if(el&&el.id==='txDMap'&&el._sm){attach(el._sm,el);DN.kick()}}catch(e){DN.err++}};
 var _nm=navMode;
@@ -14295,8 +14328,9 @@ var _na=nhApply;
 nhApply=function(M,el){if(el&&el.id==='txDMap')return;return _na.apply(this,arguments)};
 
 var st=document.createElement('style');
+/* حاوية Google النقطية: مربع مركزه مركز الشاشة تماماً وضلعه ≥ قطر الشاشة، فلا تظهر زوايا فارغة عند الدوران */
 st.textContent='#txDMap .smk .rot{transition:none!important}'
- +'#txDMap.dnover .smt .smg{inset:auto!important;left:50%;top:50%;right:auto;bottom:auto;width:var(--dnR,100%);height:var(--dnR,100%);margin-left:calc(var(--dnR,0px)/-2);margin-top:calc(var(--dnR,0px)/-2)}';
+ +'#txDMap.dnover .smt .smg{inset:auto;left:calc(50% - var(--dnR,0px)/2);top:calc(50% - var(--dnR,0px)/2);width:var(--dnR,100%);height:var(--dnR,100%)}';
 document.head.appendChild(st);
 })();
 
