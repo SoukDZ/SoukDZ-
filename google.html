@@ -15230,7 +15230,7 @@ var BKM=function(on,s){return '<svg viewBox="0 0 24 24" width="'+(s||18)+'" heig
 var A=function(){return L==='ar'};
 
 /* ---------- رابط الإعلان ---------- */
-function adUrl(p){var b=LKB();return (p&&p.remote&&p.num)?b+'ad/'+p.num:b}
+function adUrl(p){var b=LKB();return (p&&(p.remote||p.own)&&p.num)?b+'ad/'+p.num:b}
 function adLine(p){var pr=(+p.p>0)?(' — '+fmtN(p.p)+' '+(A()?'د.ج':'DZD')):'';return String(nm(p)||p.a||'')+pr}
 function curP(id){var p=null;try{p=find(id)}catch(e){}return p||CURAD}
 
@@ -15258,10 +15258,10 @@ function shCopyOld(u,ok){
   try{var t=document.createElement('textarea');t.value=u;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,u.length);var r=document.execCommand('copy');document.body.removeChild(t);if(r){ok();return}}catch(e){}
   toast(A()?'انسخ الرابط يدوياً: '+u:u);
 }
-function shBtns(id){
+function shBtns(id,inl){
   return ['facebook','whatsapp','instagram','snapchat','x'].map(function(k){
     return '<button type="button" class="shb" onclick="shGo(\''+k+'\','+id+')" aria-label="'+BR[k].n+'"><i style="background:'+BR[k].bg+';color:'+BR[k].fg+'">'+bri(k,28)+'</i><span>'+BR[k].n+'</span></button>'}).join('')
-   +'<button type="button" class="shb" onclick="shGo(\'copy\','+id+')" aria-label="copy"><i style="background:#2a3646;color:#fff">'+LNK+'</i><span>'+(A()?'نسخ الرابط':'Copier')+'</span></button>';
+   +(inl?'<button type="button" class="shb" onclick="lkQr(\'ad\','+id+')" aria-label="QR"><i style="background:#ff9f1c;color:#1a1200">'+QRI18.replace(/width="18" height="18"/,'width="28" height="28"')+'</i><span>'+(A()?'رمز QR':'QR Code')+'</span></button>':'<button type="button" class="shb" onclick="shGo(\'copy\','+id+')" aria-label="copy"><i style="background:#2a3646;color:#fff">'+LNK+'</i><span>'+(A()?'نسخ الرابط':'Copier')+'</span></button>');
 }
 function shClose(){var d=document.getElementById('shs2');if(d)d.parentNode.removeChild(d)}
 window.shGo=shGo;window.shClose=shClose;
@@ -15275,7 +15275,7 @@ adShare=function(q){
   document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});
 };
 function shSection(p){
-  return '<div class="advcard shsec"><div class="shsech"><b>'+(A()?'شارك الإعلان مع أصدقائك':'Partagez avec vos amis')+'</b></div>'+lkTrio('ad',p.id)+'<div class="shsgrid">'+shBtns(p.id)+'</div></div>';
+  return '<div class="advcard shsec"><div class="shsech"><b>'+(A()?'شارك الإعلان مع أصدقائك':'Partagez avec vos amis')+'</b></div>'+lkTrio('ad',p.id)+'<div class="shsgrid">'+shBtns(p.id,1)+'</div></div>';
 }
 var _asc=adSellerCard;
 adSellerCard=function(p){return _asc.apply(this,arguments)+shSection(p)};
@@ -15685,7 +15685,7 @@ return {make:make};
 })();
 function LKB(){var p=location.pathname.replace(/(?:index|google|404)\.html$/,'').replace(/(?:ad|store)\/\d+\/?$/,'');if(p.charAt(p.length-1)!=='/')p+='/';return location.origin+p}
 function lkTrio(k,id){var A_=(typeof L!=='undefined'&&L==='ar');var q=(k==='ad')?'lkQr(\'ad\','+id+')':'stQrOpen()',sh=(k==='ad')?'lkShare(\'ad\','+id+')':'stShareNative()',cp=(k==='ad')?'lkCopy(\'ad\','+id+')':'stShareGo(\'copy\')';
-  return '<div class="lkt"><button type="button" class="lkb" onclick="'+q+'">'+QRI18+'<span>'+(A_?'رمز QR':'QR Code')+'</span></button><button type="button" class="lkb" onclick="'+sh+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>'+(A_?'مشاركة الرابط':'Partager')+'</span></button><button type="button" class="lkb" onclick="'+cp+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>'+(A_?'نسخ الرابط':'Copier')+'</span></button></div>'}
+  return '<div class="lkt">'+(k==='ad'?'':'<button type="button" class="lkb" onclick="'+q+'">'+QRI18+'<span>'+(A_?'رمز QR':'QR Code')+'</span></button>')+'<button type="button" class="lkb" onclick="'+sh+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg><span>'+(A_?'مشاركة الرابط':'Partager')+'</span></button><button type="button" class="lkb" onclick="'+cp+'"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><span>'+(A_?'نسخ الرابط':'Copier')+'</span></button></div>'}
 var QRI18='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1"/></svg>';
 function qrCanvas(text,px,label){
   var m=QRG.make(text),n=m.length,q=4,tot=n+q*2,sc=Math.max(4,Math.floor((px||1024)/tot)),S=tot*sc;
@@ -16215,7 +16215,7 @@ function isDeepUrl(){return /\/(?:ad|store)\/\d+\/?$/.test(location.pathname)}
 function base(){return LKB()}
 /* عنوان المتصفح = رابط المحتوى المفتوح (حتى تعطي مشاركة Chrome/الـQR المدمج رابط الإعلان نفسه) */
 var _oa=window.openAd;
-if(typeof _oa==='function')window.openAd=function(p){var r=_oa.apply(this,arguments);try{if(p&&p.remote&&p.num){window.__lkCur='ad';setUrl(adUrlG(p))}}catch(e){}return r};
+if(typeof _oa==='function')window.openAd=function(p){var r=_oa.apply(this,arguments);try{if(p&&(p.remote||p.own)&&p.num){window.__lkCur='ad';setUrl(adUrlG(p))}else if(p&&p.own&&!p.num){ownNum(p).then(function(n){if(n&&window.CURAD===p){window.__lkCur='ad';setUrl(adUrlG(p))}})}}catch(e){}return r};
 function adUrlG(p){return base()+'ad/'+p.num}
 var _cm=window.closeM;
 if(typeof _cm==='function')window.closeM=function(){var r=_cm.apply(this,arguments);try{reset()}catch(e){}return r};
@@ -16230,19 +16230,44 @@ window.addEventListener('online',function(){
     if(!m)return;var k=m[1].charAt(0)==='a'?'ad':'store';location.hash=(k==='ad'?'ad':'store/')+m[2]}catch(e){}});
 /* ===== QR للإعلان + الأزرار الثلاثة ===== */
 function adById(id){try{return find(id)}catch(e){}return window.CURAD||null}
-function url(k,id){var p=adById(id);return (p&&p.remote&&p.num)?base()+'ad/'+p.num:null}
+function url(k,id){var p=adById(id);return (p&&(p.remote||p.own)&&p.num)?base()+'ad/'+p.num:null}
+/* إعلاناتي: نسخة محلية مرفوعة للخادم (sid) ورقمها العام num يُجلب من الخادم مرة واحدة ويُحفظ */
+var NM={};try{NM=JSON.parse(localStorage.getItem('sd_adnum')||'{}')||{}}catch(e){NM={}}
+var NMP={};
+function ownNum(p){
+  if(!p)return Promise.resolve(0);
+  if(p.num)return Promise.resolve(+p.num);
+  if(!p.own)return Promise.resolve(0);
+  if(p.sid&&NM[p.sid]){p.num=+NM[p.sid];return Promise.resolve(p.num)}
+  var key=p.id;if(NMP[key])return NMP[key];
+  var pr=Promise.resolve();try{if(typeof adSync==='function')pr=Promise.resolve(adSync()).catch(function(){})}catch(e){}
+  NMP[key]=pr.then(function(){
+    if(!p.sid)return 0;
+    return sbToken().then(function(t){return sbHttp('/rest/v1/user_ads?id=eq.'+encodeURIComponent(p.sid)+'&select=num',undefined,t)}).then(function(r){
+      var n=r&&r[0]&&+r[0].num;if(!n)return 0;
+      p.num=n;NM[p.sid]=n;try{localStorage.setItem('sd_adnum',JSON.stringify(NM))}catch(e){}try{ownSave()}catch(e){}return n},function(){return 0});
+  }).then(function(n){delete NMP[key];return n},function(){delete NMP[key];return 0});
+  return NMP[key];
+}
+window.lkOwnNum=ownNum;
+function withUrl(k,id,cb){
+  var p=adById(id);if(!p){toast('هذا الإعلان غير متاح');return}
+  var u=url(k,id);if(u){cb(u,p);return}
+  if(!p.own){toast('هذا الإعلان غير متاح للمشاركة');return}
+  toast('جارٍ تجهيز رابط إعلانك…');
+  ownNum(p).then(function(n){var u2=url(k,id);if(u2)cb(u2,p);else toast('تعذّر تجهيز الرابط: سجّل الدخول وتأكد من الإنترنت ثم أعد المحاولة')})}
+
 function cp(t,msg){var ok=function(){toast(msg)};
   function fb(){try{var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();var r=document.execCommand('copy');a.remove();if(r)ok();else toast(t)}catch(e){toast(t)}}
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,fb);return}}catch(e){}fb()}
-window.lkCopy=function(k,id){var p=adById(id),u=url(k,id);if(!u){toast('هذا إعلان محلي ولا يملك رابطاً');return}cp(u,'تم نسخ رابط الإعلان ✓')};
-window.lkShare=function(k,id){var p=adById(id),u=url(k,id);if(!u){toast('هذا إعلان محلي ولا يملك رابطاً');return}
+window.lkCopy=function(k,id){withUrl(k,id,function(u){cp(u,'تم نسخ رابط الإعلان ✓')})};
+window.lkShare=function(k,id){withUrl(k,id,function(u,p){
   var t=adLineG(p);
   if(navigator.share){try{navigator.share({title:t,text:t,url:u}).catch(function(){});return}catch(e){}}
-  try{adShare({id:p.id})}catch(e){cp(u,'تم نسخ رابط الإعلان ✓')}};
+  try{adShare({id:p.id})}catch(e){cp(u,'تم نسخ رابط الإعلان ✓')}})};
 function adLineG(p){var pr=(+p.p>0)?(' — '+fmtN(p.p)+' د.ج'):'';return String(nm(p)||p.a||'')+pr}
 function qrBlob(u,name,cb){var c=qrCanvas(u,1200,name);c.toBlob(cb,'image/png')}
-window.lkQr=function(k,id){
-  var p=adById(id),u=url(k,id);if(!u){toast('هذا إعلان محلي ولا يملك رابطاً');return}
+window.lkQr=function(k,id){withUrl(k,id,function(u,p){
   var old=document.getElementById('adqr');if(old)old.remove();
   var name=String(nm(p)||p.a||'إعلان'),c=qrCanvas(u,720,null);c.className='qrimg';
   var d=document.createElement('div');d.id='adqr';d.className='shs2';
@@ -16253,7 +16278,13 @@ window.lkQr=function(k,id){
   document.body.appendChild(d);requestAnimationFrame(function(){d.classList.add('on')});
   d.querySelector('#adqc').onclick=function(){cp(u,'تم نسخ رابط الإعلان ✓')};
   d.querySelector('#adqd').onclick=function(){qrBlob(u,name,function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='soukdz-ad-'+p.num+'.png';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);toast('تم تحميل الرمز ✓')})};
-};
+})};
+/* الأزرار الاجتماعية: لإعلاني الخاص انتظر رقمه العام ثم شارك الرابط الصحيح (لا الصفحة الرئيسية) */
+function waitOwn(fn){return function(a,b){var q=arguments,id=(fn.__q?(a&&a.id):b),p=adById(id);
+  if(p&&p.own&&!p.num){toast('جارٍ تجهيز رابط إعلانك…');var self=this;ownNum(p).then(function(n){if(n)fn.apply(self,q);else toast('تعذّر تجهيز الرابط: سجّل الدخول وتأكد من الإنترنت ثم أعد المحاولة')});return}
+  return fn.apply(this,q)}}
+if(typeof window.shGo==='function')window.shGo=waitOwn(window.shGo);
+if(typeof adShare==='function'){var _as=adShare;_as.__q=1;adShare=waitOwn(_as);window.adShare=adShare}
 var st=document.createElement('style');
 st.textContent='.lkt{display:flex;gap:8px;margin:10px 0}.lkb{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:14px;border:1px solid #ffffff1c;background:linear-gradient(160deg,#243347,#293744);color:#fff;font:inherit;font-weight:800;font-size:12.5px;padding:0 6px;white-space:nowrap}.lkb:first-child{background:linear-gradient(180deg,#ffb020,#ff9100);color:#111;border-color:transparent}.lkb:active{transform:scale(.97)}.qrbt button{font-size:13px}.qrbt{flex-wrap:wrap}';
 document.head.appendChild(st);
