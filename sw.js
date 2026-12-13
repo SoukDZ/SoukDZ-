@@ -1,7 +1,9 @@
 /* SoukDZ — Service Worker: إشعارات الهاتف (Web Push). لا يخزّن صفحات ولا بيانات. */
-var BUILD = '2026.12.13-p3';
+var BUILD = '2026.12.13-p4';
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
+/* مستمع fetch فارغ (لا يخزّن ولا يغيّر أي طلب): شرط من شروط تثبيت التطبيق كـ WebAPK الحقيقي */
+self.addEventListener('fetch', function () {});
 self.addEventListener('message', function (e) { try { if (e.data && e.data.type === 'getBuild' && e.source) e.source.postMessage({ type: 'build', build: BUILD }); } catch (x) {} });
 
 var EMO = { message: '\ud83d\udcac', like: '\u2764\ufe0f', follow: '\ud83d\udc65', general: '\ud83d\udce2', admin: '\ud83d\udd14' };
