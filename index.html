@@ -16006,8 +16006,9 @@ function getKey(){
   if(PK)return Promise.resolve(PK);
   return stRpc('push_public_key',{}).then(function(k){PK=String(k||'').replace(/"/g,'');if(PK.length<80){PK=null;throw new Error('key')}return PK});
 }
+function off(){try{return localStorage.getItem('sd_poff')==='1'}catch(e){return false}}
 window.pushSync=function(){
-  if(!ok()||!logged()||Notification.permission!=='granted')return Promise.resolve(false);
+  if(!ok()||!logged()||Notification.permission!=='granted'||off())return Promise.resolve(false);
   return Promise.all([getReg(),getKey()]).then(function(a){
     return a[0].pushManager.getSubscription().then(function(s){return s||a[0].pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64(a[1])})});
   }).then(function(s){
@@ -16015,11 +16016,25 @@ window.pushSync=function(){
     return sbRpc('save_push_sub',{p_endpoint:s.endpoint,p_p256dh:k.p256dh||ab(s.getKey('p256dh')),p_auth:k.auth||ab(s.getKey('auth')),p_ua:navigator.userAgent.slice(0,180)});
   }).then(function(){return true},function(){return false});
 };
+window.pushUnreg=function(){
+  if(!('serviceWorker' in navigator))return Promise.resolve(false);
+  return navigator.serviceWorker.getRegistration().then(function(r){return r&&r.pushManager.getSubscription()}).then(function(s){
+    if(!s)return false;var ep=s.endpoint;
+    return Promise.race([sbRpc('delete_push_sub',{p_endpoint:ep}),new Promise(function(res){setTimeout(res,2500)})]).then(function(){return s},function(){return s});
+  }).then(function(s){return !!s},function(){return false});
+};
+window.pushOff=function(){
+  try{localStorage.setItem('sd_poff','1')}catch(e){}
+  return pushUnreg().then(function(){return navigator.serviceWorker.getRegistration()}).then(function(r){return r&&r.pushManager.getSubscription()}).then(function(s){return s&&s.unsubscribe()}).then(function(){return true},function(){return true});
+};
+var _lo=window.sbLogout;
+if(typeof _lo==='function'){window.sbLogout=function(){var a=arguments,t=this;pushUnreg().then(function(){return _lo.apply(t,a)},function(){return _lo.apply(t,a)})}}
 window.pushDiag=function(fix){
-  var R={perm:('Notification' in window)?Notification.permission:'none',sw:false,sub:false,saved:false,step:'',err:''};
+  var R={perm:('Notification' in window)?Notification.permission:'none',sw:false,sub:false,saved:false,step:'',err:''};if(fix){try{localStorage.removeItem('sd_poff')}catch(e){}}
   function fin(){return R}
   if(!ok()){R.step='unsupported';R.err=location.protocol!=='https:'?'يجب فتح التطبيق عبر https':'المتصفح لا يدعم إشعارات الهاتف';return Promise.resolve(R)}
   if(!logged()){R.step='login';R.err='سجّل الدخول أولاً';return Promise.resolve(R)}
+  if(!fix&&off()){R.step='off';R.err='أوقفتَ إشعارات الهاتف على هذا الجهاز';return Promise.resolve(R)}
   var p=Promise.resolve();
   if(fix&&R.perm==='default')p=Notification.requestPermission().then(function(x){R.perm=x});
   return p.then(function(){
@@ -16033,6 +16048,7 @@ window.pushDiag=function(fix){
 window.pushEnable=function(){
   if(!ok()){toast('المتصفح لا يدعم إشعارات الهاتف');return}
   if(!logged()){toast('سجّل الدخول أولاً');return}
+  try{localStorage.removeItem('sd_poff')}catch(e){}
   Notification.requestPermission().then(function(p){
     pbHide();
     if(p!=='granted'){toast('لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات المتصفح');return}
@@ -16044,13 +16060,13 @@ window.pbHide=pbHide;
 function pbShow(){
   if(document.getElementById('pushbn')||!logged()||!('Notification' in window))return;
   var need=ios()&&!standalone(),can=ok();
-  if(!need&&(!can||Notification.permission!=='default'))return;
-  try{var t=+localStorage.getItem('sd_pbn')||0;if(Date.now()-t<864e5)return}catch(e){}
+  if(!need&&(!can||Notification.permission!=='default'||off()))return;
+  try{var t=+localStorage.getItem('sd_pbn')||0;if(Date.now()-t<108e5)return}catch(e){}
   var d=document.createElement('div');d.id='pushbn';
-  d.innerHTML='<div class="pbt"><b>فعّل إشعارات الهاتف</b><span>'+(need?'على آيفون: افتح قائمة المشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتح التطبيق منها وفعّل الإشعارات':'لتصلك الرسائل والطلبات والإشعارات الهامة حتى والتطبيق مغلق')+'</span></div>'+(need?'':'<button type="button" onclick="pushEnable()">تفعيل</button>')+'<i onclick="pbHide()">×</i>';
-  document.body.appendChild(d);setTimeout(function(){var b=document.getElementById('pushbn');if(b)b.remove()},12000);
+  d.innerHTML='<div class="pbt"><b>فعّل الإشعارات 🔔</b><span>'+(need?'على آيفون: افتح قائمة المشاركة ثم «إضافة إلى الشاشة الرئيسية»، وافتح التطبيق منها وفعّل الإشعارات':'لتصلك الرسائل والطلبات والإشعارات الهامة حتى والتطبيق مغلق')+'</span></div>'+(need?'':'<button type="button" onclick="pushEnable()">تفعيل</button>')+'<i onclick="pbHide()" aria-label="لاحقاً">لاحقاً</i>';
+  document.body.appendChild(d);setTimeout(function(){var b=document.getElementById('pushbn');if(b)b.remove()},20000);
 }
-var st=document.createElement('style');st.textContent='#pushbn{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;background:linear-gradient(180deg,#1c2839,#171f2b);border:1.5px solid #22334a;box-shadow:0 10px 30px rgba(0,0,0,.45);color:#f4f8fc;font-family:inherit}#pushbn .pbt{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}#pushbn b{font-size:14px}#pushbn span{font-size:12px;color:#b6c4d2;line-height:1.5}#pushbn button{border:0;border-radius:14px;padding:10px 18px;font:900 14px inherit;font-family:inherit;color:#1a1200;background:linear-gradient(135deg,#ffb020,#ff8a00)}#pushbn i{font-style:normal;font-size:22px;color:#b6c4d2;padding:0 4px;cursor:pointer}';
+var st=document.createElement('style');st.textContent='#pushbn{position:fixed;left:10px;right:10px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:9000;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:18px;background:linear-gradient(180deg,#1c2839,#171f2b);border:1.5px solid #22334a;box-shadow:0 10px 30px rgba(0,0,0,.45);color:#f4f8fc;font-family:inherit}#pushbn .pbt{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}#pushbn b{font-size:14px}#pushbn span{font-size:12px;color:#b6c4d2;line-height:1.5}#pushbn button{border:0;border-radius:14px;padding:10px 18px;font:900 14px inherit;font-family:inherit;color:#1a1200;background:linear-gradient(135deg,#ffb020,#ff8a00)}#pushbn i{font-style:normal;font-size:13px;font-weight:800;color:#b6c4d2;padding:6px 4px;cursor:pointer}';
 document.head.appendChild(st);
 function onMsg(e){
   var d=e.data||{};
@@ -16714,6 +16730,7 @@ function pdPaint(R,dev,msg,cls){
    +'<span>الإذن: '+esc(R&&R.perm==='granted'?'مسموح':R&&R.perm==='denied'?'محظور':'غير مفعّل')+' · الأجهزة المسجّلة لحسابك: '+adNum(dev||0)+'</span>'
    +(R&&R.err?'<span class="pde">'+esc(R.err)+'</span>':'')+(msg?'<span class="'+(cls||'')+'">'+esc(msg)+'</span>':'')
    +'<div class="pdb"><button type="button" class="sbtest" id="pdOn" onclick="pdFix(this)">'+(ok?'إعادة تسجيل الجهاز':'تفعيل إشعارات الهاتف')+'</button><button type="button" class="sbtest" onclick="pdTest(this)">أرسل لي إشعاراً تجريبياً</button></div>'
+   +(ok?'<button type="button" class="sbtest pdoff" onclick="pdOff(this)">إيقاف إشعارات الهاتف على هذا الجهاز</button>':'')
    +'<small>للتجربة الحقيقية: اضغط «تجريبي» ثم اخرج من التطبيق فوراً (زر الرئيسية) وانتظر ثواني.</small></div>';
 }
 function pdLoad(msg,cls){
@@ -16721,6 +16738,7 @@ function pdLoad(msg,cls){
   Promise.all([pushDiag(false),sbRpc('my_push_prefs',{}).then(function(p){return +(p&&p.devices||0)},function(){return 0})]).then(function(a){pdPaint(a[0],a[1],msg,cls)});
 }
 window.pdFix=function(b){b.disabled=true;pushDiag(true).then(function(R){sbRpc('my_push_prefs',{}).then(function(p){var d=+(p&&p.devices||0);pdPaint(R,d,R.saved?'تم تسجيل هذا الجهاز ✓':'',R.saved?'pdg':'')},function(){pdPaint(R,0)})})};
+window.pdOff=function(b){b.disabled=true;pushOff().then(function(){pdLoad('تم إيقاف إشعارات الهاتف على هذا الجهاز. يمكنك تفعيلها متى شئت.','pdg')})};
 window.pdTest=function(b){b.disabled=true;sbRpc('push_self_test',{}).then(function(r){b.disabled=false;pdLoad(+(r&&r.devices)>0?'أُرسل الإشعار. اخرج من التطبيق الآن وانتظر…':'لا يوجد جهاز مسجّل: فعّل الإشعارات أولاً','pdg')},function(e){b.disabled=false;pdLoad(/too_fast/.test(String(e&&e.message))?'انتظر 15 ثانية بين كل تجربة':'تعذّر الإرسال','')})};
 var _mn2=msNotif;
 msNotif=function(){var r=_mn2.apply(this,arguments);setTimeout(function(){var h=document.querySelector('.nthd');if(!h||document.getElementById('pdBox'))return;var d=document.createElement('div');d.id='pdBox';h.parentNode.insertBefore(d,h);pdLoad()},60);return r};
@@ -16743,7 +16761,7 @@ st.textContent=[
 '.ntbt span{font-size:12.5px;color:#c9d3de;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}',
 '.ntbx{flex:0 0 auto;width:30px;height:30px;border-radius:50%;border:0;background:#ffffff14;color:#cbd5e1;font-size:20px;line-height:1;cursor:pointer}',
 '@media (prefers-reduced-motion:reduce){#ntbn{transition:none}}',
-'.pdc{margin:0 0 14px;padding:14px;border-radius:16px;display:flex;flex-direction:column;gap:8px;border:1px solid #ffffff1c;background:#2e3a49;font-size:13px;line-height:1.6}.pdc.ok{border-color:#4ade8066}.pdc.bad{border-color:#fbbf2488}.pdc b{font-size:14.5px}.pdc span{color:#aab6c4}.pdc .pde{color:#fca5a5}.pdc .pdg{color:#4ade80}.pdc small{color:#7f8d9d;font-size:11.5px}.pdb{display:flex;gap:8px}.pdb .sbtest{flex:1;margin:0}',
+'.pdoff{color:#fca5a5!important;margin:0}.pdc{margin:0 0 14px;padding:14px;border-radius:16px;display:flex;flex-direction:column;gap:8px;border:1px solid #ffffff1c;background:#2e3a49;font-size:13px;line-height:1.6}.pdc.ok{border-color:#4ade8066}.pdc.bad{border-color:#fbbf2488}.pdc b{font-size:14.5px}.pdc span{color:#aab6c4}.pdc .pde{color:#fca5a5}.pdc .pdg{color:#4ade80}.pdc small{color:#7f8d9d;font-size:11.5px}.pdb{display:flex;gap:8px}.pdb .sbtest{flex:1;margin:0}',
 '.rtst{margin:8px 0;font-size:13px;font-weight:900}.rtst.ok{color:#4ade80}.rtst.bad{color:#fbbf24}',
 '.rtnum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 12px}.rtnum span{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;border-radius:12px;background:#ffffff0d;font-size:10.5px;color:#8d9bab;font-weight:800;text-align:center}.rtnum b{font-size:16px;color:#fff}',
 '.rtres{margin:10px 0 0;font-size:13px;line-height:1.7}.rtres.ok{color:#4ade80}.rtres.bad{color:#fca5a5}',
