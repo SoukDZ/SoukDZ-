@@ -1,10 +1,51 @@
-/* SoukDZ — Service Worker: إشعارات الهاتف (Web Push). لا يخزّن صفحات ولا بيانات. */
-var BUILD = '2026.12.13-p4';
+/* SoukDZ — Service Worker v278: إشعارات الهاتف + فتح سريع وآمن للصفحة.
+   الصفحة: الشبكة أولاً (مع إعادة تحقق دائمة) وإن تأخرت أكثر من 4 ثوانٍ تُعرض آخر نسخة محفوظة؛ لا نخزّن أي بيانات أو طلبات للخادم. */
+var BUILD = '2026.12.19-278';
+var CACHE = 'sd-shell';
 self.addEventListener('install', function () { self.skipWaiting(); });
-self.addEventListener('activate', function (e) { e.waitUntil(self.clients.claim()); });
-/* مستمع fetch فارغ (لا يخزّن ولا يغيّر أي طلب): شرط من شروط تثبيت التطبيق كـ WebAPK الحقيقي */
-self.addEventListener('fetch', function () {});
-self.addEventListener('message', function (e) { try { if (e.data && e.data.type === 'getBuild' && e.source) e.source.postMessage({ type: 'build', build: BUILD }); } catch (x) {} });
+self.addEventListener('activate', function (e) {
+  e.waitUntil((async function () {
+    try { var ks = await caches.keys(); await Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); })); } catch (x) {}
+    await self.clients.claim();
+  })());
+});
+function shellKey(u) { return new Request(u.origin + u.pathname.replace(/index\.html$/, '')); }
+self.addEventListener('fetch', function (e) {
+  var r = e.request;
+  /* صور التطبيق الكبيرة: اسمها يحوي بصمة محتواها فلا تتغير أبداً، فنخدمها من الذاكرة فوراً */
+  if (r.method === 'GET' && /\/a-[0-9a-f]{10}\.webp$/.test(r.url) && r.url.indexOf(self.location.origin) === 0) {
+    e.respondWith((async function () {
+      try { var c = await caches.open(CACHE); var hit = await c.match(r.url); if (hit) return hit; var res = await fetch(r); if (res && res.status === 200) { try { await c.put(r.url, res.clone()); } catch (x) {} } return res; }
+      catch (x) { return fetch(r); }
+    })());
+    return;
+  }
+  if (r.mode !== 'navigate' || r.method !== 'GET') return;
+  var u; try { u = new URL(r.url); } catch (x) { return; }
+  if (u.origin !== self.location.origin) return;
+  e.respondWith((async function () {
+    var key = shellKey(u), c = null, cached = null;
+    try { c = await caches.open(CACHE); cached = await c.match(key); } catch (x) {}
+    var p = fetch(r.url, { cache: 'no-cache', credentials: 'same-origin' }).then(async function (res) {
+      if (res && res.status === 200 && c) { try { await c.put(key, res.clone()); } catch (x) {} }
+      return res;
+    });
+    e.waitUntil(p.catch(function () {}));
+    if (!cached) return p;
+    var first = await Promise.race([p.catch(function () { return null; }), new Promise(function (ok) { setTimeout(function () { ok(null); }, 4000); })]);
+    return (first && first.ok) ? first : cached;
+  })());
+});
+self.addEventListener('message', function (e) {
+  try { if (e.data && e.data.type === 'getBuild' && e.source) e.source.postMessage({ type: 'build', build: BUILD }); } catch (x) {}
+  /* الصفحة المفتوحة تطلب حفظ نسخة الفتح السريع (من ذاكرة المتصفح دون تنزيل جديد) */
+  try {
+    if (e.data && e.data.type === 'cacheShell' && typeof e.data.url === 'string') {
+      var u = new URL(e.data.url); if (u.origin !== self.location.origin) return;
+      e.waitUntil((async function () { try { var res = await fetch(u.href, { cache: 'force-cache', credentials: 'same-origin' }); if (res && res.status === 200) { var c = await caches.open(CACHE); await c.put(shellKey(u), res); } } catch (x) {} })());
+    }
+  } catch (x) {}
+});
 
 var EMO = { message: '\ud83d\udcac', like: '\u2764\ufe0f', follow: '\ud83d\udc65', general: '\ud83d\udce2', admin: '\ud83d\udd14' };
 function withEmoji(t, go) {
