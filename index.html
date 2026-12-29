@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="sd-build" content="2026-12-29-307"><script>/* ===== v286: عزل بيانات كل حساب على الجهاز (خزنة لكل حساب + تفريغ عند الخروج/التبديل) ===== */
+<meta charset="utf-8"><meta name="sd-build" content="2026-12-29-310"><script>/* ===== v286: عزل بيانات كل حساب على الجهاز (خزنة لكل حساب + تفريغ عند الخروج/التبديل) ===== */
 (function(){
 var LS,SS;try{LS=window.localStorage;LS.getItem('x');SS=Storage.prototype}catch(e){return}
 var _get=SS.getItem,_set=SS.setItem,_rem=SS.removeItem;
@@ -16289,10 +16289,15 @@ window.ntBeep=function(){
     var t=_ac.currentTime;[[880,0],[1175,.14]].forEach(function(f){var o=_ac.createOscillator(),g=_ac.createGain();o.type='sine';o.frequency.value=f[0];g.gain.setValueAtTime(0,t+f[1]);g.gain.linearRampToValueAtTime(.22,t+f[1]+.02);g.gain.exponentialRampToValueAtTime(.001,t+f[1]+.22);o.connect(g);g.connect(_ac.destination);o.start(t+f[1]);o.stop(t+f[1]+.25)})}catch(e){}
 };
 var _ip=inPoll;
+var _ntS={t:0,pers:-1};
 inPoll=function(soft){
+  var prev=IN.b&&IN.b.notif;
   return _ip(soft).then(function(){
     if(!sbSess()||document.hidden)return;
-    return sbRpc('my_notif_counts').then(function(c){if(!c)return;var n=(+c.personal||0)+(+c.general||0);if(window.__ntPrev!=null&&n>window.__ntPrev)ntBeep();window.__ntPrev=n;IN.b.notif=n;inPaintBadges()},function(){});
+    var pers=IN.b.notif,now=Date.now();
+    /* v309: my_notif_counts أثقل استعلام دوري (يفحص البثّات) — يُستدعى عند تغيّر العدّاد أو كل دقيقتين كحد أدنى بدل كل دورة */
+    if(_ntS.t&&now-_ntS.t<120000&&pers===_ntS.pers&&prev!=null&&!document.getElementById('ncBox')){IN.b.notif=prev;inPaintBadges();return}
+    return sbRpc('my_notif_counts').then(function(c){if(!c)return;_ntS.t=Date.now();_ntS.pers=pers;var n=(+c.personal||0)+(+c.general||0);if(window.__ntPrev!=null&&n>window.__ntPrev)ntBeep();window.__ntPrev=n;IN.b.notif=n;inPaintBadges()},function(){});
   });
 };
 var st=document.createElement('style');
@@ -19025,6 +19030,7 @@ function plans(){
   return stRpc('featured_plans_get',{}).then(function(r){FT.plans=Array.isArray(r)?r:[];FT.plansAt=Date.now();return FT.plans},function(){return FT.plans||[]});
 }
 function priceTxt(p){return p.price>0?(adNum(p.price)+' '+(A()?'د.ج':'DA')):(A()?'مجاني':'Gratuit')}
+window.__ftPlans=plans;
 window.ftPickMode=function(m){SL.feat=1;SL.featPick=0;sMode(m);SL.step=2;SSKEEP=0;srender()};
 window.ftOpenPick=function(){SL.featPick=1;SSKEEP=0;srender()};
 window.ftTogMode=function(){SL.feat=SL.feat?0:1;if(SL.feat&&!SL.fplan&&FT.plans&&FT.plans[0])SL.fplan=FT.plans[0].id;SSKEEP=1;srender()};
@@ -22947,6 +22953,268 @@ if(typeof _cm==='function')window.closeM=closeM=function(p){
   if(on&&sy!=null){var y=sy;requestAnimationFrame(function(){try{if(Math.abs(window.pageYOffset-y)>3)window.scrollTo(0,y)}catch(e){}})}
   return r;
 };
+})();
+</script>
+
+<style id="sd308">
+/* v308 (1) مسافة واضحة بين شريط الترتيب وبطاقة الإعلان — الشريط نفسه بلا تغيير */
+.sortr{margin-bottom:22px!important}
+/* v308 (2) صورة البطاقة تُعرض كاملة بنسبتها الأصلية (بلا قص ولا تمديد) */
+@media(max-width:759px){
+.lxi{aspect-ratio:var(--lxr,5/6)!important;max-height:none!important;background:#0c1423!important}
+}
+.lxs{background:#0c1423!important}
+.lxs img{object-fit:contain!important;background:#0c1423}
+.lxs.noimg svg{object-fit:contain!important}
+/* v308 (3) إعلان ممتاز: خلفية داكنة، إطار ذهبي خفيف، علامة ✓ عند التفعيل فقط */
+.swrap .mcard.ftc{background:linear-gradient(135deg,#161d2a,#10151e);border:1.5px solid #c9a24a47;box-shadow:none}
+.swrap .mcard.ftc>i{background:#0e131b;border:1.5px solid #d4a94a;color:#e0b552;font-size:24px;box-sizing:border-box}
+.swrap .mcard.ftc b{color:#f3e4b8}
+.swrap .mcard.ftc small{color:#aebccd}
+.swrap .mcard.ftc .ex{color:#c9a24a;opacity:.95}
+.swrap .mcard.ftc.on{border-color:#d4a94a;background:linear-gradient(135deg,#1c1b18,#11151d);box-shadow:0 0 0 2px #d4a94a1f}
+.swrap .mcard.ftc.on>i{background:#d4a94a24;color:#f0c964;border-color:#e0b552}
+.swrap .mcard.ftc .ck{background:#d4a94a;color:#14110a}
+.swrap .mcard{contain:layout style}
+</style>
+<script>
+/* ===== v308 ===== */
+(function(){
+if(window.__v308)return;window.__v308=1;
+/* ---------- نسبة صورة البطاقة: أول صورة تحدد ارتفاع منطقة الصورة (بحدود معقولة) ---------- */
+var RK='sd_lxr1',RM={};
+try{RM=JSON.parse(localStorage.getItem(RK)||'{}')||{}}catch(e){RM={}}
+var rdirty=0,rt=0;
+function rsave(){rt=0;if(!rdirty)return;rdirty=0;try{var k=Object.keys(RM);if(k.length>400){k.slice(0,k.length-300).forEach(function(x){delete RM[x]})}localStorage.setItem(RK,JSON.stringify(RM))}catch(e){}}
+function key(u){u=String(u||'');var i=u.indexOf('?');return u.slice(-90,i>0?i:undefined)}
+function clampR(r){return Math.max(0.62,Math.min(2.2,r))}
+document.addEventListener('load',function(e){
+  var im=e.target;if(!im||im.tagName!=='IMG'||!im.closest||!im.naturalWidth||!im.naturalHeight)return;
+  var s=im.closest('.lxs');if(!s)return;
+  var g=s.parentNode;if(!g||g.firstElementChild!==s)return;      /* الصورة الأولى فقط */
+  var box=g.parentNode;if(!box||!box.classList.contains('lxi'))return;
+  var r=clampR(im.naturalWidth/im.naturalHeight),v=r.toFixed(3);
+  if(box.style.getPropertyValue('--lxr')!==v)box.style.setProperty('--lxr',v);
+  var k=key(im.getAttribute('data-o')||im.src);if(k&&RM[k]!==v){RM[k]=v;rdirty=1;if(!rt)rt=setTimeout(rsave,1500)}
+},true);
+/* عند إعادة رسم البطاقة نطبّق النسبة المحفوظة فوراً فلا يقفز التخطيط */
+if(typeof card==='function'){
+  var _c8=card;
+  card=function(){
+    var h=_c8.apply(this,arguments);
+    try{
+      if(typeof h==='string'&&h.indexOf('class="lxi"')>0){
+        var m=h.match(/class="lxs"><img src="[^"]*" data-o="([^"]*)"/);
+        if(m){var k=key(m[1].replace(/&amp;/g,'&')),r=RM[k];if(r)h=h.replace('class="lxi"','class="lxi" style="--lxr:'+r+'"')}
+      }
+    }catch(e){}
+    return h;
+  };
+}
+
+/* ---------- «ضع إعلانك»: تحديث الحالة في مكانها بدل إعادة بناء الشاشة كلها ---------- */
+var fast=0,lastT=0;
+function stepNow(){try{return ssteps()[SL.step-1]}catch(e){return ''}}
+var NM={mode:'الغرض',cat:'القسم',type:'النوع',topts:'الخيارات',details:'التفاصيل',contact:'التواصل'};
+function pickTxt(){
+  var m=SL.mode;
+  return m==='sell'?'✓ اخترت: بيع':m==='rent'?'✓ اخترت: كراء':m==='service'?'✓ اخترت: خدمات':m==='travel'?'✓ اخترت: السفر والرحلات':m==='transport'?'✓ اخترت: نقل وطاكسي':'ما زال ما اخترتش — اضغط على وحدة فوق';
+}
+function setCk(k,on){
+  k.classList.toggle('on',on);
+  var ck=k.querySelector(':scope>.ck');
+  if(on&&!ck)k.insertAdjacentHTML('beforeend','<em class="ck">✓</em>');
+  else if(!on&&ck)ck.remove();
+}
+function quick(){
+  if(typeof L!=='undefined'&&L!=='ar')return false;
+  var cur=stepNow(),ST=ssteps();
+  if(typeof EDITID!=='undefined'&&EDITID)return false;
+  var md=document.getElementById('md');if(!md)return false;
+  if(cur==='mode'){
+    if(SL.featPick)return false;
+    var mc=md.querySelector('.mcards');if(!mc)return false;
+    var pr=md.querySelectorAll('.sprog i');if(pr.length!==ST.length)return false;
+    [].forEach.call(mc.children,function(k){
+      var on;
+      if(k.classList.contains('ftc'))on=!!SL.feat;
+      else{var o=(k.getAttribute('onclick')||'').match(/sMode\('(\w+)'\)/);if(!o)return;on=o[1]===SL.mode}
+      setCk(k,on);
+    });
+    var mp=md.querySelector('.mpick');if(mp)mp.textContent=pickTxt();
+    var sp=md.querySelectorAll('.sstep span');
+    if(sp.length===ST.length)ST.forEach(function(id,i){var t=NM[id];if(t&&sp[i].textContent!==t)sp[i].textContent=t});
+    return true;
+  }
+  if(cur==='contact'){
+    var w=md.querySelector('.ftw');if(!w)return false;
+    var t=w.querySelector('.tgl');if(!t)return false;
+    if(!SL.feat){t.classList.remove('on');var b=w.querySelector('#ftp');if(b)b.remove();return true}
+    if(w.querySelector('#ftp .ftpc')){
+      t.classList.add('on');
+      [].forEach.call(w.querySelectorAll('.ftpc'),function(x){var o=(x.getAttribute('onclick')||'').match(/ftPlan\((\d+)\)/);x.classList.toggle('on',!!o&&+o[1]===+SL.fplan)});
+      return true;
+    }
+  }
+  return false;
+}
+var _s8=srender;
+srender=function(){
+  if(fast){fast=0;try{if(quick())return}catch(e){console.error(e)}}
+  return _s8.apply(this,arguments);
+};
+try{window.srender=srender}catch(e){}
+function wrap(n,guard){
+  var o=window[n];if(typeof o!=='function')return;
+  window[n]=function(){
+    if(guard){var t=Date.now();if(t-lastT<220)return;lastT=t}
+    fast=1;try{return o.apply(this,arguments)}finally{fast=0}
+  };
+}
+wrap('sMode',0);wrap('ftTogMode',1);wrap('ftTog',1);wrap('ftPlan',0);
+/* sMode يُستدعى أيضاً باسمه المباشر: نربط النسخة المغلّفة */
+try{sMode=window.sMode}catch(e){}
+/* تحميل خطط الإعلان الممتاز مسبقاً (مرة كل 5 دقائق كحد أقصى) فلا تنتظر عند التفعيل */
+if(typeof sell==='function'){
+  var _sl8=sell;
+  sell=function(){
+    var r=_sl8.apply(this,arguments);
+    try{if(window.__ftPlans)setTimeout(function(){try{window.__ftPlans()}catch(e){}},1500)}catch(e){}
+    return r;
+  };
+  try{window.sell=sell}catch(e){}
+}
+})();
+</script>
+
+<style id="sd310">
+/* v310: صفحة البحث — البحث الصوتي + تحسينات الواجهة (نفس الهوية والألوان) */
+.schp .sbox input{padding-block:16px;font-size:15.5px}
+.schp .sbox.hasv input{padding-inline-end:92px}
+.schp .sbox .sclr{inset-inline-end:52px}
+.svm{position:absolute;inset-inline-end:8px;top:50%;margin-top:-19px;width:38px;height:38px;border-radius:50%;border:1px solid #ff990044;background:#ff99001c;color:#ffb020;display:grid;place-items:center;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.svm:active{background:#ff990033}
+.svm svg{width:20px;height:20px;display:block}
+.svm.on{background:#e5484d;border-color:#e5484d;color:#fff}
+.svm.on:after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #e5484d99;animation:sv310 1.2s ease-out infinite;pointer-events:none}
+@keyframes sv310{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+.svl{position:absolute;inset-inline-end:52px;top:50%;margin-top:-13px;min-width:34px;height:26px;padding:0 8px;border-radius:13px;border:1px solid #ffffff2a;background:#ffffff14;color:#e7eef6;font:800 12px/1 inherit;display:none;place-items:center;cursor:pointer;touch-action:manipulation}
+.schp .slab2{margin-bottom:9px}
+.schp .scat{margin-top:12px}
+.schp .sgo{margin-top:14px}
+.schp .ssec{margin:22px 2px 11px}
+.schp .ssec b{font-size:14.5px;color:#eef5fb;border-inline-start:3px solid #ff9900;padding-inline-start:9px;line-height:1.3}
+.schp .schips{gap:8px}
+.schp .schip{padding:6px 14px 6px 8px;font-size:13px;min-height:36px;box-sizing:border-box}
+.schp .schip em{width:22px;height:22px;cursor:pointer}
+.schp .schip u{padding:4px 0}
+.schp .schip.hot{padding:6px 14px}
+.schp .schip.hot u:before{content:"↗";margin-inline-end:6px;font-size:11px;opacity:.75}
+.schp .sgrd{gap:9px}
+.schp .sgc{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;min-height:100px;padding:11px 4px 8px;border-radius:16px;background:linear-gradient(180deg,#ffffff0e,#ffffff05);border:1px solid #ffffff12}
+.schp .sgc img,.schp .sgc svg{width:50px;height:50px;border-radius:50%;object-fit:cover;margin:0;flex:none}
+.schp .sgc span{font-size:11px;line-height:1.3;color:#d3deea;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:28px;word-break:break-word}
+@media(max-width:350px){.schp .sgrd{gap:6px}.schp .sgc{min-height:92px}.schp .sgc img,.schp .sgc svg{width:42px;height:42px}.schp .sgc span{font-size:10.5px}}
+@media(min-width:560px){.schp .sgrd{grid-template-columns:repeat(6,1fr)}}
+@media(prefers-reduced-motion:reduce){.svm.on:after{animation:none}}
+</style>
+<script>
+/* ===== v310: البحث الصوتي (Web Speech API — بلا مكتبات ولا طلبات للخادم من التطبيق) ===== */
+(function(){
+if(window.__sv310)return;window.__sv310=1;
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+var REC=null,TMR=0,PH=null,GOT=0,BASE='',LI=0,LANG='ar';
+var LC={ar:['ar-DZ','ar-SA','ar'],fr:['fr-FR']};
+function A(){return typeof L==='undefined'||L==='ar'}
+function pref(){var s='';try{s=localStorage.getItem('sd_vlang')||''}catch(e){}return s==='fr'||s==='ar'?s:(A()?'ar':'fr')}
+function inp(){return document.getElementById('sq')}
+function say(a,f){try{toast(A()?a:(f||a))}catch(e){}}
+function ui(on){
+  var b=document.getElementById('svm');if(b){b.classList.toggle('on',!!on);b.setAttribute('aria-pressed',on?'true':'false')}
+  var i=inp();if(i){if(on){if(PH===null)PH=i.placeholder;i.placeholder=A()?'…تكلّم الآن':'Parlez maintenant…'}else if(PH!==null){i.placeholder=PH;PH=null}}
+  var l=document.getElementById('svl');if(l){l.style.display=on?'grid':'none';l.textContent=LANG==='ar'?'FR':'ع'}
+  var c=document.getElementById('sclr');if(c)c.style.visibility=on?'hidden':''
+}
+/* إيقاف فوري وتنظيف كامل (إغلاق الصفحة، إخفاء التطبيق، إعادة فتح البحث) */
+function abortNow(){
+  clearTimeout(TMR);TMR=0;var r=REC;REC=null;
+  if(r){r.onresult=r.onerror=r.onend=r.onstart=null;try{r.abort()}catch(e){try{r.stop()}catch(e2){}}}
+  ui(0);
+}
+function put(t){
+  var i=inp();if(!i)return false;
+  t=String(t||'').replace(/\s+/g,' ').trim();
+  i.value=(BASE?BASE+' ':'')+t;
+  return true;
+}
+function begin(){
+  var i=inp();if(!i)return;
+  var r;try{r=new SR()}catch(e){say('البحث الصوتي غير متاح على هذا الجهاز','Recherche vocale indisponible');return}
+  var codes=LC[LANG];
+  try{r.lang=codes[Math.min(LI,codes.length-1)];r.continuous=false;r.interimResults=true;r.maxAlternatives=1}catch(e){}
+  GOT=0;REC=r;
+  r.onresult=function(e){
+    if(REC!==r)return;
+    var t='';for(var k=0;k<e.results.length;k++)t+=e.results[k][0].transcript+' ';
+    if(!put(t)){abortNow();return}
+    GOT=1;
+  };
+  r.onerror=function(e){
+    if(REC!==r)return;
+    var c=e&&e.error;
+    if(c==='language-not-supported'&&LI<codes.length-1){LI++;REC=null;try{r.onresult=r.onerror=r.onend=null}catch(x){}begin();return}
+    if(c==='aborted')return;
+    GOT=GOT||0;
+    if(c==='not-allowed'||c==='service-not-allowed')say('الميكروفون غير مسموح. فعّله من إعدادات المتصفح ثم عاود','Micro refusé : autorisez-le dans les réglages du navigateur');
+    else if(c==='audio-capture')say('ما لقيناش ميكروفون في الجهاز','Aucun micro détecté');
+    else if(c==='network')say('البحث الصوتي يحتاج اتصال بالإنترنت','La recherche vocale nécessite Internet');
+    else if(c==='no-speech')say('ما سمعتش شي، عاود وتكلّم بوضوح','Rien entendu, réessayez');
+    else say('تعذّر البحث الصوتي، اكتب بحثك','Recherche vocale impossible');
+    GOT=-1;
+  };
+  r.onend=function(){
+    if(REC!==r)return;
+    clearTimeout(TMR);TMR=0;REC=null;ui(0);
+    var el=inp();
+    if(GOT===1&&el){
+      /* نص جاهز للمراجعة والتعديل: لا بحث تلقائي ولا طلبات للخادم — يؤكد المستخدم بزر «بحث» */
+      var c=document.getElementById('sclr');if(c&&el.value)c.style.display='grid';
+    }else if(GOT===0&&el)say('ما سمعتش شي، عاود وتكلّم بوضوح','Rien entendu, réessayez');
+  };
+  try{r.start()}catch(e){REC=null;say('تعذّر تشغيل الميكروفون','Micro indisponible');return}
+  ui(1);
+  clearTimeout(TMR);TMR=setTimeout(function(){if(REC===r){try{r.stop()}catch(e){}}},15000);
+}
+window.svToggle=function(){
+  if(!SR){say('البحث الصوتي غير مدعوم في هذا المتصفح','Non pris en charge par ce navigateur');return}
+  if(REC){try{REC.stop()}catch(e){abortNow()}return}   /* ضغطة ثانية: إنهاء الاستماع مع إبقاء ما سُمع */
+  var i=inp();if(!i)return;
+  LANG=pref();LI=0;BASE=i.value.trim();begin();
+};
+window.svLang=function(){
+  LANG=LANG==='ar'?'fr':'ar';try{localStorage.setItem('sd_vlang',LANG)}catch(e){}
+  var i=inp();
+  if(REC){var keep=BASE;abortNow();BASE=keep;LI=0;begin()}
+  else ui(0);
+};
+function inject(){
+  if(!SR)return;
+  var b=document.querySelector('.schp .sbox');if(!b||b.querySelector('#svm'))return;
+  b.classList.add('hasv');
+  b.insertAdjacentHTML('beforeend','<button type="button" class="svm" id="svm" aria-label="'+(A()?'بحث صوتي':'Recherche vocale')+'" aria-pressed="false" onclick="svToggle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="svl" id="svl" onclick="svLang()" aria-label="language"></button>');
+}
+if(typeof openSearch==='function'){
+  var _os=openSearch;
+  openSearch=function(){abortNow();var r=_os.apply(this,arguments);try{inject()}catch(e){console.error(e)}return r};
+  try{window.openSearch=openSearch}catch(e){}
+}
+if(typeof closeM==='function'){
+  var _cm=closeM;
+  closeM=function(){abortNow();return _cm.apply(this,arguments)};
+  try{window.closeM=closeM}catch(e){}
+}
+document.addEventListener('visibilitychange',function(){if(document.hidden)abortNow()});
+window.addEventListener('pagehide',abortNow);
 })();
 </script>
 
