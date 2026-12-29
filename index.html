@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="sd-build" content="2026-12-28-305"><script>/* ===== v286: عزل بيانات كل حساب على الجهاز (خزنة لكل حساب + تفريغ عند الخروج/التبديل) ===== */
+<meta charset="utf-8"><meta name="sd-build" content="2026-12-29-307"><script>/* ===== v286: عزل بيانات كل حساب على الجهاز (خزنة لكل حساب + تفريغ عند الخروج/التبديل) ===== */
 (function(){
 var LS,SS;try{LS=window.localStorage;LS.getItem('x');SS=Storage.prototype}catch(e){return}
 var _get=SS.getItem,_set=SS.setItem,_rem=SS.removeItem;
@@ -21787,7 +21787,8 @@ var NAV=[
   {k:'sup',t:'sup',l:'مركز الدعم والبلاغات',d:'رسائل الدعم والبلاغات الواردة والرد عليها.'}]},
  {g:'الإعلانات والتسويق',c:'#b07cff',items:[
   {k:'bnr',t:'bnr',l:'البنرات الإعلانية',d:'إضافة وتعديل وترتيب البنرات التي تظهر في التطبيق.'},
-  {k:'sqtab',t:'sqtab',l:'بنرات الأقسام',d:'بنر أعلى كل قسم: بنرات الإدارة ومراجعة إعلانات المستخدمين وتشغيل/إيقاف كل قسم.'}]},
+  {k:'sqtab',t:'sqtab',l:'بنرات الأقسام',d:'بنر أعلى كل قسم: بنرات الإدارة ومراجعة إعلانات المستخدمين وتشغيل/إيقاف كل قسم.'},
+  {k:'sqcim',t:'sqcim',l:'صور الأقسام',d:'رفع وتغيير صورة كل قسم ونوع فرعي، وتظهر تلقائياً في كل قوائم الأقسام.'}]},
  {g:'المطاعم والتوصيل',c:'#2fd08a',items:[
   {k:'rest',t:'rest',l:'المطاعم',d:'طلبات تسجيل المطاعم: مراجعة وتفعيل وإيقاف.'},
   {k:'orders',t:'orders',l:'الطلبات',d:'طلبات الطعام والتوصيل ومتابعة حالتها.'},
@@ -22185,6 +22186,26 @@ closeM=window.closeM=function(){
 .sqm2{position:fixed;inset:0;z-index:2147483000;background:#0b1118;overflow:auto;direction:rtl;color:#e8eef5}
 .sqm.sqi{position:static;inset:auto;overflow:visible;background:none;z-index:auto}.sqm.sqi .sqp{margin:10px 0}.sqm.sqi select{margin-bottom:6px}.sqm.sqi input[type=checkbox]{width:20px;height:20px;accent-color:#ffb340}.sqm .sqsw input[type=checkbox]{width:20px;height:20px;accent-color:#ffb340}
 .sqm{z-index:2147482990}
+.sqcb{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;background:#1a232f;border:1px solid #2b3a4d;color:#fff;border-radius:14px;padding:8px 12px;font:inherit;cursor:pointer;text-align:start}
+.sqcb i{width:44px;height:44px;border-radius:50%;overflow:hidden;flex:none;background:#121b2d;border:1px solid #2b3a4d;display:block}
+.sqcb i img,.sqcb i svg{width:100%;height:100%;object-fit:cover;display:block}
+.sqcb b{flex:1;font-size:15px;font-weight:800}
+.sqcb em{font-style:normal;font-size:12px;color:#ffb340}
+.sqpk{direction:rtl}
+.sqpr{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #223041;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sqpr:active{background:#1a232f}
+.sqpr.on{background:#2a2416;box-shadow:inset 3px 0 0 #ffb340}
+.sqpr i{width:48px;height:48px;border-radius:50%;overflow:hidden;flex:none;background:#121b2d;border:1px solid #2b3a4d;display:block}
+.sqpr i img,.sqpr i svg{width:100%;height:100%;object-fit:cover;display:block}
+.sqpr b{flex:1;font-size:15px;font-weight:800;color:#fff}
+.sqpr span{color:#ffb340;font-weight:900;font-size:16px}
+.sqpr small{display:block;color:#8fa1b3;font-size:11.5px;font-weight:600;margin-top:2px}
+.sqpr em{font-style:normal;font-size:11px;border-radius:99px;padding:2px 8px;background:#12603f;color:#9ff0c8}
+.sqpr em.d{background:#293746;color:#b6c4d2}
+.sqcim .sqpr{cursor:default}
+.sqcrop{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.sqcrop canvas{border-radius:14px;background:#121b2d}
+.sqcrop canvas.c{border-radius:50%}
 </style>
 <script id="sbw305js">
 (function(){
@@ -22223,11 +22244,15 @@ function mount(){
   var s=q&&q.value&&q.value.trim();
   var old=document.getElementById('sqw'),oc=document.getElementById('sqc');
   var ct=cat0;if(!ct||ct==='all'||ct==='shops'||s||!okCat(ct)){clearTimeout(SBW.tm);SBW.cat=null;return}
-  if(old&&old.getAttribute('data-c')===ct&&oc)return;                 /* رسم جزئي: البنر موجود */
+  var all=document.querySelectorAll('#sqc');
+  if(oc&&oc.getAttribute('data-c')===ct&&(!old||old.getAttribute('data-c')===ct)){   /* رسم جزئي: الزر موجود فلا نكرره */
+    for(var q2=1;q2<all.length;q2++)all[q2].remove();return}
+  for(var q3=0;q3<all.length;q3++)all[q3].remove();
+  if(old&&old.getAttribute('data-c')!==ct)old.remove();
   clearTimeout(SBW.tm);SBW.cat=ct;
   var d=SBW.c[ct];if(!d){var j=cLoad(ct);d=SBW.c[ct]=j?{items:j.items,ver:j.ver,at:j.at,fresh:false}:{}}
   /* زر الإعلان في أعلى القسم */
-  var chip=el('div','sqc','<button type="button" onclick="sbaOpen(\''+ct+'\')">📢 '+(A()?'أعلن في أعلى هذا القسم':'Annoncer en haut de cette section')+'</button>');chip.id='sqc';
+  var chip=el('div','sqc','<button type="button" onclick="sbaOpen(\''+ct+'\')">📢 '+(A()?'أعلن في أعلى هذا القسم':'Annoncer en haut de cette section')+'</button>');chip.id='sqc';chip.setAttribute('data-c',ct);
   app.insertBefore(chip,app.firstChild);
   paint(ct,true);
   if(wantFresh(d))fetchCat(ct);
@@ -22388,6 +22413,11 @@ function delObjs(paths){
   sbToken().then(function(t){return fetch(SB.url+'/storage/v1/object/section-banners',{method:'DELETE',headers:{apikey:SB.key,Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({prefixes:paths})})}).catch(function(){});
 }
 function catOpts(sel,ar){return (typeof CATS!=='undefined'?CATS:[]).map(function(c){return '<option value="'+c[0]+'"'+(c[0]===sel?' selected':'')+'>'+esc(ar||A()?c[2]:c[3])+'</option>'}).join('')}
+function catBtn(k,fn){
+  var c=null;(typeof CATS!=='undefined'?CATS:[]).forEach(function(x){if(x[0]===k)c=x});
+  return '<button type="button" class="sqcb" onclick="'+fn+'"><i>'+(c?catImg(c[1]):'')+'</i><b>'+esc(c?(A()?c[2]:c[3]):k)+'</b><em>تغيير</em></button>';
+}
+window.sbaChg=function(){sqPick(M.cat,function(k){M.cat=k;sbaStep(M.step)},{noShops:true})};
 function shell(title,body,onBack){
   close();var m=el('div','sqm');m.id='sqm';
   m.innerHTML='<div class="sqh"><button type="button" id="sbmx">'+(A()?'إغلاق':'Fermer')+'</button><b>'+esc(title)+'</b></div><div class="sqb" id="sbmb">'+body+'</div>';
@@ -22395,13 +22425,13 @@ function shell(title,body,onBack){
 }
 window.sbaOpen=function(cat){
   if(!uid()){try{toast('سجّل الدخول أولاً لتضيف إعلاناً علوياً')}catch(e){}try{sbOpen()}catch(e){}return}
-  M={cat:okCat(cat)?cat:'car',kind:'image',step:1};
-  shell('إعلان في أعلى القسم','');sbaStep(1);
+  M={cat:okCat(cat)?cat:'car',kind:'image',step:2};
+  shell('إعلان في أعلى القسم','');sbaStep(2);
 };
 function mine(){
   document.getElementById('sbmb').innerHTML='<div class="sqn">جاري التحميل…</div>';
   sbRpc('sba_mine').then(function(rows){
-    var h='<button type="button" class="sqp" onclick="sbaStep(1)">+ إعلان علوي جديد</button>';
+    var h='<button type="button" class="sqp" onclick="sbaStep(2)">+ إعلان علوي جديد</button>';
     if(!rows.length)h+='<div class="sqn">لا توجد إعلانات علوية بعد.</div>';
     var SN={pending:'قيد المراجعة',approved:'مقبول',rejected:'مرفوض',paused:'متوقف',active:'يعمل الآن',expired:'انتهى',scheduled:'مجدول'};
     rows.forEach(function(r){
@@ -22434,23 +22464,23 @@ window.sbaStep=function(n){
     return;
   }
   if(n===2){
-    b.innerHTML='<label>2) اختر صورة أو فيديو</label><div class="sqrow"><button class="sqg'+(M.kind==='image'?' o':'')+'" onclick="sbaKind(\'image\')">صورة</button><button class="sqg'+(M.kind==='video'?' o':'')+'" onclick="sbaKind(\'video\')">فيديو</button></div>'
+    b.innerHTML='<div class="sqtabs"><button class="on">إعلان جديد</button><button onclick="sbaMine()">إعلاناتي العلوية</button></div><label>القسم الذي سيظهر فيه إعلانك</label>'+catBtn(M.cat,'sbaChg()')+'<label>اختر صورة أو فيديو</label><div class="sqrow"><button class="sqg'+(M.kind==='image'?' o':'')+'" onclick="sbaKind(\'image\')">صورة</button><button class="sqg'+(M.kind==='video'?' o':'')+'" onclick="sbaKind(\'video\')">فيديو</button></div>'
      +'<p class="sqn">الشكل: مستطيل أفقي بنسبة 11:5 (الحجم الموصى به 1650×750). سيُقصّ ويُضغط تلقائياً، ويمكنك تحريك الصورة داخل الإطار.'+(M.kind==='video'?' الفيديو حتى 15 ثانية و4.5MB.':' الصيغ: JPG أو PNG أو WebP.')+'</p>'
      +'<div class="sqfr" id="sbPv">'+(M.pv?(M.kind==='video'?'<video muted loop playsinline autoplay src="'+M.vUrl+'"></video>':'<img alt="" src="'+M.pv+'">'):'')+'</div>'
      +'<input type="file" id="sbFile" hidden accept="'+(M.kind==='video'?'video/*':'image/jpeg,image/png,image/webp')+'">'
      +'<button class="sqg" onclick="document.getElementById(\'sbFile\').click()">'+(M.pv?'استبدال':'اختيار الملف')+'</button>'
      +'<div class="sqn" id="sbErr" style="color:#ffb0b0"></div>'
-     +'<div class="sqrow"><button class="sqg" onclick="sbaStep(1)">رجوع</button><button class="sqp" style="flex:1;margin:0" id="sbNx2" '+(M.pv?'':'disabled')+' onclick="sbaStep(3)">التالي</button></div>';
+     +' <div class="sqrow"><button class="sqp" style="flex:1;margin:0" id="sbNx2" '+(M.pv?'':'disabled')+' onclick="sbaStep(3)">التالي</button></div>';
     document.getElementById('sbFile').onchange=function(){var f=this.files&&this.files[0];this.value='';if(f)pick(f)};
     return;
   }
   if(n===3){
     var own=ownAds();
-    b.innerHTML='<label>3) هذه معاينة مكان ظهور إعلانك</label>'+mockHtml(M.cat,M.pv,M.kind==='video'?M.vUrl:'')
+    b.innerHTML='<label>القسم</label>'+catBtn(M.cat,'sbaChg()')+'<label>هذه معاينة مكان ظهور إعلانك</label>'+mockHtml(M.cat,M.pv,M.kind==='video'?M.vUrl:'')
      +'<p class="sqn">إعلانك سيظهر في أعلى قسم «'+esc(catName(M.cat,true))+'».</p>'
      +'<label>عند النقر على الإعلان</label><select id="sbLk"><option value="none">لا شيء</option>'+(own.length?'<option value="ad">فتح أحد إعلاناتي</option>':'')+'</select>'
      +'<div id="sbLkv"></div><div class="sqn" id="sbErr" style="color:#ffb0b0"></div>'
-     +'<div class="sqrow"><button class="sqg" onclick="sbaStep(2)">رجوع</button><button class="sqp" style="flex:1;margin:0" id="sbSend" onclick="sbaSend()">4) إرسال للمراجعة</button></div>'
+     +'<div class="sqrow"><button class="sqg" onclick="sbaStep(2)">رجوع</button><button class="sqp" style="flex:1;margin:0" id="sbSend" onclick="sbaSend()">إرسال للمراجعة</button></div>'
      +'<p class="sqn">لن يظهر إعلانك قبل موافقة الإدارة.</p>';
     document.getElementById('sbLk').onchange=function(){
       var d=document.getElementById('sbLkv');
@@ -22495,7 +22525,7 @@ window.sbaSend=function(){
   var imgB=M.kind==='video'?M.pblob:M.blob;
   var chain=upObj(ip,imgB,'image/jpeg').then(function(){ups.push(ip);return vp?upObj(vp,M.vblob,'video/mp4').then(function(){ups.push(vp)}):0});
   chain.then(function(){return sbRpc('sba_submit',{p:{cat:M.cat,kind:M.kind,image_path:ip,video_path:vp,link_type:lt,link_value:lv}})})
-   .then(function(){sbaStep(4)},function(e){delObjs(ups.length?ups:[ip,vp]);btn.disabled=false;btn.textContent='4) إرسال للمراجعة';setErr(msgOf(e))});
+   .then(function(){sbaStep(4)},function(e){delObjs(ups.length?ups:[ip,vp]);btn.disabled=false;btn.textContent='إرسال للمراجعة';setErr(msgOf(e))});
 };
 
 /* =================== الإدارة =================== */
@@ -22511,7 +22541,7 @@ window.sbxLoad=function(){
 };
 function paintAdm(){
   var c=AX.cat,cf=cfgOf(c);
-  var h='<div class="sqm sqi"><label style="color:#b6c4d2;font-size:13px">القسم</label><select class="sin" id="sbxCat" onchange="sbxCat(this.value)">'+catOpts(c,true)+'</select>'
+  var h='<div class="sqm sqi"><label style="color:#b6c4d2;font-size:13px">القسم</label>'+catBtn(c,'sbxChg()')
    +'<div class="sqsw"><span>عرض بنرات الإدارة في هذا القسم</span><input type="checkbox" '+(cf.admin_on?'checked':'')+' onchange="sbxCfg(\'admin_on\',this.checked)"></div>'
    +'<div class="sqsw"><span>عرض إعلانات المستخدمين في هذا القسم</span><input type="checkbox" '+(cf.users_on?'checked':'')+' onchange="sbxCfg(\'users_on\',this.checked)"></div>'
    +'<div class="sqsw"><span>استقبال إعلانات جديدة من المستخدمين</span><input type="checkbox" '+(cf.accept_new?'checked':'')+' onchange="sbxCfg(\'accept_new\',this.checked)"></div>'
@@ -22528,6 +22558,8 @@ function paintAdm(){
   adSet('adBody',h);paintFilters();loadSub();
 }
 window.sbxCat=function(v){AX.cat=v;paintAdm()};
+window.sbxChg=function(){sqPick(AX.cat,function(k){AX.cat=k;paintAdm()},{noShops:true})};
+window.sbxLc=function(){sqPick(AX.ed.lv,function(k){AX.ed.lv=k;document.getElementById('sbxLv').innerHTML=lvHtml(AX.ed)},{noShops:true})};
 window.sbxCfg=function(k,v){
   var c=AX.cat,cf=cfgOf(c),a={admin_on:cf.admin_on,users_on:cf.users_on,accept_new:cf.accept_new};a[k]=v;
   sbRpc('admin_sb_cfg_set',{p_cat:c,p_admin_on:a.admin_on,p_users_on:a.users_on,p_accept:a.accept_new}).then(function(){
@@ -22575,7 +22607,7 @@ function edPaint(){
 }
 function lvHtml(e){
   if(e.lt==='ad'||e.lt==='store')return '<div class="sqrow"><input type="number" id="sbxNum" inputmode="numeric" placeholder="رقم '+(e.lt==='ad'?'الإعلان':'المتجر')+'" style="flex:1"><button class="sqg" onclick="sbxFind()">تحقق</button></div><div class="sqn" id="sbxFound">'+(e.lv?'✓ تم الربط':'')+'</div>';
-  if(e.lt==='category')return '<select id="sbxCt">'+catOpts(e.lv,true)+'</select>';
+  if(e.lt==='category')return catBtn(e.lv||'car','sbxLc()');
   if(e.lt==='url')return '<input type="text" id="sbxUrl" dir="ltr" placeholder="https://…" value="'+esc(e.lv)+'">';
   return '';
 }
@@ -22603,7 +22635,7 @@ window.sbxSave=function(){
   if(btn.disabled)return;
   if(!(e.secs>=2&&e.secs<=60)){setErr('مدة العرض بين 2 و60 ثانية');return}
   if(e.ends&&e.starts&&new Date(e.ends)<=new Date(e.starts)){setErr('تاريخ النهاية قبل البداية');return}
-  if(e.lt==='category')e.lv=document.getElementById('sbxCt').value;
+  if(e.lt==='category'&&!e.lv)e.lv='car';
   if(e.lt==='url')e.lv=document.getElementById('sbxUrl').value.trim();
   if((e.lt==='ad'||e.lt==='store')&&!e.lv){setErr('اكتب رقماً ثم اضغط «تحقق»');return}
   if(e.kind==='image'&&!e.blob&&!e.img){setErr('اختر صورة أولاً');return}
@@ -22666,6 +22698,255 @@ if(typeof ADX_TABS!=='undefined'&&typeof adxView==='function'){
   adxView=function(){if(ADX.tab==='sqtab'){sbxLoad();return}return _av.apply(this,arguments)};
   try{window.adxView=adxView}catch(e){}
 }
+window.__sq={upObj:upObj,delObjs:delObjs,msgOf:msgOf,uuid:uuid,URLB:URLB,catName:catName};
+})();
+
+/* =================== مصدر موحد لصور الأقسام + منتقي أقسام بالصور + لوحة إدارة الصور =================== */
+(function(){
+if(window.__sqc307)return;window.__sqc307=1;
+var S=window.__sq;if(!S)return;
+var KEY='sd_catimg',ORIG={},CUR={},AT=0;
+function pubRpc2(n){return sbHttp('/rest/v1/rpc/'+n,{})}
+function urlOf(p){return S.URLB(p)}
+/* IMG هو القاموس الوحيد الذي تقرأه كل القوائم عبر catImg: نضع فيه صور الإدارة فتتوحد الصور في كل الواجهات */
+function applyMap(m){
+  var ch=0;m=m||{};
+  Object.keys(m).forEach(function(k){
+    if(!/^[a-z0-9_]{1,40}$/.test(k)||typeof m[k]!=='string')return;
+    var u=urlOf(m[k]);
+    if(CUR[k]===m[k]&&IMG[k]===u)return;
+    if(!(k in ORIG))ORIG[k]=IMG[k];
+    IMG[k]=u;CUR[k]=m[k];ch++;
+  });
+  Object.keys(CUR).forEach(function(k){
+    if(k in m)return;
+    if(ORIG[k]===undefined)delete IMG[k];else IMG[k]=ORIG[k];
+    delete CUR[k];ch++;
+  });
+  return ch;
+}
+window.sqcApply=applyMap;
+function cacheSave(m){try{localStorage.setItem(KEY,JSON.stringify(m))}catch(e){}}
+function cacheLoad(){try{var j=JSON.parse(localStorage.getItem(KEY)||'null');return j&&typeof j==='object'?j:null}catch(e){return null}}
+function refreshUI(){try{if(typeof draw==='function'&&!document.getElementById('ov').classList.contains('on'))draw()}catch(e){}}
+function fetchMap(){
+  return pubRpc2('category_images_get').then(function(m){AT=Date.now();cacheSave(m||{});if(applyMap(m||{}))refreshUI()},function(){});
+}
+var c0=cacheLoad();if(c0&&applyMap(c0))refreshUI();
+fetchMap();
+document.addEventListener('visibilitychange',function(){if(!document.hidden&&Date.now()-AT>300000)fetchMap()});
+setInterval(function(){if(!document.hidden&&Date.now()-AT>600000)fetchMap()},60000);
+
+/* ---------- منتقي الأقسام بالصور (مثل قائمة البحث) ---------- */
+window.sqPick=function(cur,cb,opt){
+  opt=opt||{};var old=document.getElementById('sqpk');if(old)old.remove();
+  var m=document.createElement('div');m.className='sqm2';m.id='sqpk';
+  var rows=(typeof CATS!=='undefined'?CATS:[]).filter(function(c){return !(opt.noShops&&c[0]==='shops')}).map(function(c){
+    return '<div class="sqpr'+(c[0]===cur?' on':'')+'" data-k="'+c[0]+'"><i>'+catImg(c[1])+'</i><b>'+esc(c[2])+'</b>'+(c[0]===cur?'<span>✓</span>':'')+'</div>';
+  }).join('');
+  m.innerHTML='<div class="sqm" style="position:static;min-height:100%;z-index:auto"><div class="sqh"><button type="button" id="sqpkx">إغلاق</button><b>اختر القسم</b></div><div class="sqpk">'+rows+'</div></div>';
+  document.body.appendChild(m);
+  m.querySelector('#sqpkx').onclick=function(){m.remove()};
+  m.addEventListener('click',function(e){var r=e.target.closest&&e.target.closest('.sqpr');if(!r)return;var k=r.getAttribute('data-k');m.remove();try{cb(k)}catch(x){console.error(x)}});
+  var on=m.querySelector('.sqpr.on');if(on&&on.scrollIntoView){try{on.scrollIntoView({block:'center'})}catch(e){}}
+};
+
+/* ---------- لوحة الإدارة: صور الأقسام ---------- */
+var SC={open:{},busy:false};
+function nameOf(k){var n='';(CATS||[]).forEach(function(c){if(c[0]===k)n=c[2]});return n}
+function rowHtml(key,name,sub){
+  var custom=!!CUR[key];
+  return '<div class="sqpr" data-k="'+key+'"><i>'+catImg(key)+'</i><b>'+esc(name)+(sub?'<small>'+esc(sub)+'</small>':'')+'</b><em class="'+(custom?'':'d')+'">'+(custom?'صورة مخصصة':'الافتراضية')+'</em></div>'
+   +'<div class="sqrow" style="padding:0 14px 10px;border-bottom:1px solid #223041"><button class="sqg" onclick="sqcEdit(\''+key+'\')">'+(custom?'تغيير الصورة':'رفع صورة')+'</button>'+(custom?'<button class="sqg r" onclick="sqcReset(\''+key+'\')">استعادة الافتراضية</button>':'')+'</div>';
+}
+window.sqcLoad=function(){
+  adSet('adBody','<div class="adempty">جاري التحميل…</div>');
+  fetchMap().then(sqcPaint,sqcPaint);
+};
+function sqcPaint(){
+  var h='<div class="sqm sqi sqcim"><p class="sqn">الصورة التي تحفظها هنا تظهر تلقائياً بجانب اسم القسم في كل القوائم (البحث، اختيار القسم، إضافة إعلان، البنرات…) لأن مصدرها واحد. لا تؤثر على صور الإعلانات أو المنتجات.</p>';
+  var seenC={};
+  (typeof CATS!=='undefined'?CATS:[]).forEach(function(c){
+    if(!seenC[c[1]]){seenC[c[1]]=1;h+=rowHtml(c[1],c[2],'')}
+    var subs=(typeof SUBS!=='undefined'&&SUBS[c[0]])||[];
+    if(subs.length){
+      h+='<div class="sqrow" style="padding:6px 14px"><button class="sqg" onclick="sqcTg(\''+c[0]+'\')">'+(SC.open[c[0]]?'إخفاء':'عرض')+' الأنواع الفرعية ('+subs.length+')</button></div>';
+      if(SC.open[c[0]]){
+        var seen={};
+        subs.forEach(function(u){if(seen[u[1]])return;seen[u[1]]=1;h+='<div style="padding-inline-start:18px;border-inline-start:3px solid #2b3a4d">'+rowHtml(u[1],u[2],nameOf(c[0]))+'</div>'});
+      }
+    }
+  });
+  h+='</div>';adSet('adBody',h);
+}
+window.sqcTg=function(k){SC.open[k]=!SC.open[k];sqcPaint()};
+function squareEditor(file,done){
+  var url=URL.createObjectURL(file),im=new Image();
+  im.onerror=function(){URL.revokeObjectURL(url);toast('تعذر قراءة الصورة')};
+  im.onload=function(){
+    var W=im.naturalWidth,H=im.naturalHeight;if(!W||!H){URL.revokeObjectURL(url);return}
+    var z=1,ox=0,oy=0,OUT=320;
+    var m=document.createElement('div');m.className='sqm2';m.id='sqcrp';
+    m.innerHTML='<div class="sqm" style="position:static;min-height:100%;z-index:auto"><div class="sqh"><button type="button" id="sqcx">إلغاء</button><b>ضبط صورة القسم</b></div><div class="sqb">'
+     +'<div class="sqcrop"><canvas id="sqc1" width="160" height="160"></canvas><canvas class="c" id="sqc2" width="96" height="96"></canvas></div>'
+     +'<label>تكبير</label><input type="range" id="sqz" min="1" max="3" step="0.02" value="1" style="width:100%">'
+     +'<label>تحريك أفقي</label><input type="range" id="sqx" min="-1" max="1" step="0.02" value="0" style="width:100%">'
+     +'<label>تحريك عمودي</label><input type="range" id="sqy" min="-1" max="1" step="0.02" value="0" style="width:100%">'
+     +'<p class="sqn">المعاينة اليسرى بالشكل المربع، واليمنى بالشكل الدائري كما يظهر في بعض القوائم.</p>'
+     +'<button class="sqp" id="sqcok">استخدام هذه الصورة</button></div></div>';
+    document.body.appendChild(m);
+    function draw2(cv,size){
+      var c=cv.getContext('2d');c.clearRect(0,0,size,size);
+      var base=Math.max(size/W,size/H)*z,dw=W*base,dh=H*base;
+      var mx=Math.max(0,(dw-size)/2),my=Math.max(0,(dh-size)/2);
+      c.drawImage(im,(size-dw)/2+ox*mx,(size-dh)/2+oy*my,dw,dh);
+    }
+    function paint(){draw2(m.querySelector('#sqc1'),160);draw2(m.querySelector('#sqc2'),96)}
+    paint();
+    m.querySelector('#sqz').oninput=function(){z=+this.value;paint()};
+    m.querySelector('#sqx').oninput=function(){ox=+this.value;paint()};
+    m.querySelector('#sqy').oninput=function(){oy=+this.value;paint()};
+    function close(){URL.revokeObjectURL(url);m.remove()}
+    m.querySelector('#sqcx').onclick=close;
+    m.querySelector('#sqcok').onclick=function(){
+      var cv=document.createElement('canvas');cv.width=cv.height=OUT;
+      draw2(cv,OUT);
+      cv.toBlob(function(b){close();if(!b){toast('تعذر معالجة الصورة');return}done(b)},'image/jpeg',.86);
+    };
+  };
+  im.src=url;
+}
+window.sqcEdit=function(key){
+  if(SC.busy)return;
+  var f=document.createElement('input');f.type='file';f.accept='image/jpeg,image/png,image/webp';
+  f.onchange=function(){
+    var file=f.files&&f.files[0];if(!file)return;
+    if(!/^image\/(jpeg|png|webp)$/.test(file.type)){toast('الصيغ المسموحة: JPG أو PNG أو WebP');return}
+    if(file.size>25*1048576){toast('الصورة كبيرة جداً');return}
+    squareEditor(file,function(blob){
+      SC.busy=true;toast('جاري الحفظ…');
+      var path='a/'+S.uuid()+'.jpg';
+      S.upObj(path,blob,'image/jpeg').then(function(){return sbRpc('admin_cat_image_set',{p_key:key,p_path:path})})
+       .then(function(r){S.delObjs([r&&r.old]);var m=Object.assign({},CUR);m[key]=path;applyMap(m);cacheSave(m);SC.busy=false;toast('تم الحفظ');sqcPaint()},
+         function(e){S.delObjs([path]);SC.busy=false;toast(S.msgOf(e))});
+    });
+  };
+  f.click();
+};
+window.sqcReset=function(key){
+  if(!confirm('استعادة الصورة الافتراضية لهذا القسم؟'))return;
+  sbRpc('admin_cat_image_clear',{p_key:key}).then(function(r){S.delObjs([r&&r.old]);var m=Object.assign({},CUR);delete m[key];applyMap(m);cacheSave(m);toast('تمت الاستعادة');sqcPaint()},function(e){toast(S.msgOf(e))});
+};
+if(typeof ADX_TABS!=='undefined'&&typeof adxView==='function'){
+  if(!ADX_TABS.some(function(t){return t[0]==='sqcim'}))ADX_TABS.push(['sqcim','صور الأقسام']);
+  var _av2=adxView;
+  adxView=function(){if(ADX.tab==='sqcim'){sqcLoad();return}return _av2.apply(this,arguments)};
+  try{window.adxView=adxView}catch(e){}
+}
+})();
+</script>
+
+<style id="lx306">
+/* v306: صورة البطاقة أكبر ومساحة التفاصيل أصغر (عرض البطاقة وترتيب العناصر كما هما) */
+.lxi{aspect-ratio:5/6!important;max-height:560px!important}
+.lxs.wide img{object-fit:contain!important;background:#0c1423}
+.lxo{padding:10px 14px 2px!important;gap:6px!important}
+.lxh{font-size:17px!important;line-height:1.4!important}
+.lxp{font-size:23px!important;line-height:1.15!important}
+.lxp .cur{font-size:14px!important}
+.lxc{gap:5px!important}
+.lxc span{padding:3px 10px!important;font-size:12px!important;line-height:1.3!important}
+.lxm{font-size:12px!important;gap:4px 14px!important}
+.lxv{padding-top:6px!important;gap:8px!important}
+.lxv i{width:28px!important;height:28px!important;font-size:13px!important}
+.lxv b{font-size:13.5px!important}
+.lxf{padding:7px 14px 11px!important;gap:8px!important}
+.lxf button,.lxf a{min-height:42px!important;border-radius:13px!important;font-size:14px!important}
+.lxf .lxm3{flex:0 0 42px!important}
+.lxi .favb{width:38px!important;height:38px!important}
+/* شريط الإجراءات السفلي في تفاصيل الإعلان: طبقة مستقلة ثابتة لا تتأثر بالتمرير أو بالمشغّل */
+.advacts,.advcta{contain:layout style;touch-action:manipulation}
+.advacts button,.advcta button,.advcta a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+/* مؤشر تحميل للفيديو أثناء بدء تحميله */
+.gslide.gvid.gl::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:3px solid #ffffff33;border-top-color:#ff9a14;animation:g306 .8s linear infinite;pointer-events:none;z-index:2}
+@keyframes g306{to{transform:rotate(360deg)}}
+</style>
+<script>
+/* ===== v306 ===== */
+(function(){
+if(window.__g306)return;window.__g306=1;
+/* (1) صور البطاقة الطويلة/العريضة جداً لا تُقصّ: تُعرض كاملة بدل القص */
+document.addEventListener('load',function(e){
+  var im=e.target;if(!im||im.tagName!=='IMG'||!im.closest)return;
+  var s=im.closest('.lxs');if(!s||!im.naturalWidth)return;
+  var r=im.naturalWidth/im.naturalHeight;
+  if(r>1.7||r<0.62)s.classList.add('wide');
+},true);
+
+/* (2) معرض الإعلان: فيديو واحد فقط نشط في كل لحظة.
+   السبب: كانت كل الفيديوهات تُحمَّل معاً (preload=metadata) داخل شريط أفقي واحد فتتنافس على الشبكة والمفكّك،
+   فيتقطع الفيديو الثاني وما بعده. الآن: الأول كما هو تماماً، وكل فيديو لاحق لا يبدأ تحميله إلا عند وصولك إليه،
+   وعند مغادرته يُوقَف ويُحرَّر مفكّكه ثم يُعاد تحميله عند العودة. */
+var _gh=window.galHTML;
+if(typeof _gh==='function'){
+  galHTML=function(){
+    var h=_gh.apply(this,arguments);if(typeof h!=='string')return h;
+    var n=0;
+    return h.replace(/<video src="([^"]*)" controls playsinline preload="metadata"><\/video>/g,function(m,u){
+      n++;return n===1?m:'<video data-src="'+u+'" controls playsinline preload="none"></video>';
+    });
+  };
+  try{window.galHTML=galHTML}catch(e){}
+}
+function slidesOf(tr){return [].filter.call(tr.children,function(c){return c.classList&&c.classList.contains('gslide')})}
+function curIdx(tr){var w=tr.clientWidth||1;return Math.round(Math.abs(tr.scrollLeft)/w)}
+function hold(v){try{v.pause()}catch(e){}v.removeAttribute('src');try{v.load()}catch(e){}}
+function sync(tr){
+  var ss=slidesOf(tr),i=curIdx(tr);
+  ss.forEach(function(s,k){
+    var v=s.querySelector('video');if(!v)return;
+    if(k===i){
+      if(v.hasAttribute('data-src')&&!v.getAttribute('src')){
+        v.__rel=0;s.classList.add('gl');v.preload='auto';
+        v.setAttribute('src',v.getAttribute('data-src'));try{v.load()}catch(e){}
+      }
+    }else{
+      try{if(!v.paused)v.pause()}catch(e){}
+      if(v.hasAttribute('data-src')&&v.getAttribute('src')&&!v.__q){
+        v.__q=1;
+        setTimeout(function(){
+          v.__q=0;
+          try{var t=v.closest('.gtrack');if(!t||slidesOf(t)[curIdx(t)]!==v.closest('.gslide'))hold(v)}catch(e){}
+          s.classList.remove('gl');
+        },450+k*60);
+      }
+    }
+  });
+}
+document.addEventListener('scroll',function(e){
+  var tr=e.target;if(!tr||!tr.classList||!tr.classList.contains('gtrack'))return;
+  clearTimeout(tr.__t);tr.__t=setTimeout(function(){sync(tr)},130);
+},true);
+['loadeddata','canplay','playing','error'].forEach(function(ev){
+  document.addEventListener(ev,function(e){var v=e.target;if(v&&v.tagName==='VIDEO'){var s=v.closest&&v.closest('.gslide');if(s)s.classList.remove('gl')}},true);
+});
+
+/* (3) زر الرجوع: لا تكرار للضغط، ويُحفظ موضع التصفح ويُستعاد */
+var sy=null,lastC=0;
+var _om=window.openM;
+if(typeof _om==='function')window.openM=openM=function(){
+  try{var ov=document.getElementById('ov');if(!ov||!ov.classList.contains('on'))sy=window.pageYOffset}catch(e){}
+  return _om.apply(this,arguments);
+};
+var _cm=window.closeM;
+if(typeof _cm==='function')window.closeM=closeM=function(p){
+  var ov=document.getElementById('ov'),on=ov&&ov.classList.contains('on');
+  if(!on&&!p&&Date.now()-lastC<300)return;          /* ضغطة ثانية متداخلة */
+  if(on)lastC=Date.now();
+  var r=_cm.apply(this,arguments);
+  if(on&&sy!=null){var y=sy;requestAnimationFrame(function(){try{if(Math.abs(window.pageYOffset-y)>3)window.scrollTo(0,y)}catch(e){}})}
+  return r;
+};
 })();
 </script>
 
