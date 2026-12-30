@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="sd-build" content="2026-12-29-310"><script>/* ===== v286: عزل بيانات كل حساب على الجهاز (خزنة لكل حساب + تفريغ عند الخروج/التبديل) ===== */
+<meta charset="utf-8"><meta name="sd-build" content="2026-12-29-313"><script>/* ===== v286: عزل بيانات كل حساب على الجهاز (خزنة لكل حساب + تفريغ عند الخروج/التبديل) ===== */
 (function(){
 var LS,SS;try{LS=window.localStorage;LS.getItem('x');SS=Storage.prototype}catch(e){return}
 var _get=SS.getItem,_set=SS.setItem,_rem=SS.removeItem;
@@ -5485,8 +5485,8 @@ function srender(){
      +'<textarea class="sin" rows="4" oninput="SL.de=this.value" placeholder="'+esc(phx()[1])+'">'+esc(SL.de)+'</textarea>'
      +'<div class="slab">'+(SL.mode==='rent'?(A?'السعر في الشهر (د.ج)':'Prix / mois (DA)'):(SL.mode==='service'?(A?'سعر الخدمة (د.ج)':'Prix du service (DA)'):(SL.mode==='transport'?(A?'سعر الرحلة / الخدمة (د.ج)':'Prix du trajet (DA)'):(A?'السعر (د.ج)':'Prix (DA)'))))+'</div>'
      +'<input class="sin" type="number" inputmode="numeric" value="'+esc(SL.pr)+'" oninput="SL.pr=this.value" placeholder="0">'
-     +'<div class="slab">'+(A?'الصور':'Photos')+' <span style="font-weight:600">('+(A?'حتى 6':'max 6')+')</span></div>'
-     +'<label class="sup">'+ic('plus',22)+'<span>'+(A?'ارفع صور واضحة':'Ajouter des photos')+'</span><input type="file" accept="image/*" multiple onchange="sellPics(this)"></label>'
+     +'<div class="slab">'+(A?'الصور والفيديو':'Photos et vidéo')+' <span style="font-weight:600">('+(A?'صور حتى 6 · فيديو حتى 2':'photos max 6 · vidéos max 2')+')</span></div>'
+     +'<label class="sup" id="smb">'+ic('plus',22)+'<span id="smt">'+(A?'أضف صور أو فيديو':'Ajouter photos ou vidéo')+'</span><input type="file" accept="image/*,video/*" multiple onchange="sellMedia(this)"></label>'
      +'<div id="sg" class="sg">'+sgHTML()+'</div>';
     foot='<button class="pv" onclick="sPrev()">'+(A?'السابق':'Retour')+'</button><button class="nx" onclick="sNext()">'+(A?'التالي':'Suivant')+'</button>';
   }
@@ -7279,7 +7279,7 @@ function fdMerge(rows){
 }
 /* ما حُذف أو بيع أو أُخفي في الخادم يختفي من الهاتف */
 function fdPrune(sc,rows){
-  if(sc.q)return false;
+  if(sc.q||sc.w)return false;
   var seen={},min=Infinity,full=rows.length<ADF.page,changed=false,mine=fdMine();
   rows.forEach(function(r){seen[r.id]=1;min=Math.min(min,+r.num)});
   for(var i=P.length-1;i>=0;i--){var p=P[i];
@@ -7294,7 +7294,7 @@ function adfLoad(sc,more){
   var st=ADF.st[sc.key]||(ADF.st[sc.key]={at:0,min:null,more:false,err:'',busy:false,ok:false});
   if(st.busy||(more&&!st.min))return Promise.resolve(false);
   st.busy=true;st.at=Date.now();fdFoot();
-  return stRpc('list_ads',{p_cat:sc.c||null,p_sub:sc.s||null,p_search:sc.q,p_before:more?st.min:null,p_limit:ADF.page}).then(function(rows){
+  return (sc.w?stRpc('list_ads_loc',{p_cat:sc.c||null,p_sub:sc.s||null,p_search:sc.q,p_before:more?st.min:null,p_limit:ADF.page,p_wil:sc.w,p_com:sc.m||null}):stRpc('list_ads',{p_cat:sc.c||null,p_sub:sc.s||null,p_search:sc.q,p_before:more?st.min:null,p_limit:ADF.page})).then(function(rows){
     rows=rows||[];st.busy=false;st.err='';
     var ch=fdMerge(rows);if(!more&&fdPrune(sc,rows))ch=true;
     var min=rows.length?Math.min.apply(null,rows.map(function(r){return +r.num})):null;
@@ -15176,11 +15176,13 @@ function vidMeta(file){
 function vidMsg(m,bad){var e=$('svm');if(e){e.textContent=m||'';e.style.color=bad?'#ef4444':'#9fb0c2'}}
 function vidPaint(){
   var box=$('svd');if(!box)return;var A=L==='ar',v=SL.vids||[];
-  var h='<div class="slab">'+(A?'الفيديو':'Vidéo')+' <span style="font-weight:600">('+(A?'حتى ':'max ')+VID.max+' · '+(A?'أقصى ':'')+VID.sec+(A?' ثانية':' s')+' · '+VID.mb+'MB · MP4 / WebM / MOV)</span></div>'
-   +'<label class="sup" style="'+(v.length>=VID.max||VID.busy?'opacity:.5;pointer-events:none':'')+'">'+ic('plus',22)+'<span>'+(VID.busy?(A?'جاري الرفع… '+VID.busy+'%':'Envoi… '+VID.busy+'%'):(A?'أضف فيديو':'Ajouter une vidéo'))+'</span><input type="file" id="svf" accept="video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov" onchange="vidPick(this)"></label>'
+  var h='<div class="fhint" style="margin:6px 0 0;opacity:.85">'+(A?'الفيديو: حتى '+VID.max+' · أقصى '+VID.sec+' ثانية · '+VID.mb+'MB · MP4 / WebM / MOV':'Vidéo : max '+VID.max+' · '+VID.sec+' s · '+VID.mb+'MB')+'</div>'
    +'<p id="svm" class="fhint" style="min-height:16px"></p>'
    +'<div class="sg svg">'+v.map(function(p,i){var src=VID.loc[p]||vidUrl(p);return '<div class="th tv"><video src="'+src+'" controls playsinline preload="metadata" muted></video><b onclick="vidDel('+i+')">×</b></div>'}).join('')+'</div>';
   box.innerHTML=h;
+  var smt=$('smt'),smb=$('smb');
+  if(smt)smt.textContent=VID.busy?(A?'جاري رفع الفيديو… '+VID.busy+'%':'Envoi… '+VID.busy+'%'):(A?'أضف صور أو فيديو':'Ajouter photos ou vidéo');
+  if(smb)smb.style.opacity=VID.busy?'.75':'';
 }
 function vidPick(inp){
   var A=L==='ar',f=inp.files&&inp.files[0];try{inp.value=''}catch(e){}
@@ -15193,7 +15195,7 @@ function vidPick(inp){
   if(!ext){vidMsg(A?'الصيغة غير مدعومة. المسموح: MP4 أو WebM أو MOV':'Format non supporté (MP4, WebM, MOV)',1);return}
   if(f.size>VID.mb*1048576){vidMsg((A?'حجم الفيديو يتجاوز ':'Vidéo trop lourde : max ')+VID.mb+'MB ('+(f.size/1048576).toFixed(1)+'MB)',1);return}
   vidMsg(A?'جاري فحص الفيديو…':'Vérification…');
-  vidMeta(f).then(function(d){
+  return vidMeta(f).then(function(d){
     if(!(d>0)||!isFinite(d)){throw 'unreadable'}
     if(d>VID.sec+0.5)throw 'long';
     return vidUpload(f,ext);
@@ -15211,7 +15213,7 @@ function vidUpload(f,ext){
       var x=new XMLHttpRequest();x.open('POST',SB.url+'/storage/v1/object/ad-videos/'+path);
       x.setRequestHeader('apikey',SB.key);x.setRequestHeader('Authorization','Bearer '+t);x.setRequestHeader('Content-Type',VID.ext[f.type]?f.type:(ext==='mp4'?'video/mp4':ext==='webm'?'video/webm':'video/quicktime'));x.setRequestHeader('cache-control','max-age=31536000');
       VID.busy=1;vidPaint();
-      x.upload.onprogress=function(e){if(e.lengthComputable){VID.busy=Math.max(1,Math.round(e.loaded/e.total*100));var s=document.querySelector('#svd label span');if(s)s.textContent=(L==='ar'?'جاري الرفع… ':'Envoi… ')+VID.busy+'%'}};
+      x.upload.onprogress=function(e){if(e.lengthComputable){VID.busy=Math.max(1,Math.round(e.loaded/e.total*100));var s=document.getElementById('smt');if(s)s.textContent=(L==='ar'?'جاري الرفع… ':'Envoi… ')+VID.busy+'%'}};
       x.onload=function(){if(x.status>=200&&x.status<300){try{VID.loc[path]=URL.createObjectURL(f)}catch(e){}res(path)}else{var j=null;try{j=JSON.parse(x.responseText)}catch(e){}rej(sbErr(x.status,j))}};
       x.onerror=function(){var e=new Error('network');e.code='network';rej(e)};
       x.send(f);
@@ -18988,7 +18990,7 @@ function fcard(p){
    +'<div class="fcl">'+esc([p.wl,p.cm].filter(Boolean).join('، '))+'</div></div></article>';
 }
 function block(){
-  var c=(typeof cat==='string'&&cat!=='all')?cat:'',l=itemsFor(c);
+  var c=(typeof cat==='string'&&cat!=='all')?cat:'',l=itemsFor(c);if(window.__locOk)l=l.filter(window.__locOk);
   if(c&&typeof sub==='string'&&sub!=='all')l=l.filter(function(p){return p.u===sub});
   var seen={};l=l.filter(function(p){if(seen[p.id])return false;seen[p.id]=1;return true});
   if(!l.length)return '';
@@ -23143,19 +23145,53 @@ function abortNow(){
 }
 function put(t){
   var i=inp();if(!i)return false;
-  t=String(t||'').replace(/\s+/g,' ').trim();
-  i.value=(BASE?BASE+' ':'')+t;
+  t=String(t||'').replace(/[\u0000-\u001f\u007f\u200e\u200f\u202a-\u202e]/g,' ').replace(/\s+/g,' ').trim();
+  i.value=((BASE?BASE+' ':'')+t).slice(0,100);
   return true;
+}
+/* v312: دقة أعلى — بين بدائل المتصفح نختار الأقرب لكلمات الإعلانات والأقسام الموجودة فعلاً */
+var VOC=null,VN=0;
+function vocab(){
+  try{
+    var n=(typeof P!=='undefined'?P.length:0)+(typeof CATS!=='undefined'?CATS.length:0);
+    if(VOC&&VN===n)return VOC;
+    var s={},add=function(x){String(x||'').split(' ').forEach(function(w){if(w.length>2)s[w]=1})};
+    if(typeof P!=='undefined')for(var i=0;i<P.length&&i<3000;i++){var p=P[i];add(p.hay||(typeof adHay==='function'?(p.hay=adHay(p)):''))}
+    if(typeof CATS!=='undefined')CATS.forEach(function(c){add(norm(c[2]));add(norm(c[3]))});
+    VOC=Object.keys(s);VN=n;
+  }catch(e){VOC=VOC||[]}
+  return VOC;
+}
+function fix(t){
+  return String(t||'').replace(/[٠-٩]/g,function(d){return String(d.charCodeAt(0)-1632)}).replace(/[۰-۹]/g,function(d){return String(d.charCodeAt(0)-1776)});
+}
+function score(t,v){
+  var tk;try{tk=norm(t).split(' ')}catch(e){return 0}
+  var sc=0;
+  tk.forEach(function(w){
+    if(w.length<2)return;
+    if(/^\d+$/.test(w)){sc+=.3;return}
+    for(var i=0;i<v.length;i++){var x=v[i];if(x===w){sc+=2;return}if(w.length>=3&&x.indexOf(w)===0){sc+=1;return}}
+  });
+  return sc;
+}
+function best(res){
+  var a0=fix(res[0].transcript);
+  if(!res.isFinal||res.length<2)return a0;
+  var v=vocab();if(!v.length)return a0;
+  var bs=score(a0,v),bt=a0;
+  for(var j=1;j<res.length;j++){var c=fix(res[j].transcript),s=score(c,v);if(s>bs+.5){bs=s;bt=c}}
+  return bt;
 }
 function begin(){
   var i=inp();if(!i)return;
   var r;try{r=new SR()}catch(e){say('البحث الصوتي غير متاح على هذا الجهاز','Recherche vocale indisponible');return}
   var codes=LC[LANG];
-  try{r.lang=codes[Math.min(LI,codes.length-1)];r.continuous=false;r.interimResults=true;r.maxAlternatives=1}catch(e){}
+  try{r.lang=codes[Math.min(LI,codes.length-1)];r.continuous=false;r.interimResults=true;r.maxAlternatives=5}catch(e){}
   GOT=0;REC=r;
   r.onresult=function(e){
     if(REC!==r)return;
-    var t='';for(var k=0;k<e.results.length;k++)t+=e.results[k][0].transcript+' ';
+    var t='';for(var k=0;k<e.results.length;k++)t+=best(e.results[k])+' ';
     if(!put(t)){abortNow();return}
     GOT=1;
   };
@@ -23200,7 +23236,7 @@ window.svLang=function(){
 function inject(){
   if(!SR)return;
   var b=document.querySelector('.schp .sbox');if(!b||b.querySelector('#svm'))return;
-  b.classList.add('hasv');
+  b.classList.add('hasv');var qi=document.getElementById('sq');if(qi&&!qi.maxLength||qi&&qi.maxLength<0)qi.maxLength=100;
   b.insertAdjacentHTML('beforeend','<button type="button" class="svm" id="svm" aria-label="'+(A()?'بحث صوتي':'Recherche vocale')+'" aria-pressed="false" onclick="svToggle()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button><button type="button" class="svl" id="svl" onclick="svLang()" aria-label="language"></button>');
 }
 if(typeof openSearch==='function'){
@@ -23215,6 +23251,222 @@ if(typeof closeM==='function'){
 }
 document.addEventListener('visibilitychange',function(){if(document.hidden)abortNow()});
 window.addEventListener('pagehide',abortNow);
+})();
+</script>
+
+<script>
+/* ===== v311: زر واحد لرفع الصور والفيديو + معالجة صور تسلسلية خفيفة + حماية النشر أثناء الرفع ===== */
+(function(){
+if(window.__m311)return;window.__m311=1;
+var QI=[],QB=0,PEND=0,BAD=0,IMGMAX=6;
+function A(){return typeof L==='undefined'||L==='ar'}
+function say(a,f){try{toast(A()?a:(f||a))}catch(e){}}
+function paint(){var g=document.getElementById('sg');if(g&&typeof sgHTML==='function')g.innerHTML=sgHTML()}
+function next(){
+  if(QB||!QI.length)return;
+  QB=1;var job=QI.shift(),f=job.f,u,im=new Image();
+  try{u=URL.createObjectURL(f)}catch(e){QB=0;PEND--;BAD++;setTimeout(next,0);return}
+  var fin=function(ok){
+    try{URL.revokeObjectURL(u)}catch(e){}
+    im.onload=im.onerror=null;im.removeAttribute('src');
+    if(!ok)BAD++;PEND--;QB=0;
+    if(!QI.length&&BAD){say(BAD+' ملف تعذّرت قراءته (جرّب صورة JPG أو PNG)',BAD+' fichier(s) illisible(s)');BAD=0}
+    setTimeout(next,0);
+  };
+  im.onload=function(){
+    try{
+      if(job.S!==SL){fin(1);return}                       /* أُغلقت الشاشة أو بدأ إعلان جديد */
+      var w=im.naturalWidth,h=im.naturalHeight;if(!w||!h){fin(0);return}
+      var sc=Math.min(1,1600/Math.max(w,h)),cv=document.createElement('canvas');
+      cv.width=Math.round(w*sc);cv.height=Math.round(h*sc);
+      var cx=cv.getContext('2d');cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';cx.drawImage(im,0,0,cv.width,cv.height);
+      if(SL.imgs.length<IMGMAX){SL.imgs.push(cv.toDataURL('image/jpeg',0.88));paint()}
+      cv.width=cv.height=0;fin(1);
+    }catch(e){fin(0)}
+  };
+  im.onerror=function(){fin(0)};
+  im.decoding='async';im.src=u;
+}
+/* يستبدل المعالج القديم (FileReader بالتوازي) بمعالجة واحدة في كل مرة: ذاكرة أقل وأسرع على الهواتف الضعيفة */
+window.sellPics=sellPics=function(inp){
+  var fs=[].slice.call((inp&&inp.files)||[]);
+  var room=IMGMAX-SL.imgs.length-QI.length-(QB?1:0);
+  if(room<=0){say('الحد الأقصى '+IMGMAX+' صور','Maximum '+IMGMAX+' photos');return}
+  if(fs.length>room){say('الحد الأقصى '+IMGMAX+' صور — أُضيفت '+room+' فقط','Maximum '+IMGMAX+' photos');fs=fs.slice(0,room)}
+  fs.forEach(function(f){PEND++;QI.push({f:f,S:SL})});
+  next();
+};
+function isImg(f){return /^image\//.test(f.type)||(!f.type&&/\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name))}
+function isVid(f){return /^video\//.test(f.type)||(!f.type&&/\.(mp4|webm|mov)$/i.test(f.name))}
+/* زر واحد: صور وفيديو معاً، كل نوع يذهب لمعالجه الحالي */
+window.sellMedia=function(inp){
+  var fs=[].slice.call((inp&&inp.files)||[]);try{inp.value=''}catch(e){}
+  if(!fs.length)return;
+  var imgs=[],vids=[],bad=0;
+  fs.forEach(function(f){if(isImg(f))imgs.push(f);else if(isVid(f))vids.push(f);else bad++});
+  if(imgs.length)sellPics({files:imgs});
+  if(vids.length){
+    if(VID.busy){say('انتظر اكتمال رفع الفيديو الحالي','Attendez la fin de l envoi en cours')}
+    else{
+      var i=0;
+      (function go(){
+        if(i>=vids.length)return;
+        var f=vids[i++],p;
+        try{p=vidPick({files:[f],value:''})}catch(e){p=null}
+        Promise.resolve(p).then(function(){setTimeout(go,60)},function(){setTimeout(go,60)});
+      })();
+    }
+  }
+  if(bad)say('نوع الملف غير مدعوم. المسموح: صور أو فيديو (MP4 / WebM / MOV)','Type de fichier non supporté');
+};
+/* لا نشر أثناء تجهيز الصور أو رفع الفيديو حتى لا يضيع شيء */
+if(typeof sellPub==='function'){
+  var _sp=sellPub;
+  sellPub=function(){
+    if(PEND>0){say('انتظر لحظة… جاري تجهيز الصور','Préparation des photos…');return}
+    if(typeof VID!=='undefined'&&VID.busy){say('انتظر اكتمال رفع الفيديو ثم انشر','Attendez la fin de l envoi vidéo');return}
+    return _sp.apply(this,arguments);
+  };
+  try{window.sellPub=sellPub}catch(e){}
+}
+})();
+</script>
+
+<style>
+#sqc{display:none!important}
+.sqw{margin-top:2px!important}
+.dv.dvl{cursor:pointer;-webkit-tap-highlight-color:transparent;justify-content:center}
+.dv.dvl .dvlt{font-weight:700}
+.dv.dvl .dvlc{font-size:11px;opacity:.75;margin-inline-start:2px}
+.dv.dvl.on .dvlt{color:var(--gold)}
+.lcs h3{margin:2px 0 10px;font-size:18px;color:#fff;text-align:center}
+.lcs .lcq{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid #ffffff1f;background:#ffffff0a;color:#fff;font-size:15px;margin-bottom:10px}
+.lcs .lcl{display:grid;gap:6px;max-height:58vh;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.lcs .lcr{display:flex;align-items:center;gap:10px;padding:12px 12px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff10;color:#e8eef5;font-size:15px;text-align:start;cursor:pointer;width:100%}
+.lcs .lcr b{min-width:26px;color:var(--gold);font-size:13px}
+.lcs .lcr span{flex:1}
+.lcs .lcr em{font-style:normal;font-size:12px;color:#9fb0c1;background:#ffffff10;border-radius:10px;padding:2px 8px}
+.lcs .lcr.cur{border-color:var(--gold);background:#ffb4001a}
+.lcs .lcr.all{border-color:#ffb40055;font-weight:700}
+.lcs .lcb{background:none;border:0;color:var(--gold);font-size:14px;padding:4px 0 10px;cursor:pointer}
+.lcs .lcn{text-align:center;color:#9fb0c1;font-size:13px;padding:14px 6px}
+</style>
+<script>
+/* ===== v313: الولاية والمنطقة — فلترة ذكية (ولاية ← منطقة) ===== */
+(function(){
+if(window.__loc313)return;window.__loc313=1;
+var LOC={w:'',c:''},ST={w:null,wAt:0,cm:{},busy:0},VIEW='w',CW='';
+function A(){return typeof L==='undefined'||L==='ar'}
+function wcode(n){n=String(n);return n.length<2?'0'+n:n}
+function wname(code){try{var w=sbWil(+code);if(w)return A()?w.ar:(w.fr||w.ar)}catch(e){}return ''}
+(function(){try{var s=JSON.parse(localStorage.getItem('sd_loc')||'{}');if(s&&/^\d{2}$/.test(s.w||'')&&wname(s.w)){LOC.w=s.w;LOC.c=String(s.c||'').slice(0,80)}}catch(e){}})();
+function save(){try{localStorage.setItem('sd_loc',JSON.stringify(LOC))}catch(e){}}
+function cnorm(s){try{return norm(String(s||'')).trim()}catch(e){return String(s||'').trim().toLowerCase()}}
+window.__locOk=function(p){
+  if(!LOC.w)return true;
+  var m=String(p.wl||'').match(/\d+/);if(!m||wcode(m[0])!==LOC.w)return false;
+  if(LOC.c&&cnorm(p.cm)!==cnorm(LOC.c))return false;
+  return true;
+};
+window.__loc=LOC;
+/* قائمة الإعلانات بعد الفلترة */
+var _fl=filteredList;
+filteredList=function(){var r=_fl.apply(this,arguments);return LOC.w?r.filter(window.__locOk):r};
+/* النطاق: الولاية/المنطقة تدخل في مفتاح الطلب (ما عدا البحث: عام في كل الولايات) */
+var _fs=fdScope;
+fdScope=function(){
+  var r=_fs.apply(this,arguments);
+  if(LOC.w&&!r.q){r.w=LOC.w;r.m=LOC.c;r.key+='|'+LOC.w+'|'+LOC.c}
+  return r;
+};
+/* شريط الموقع في الأعلى */
+function label(){
+  if(!LOC.w)return A()?'سوق الجزائر':'Le marché algérien';
+  return wname(LOC.w)+(LOC.c?' · '+LOC.c:'');
+}
+function paintBar(){
+  var b=document.getElementById('dv');if(!b)return;
+  var home=(typeof cat==='string'&&cat==='all');
+  if(home&&!LOC.w){return}
+  b.style.display='';
+  b.classList.add('dvl');b.classList.toggle('on',!!LOC.w);
+  b.setAttribute('role','button');b.setAttribute('tabindex','0');
+  var h=ic('pin',18)+'<span class="dvlt">'+esc(label())+'</span><span class="dvlc">▾</span>';
+  if(b._h!==h){b.innerHTML=h;b._h=h}
+  b.onclick=window.locOpen;
+  b.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();window.locOpen()}};
+}
+var _dv=dvSync;
+dvSync=function(){_dv.apply(this,arguments);try{var b=document.getElementById('dv');if(b)b._h=null;paintBar()}catch(e){}};
+/* البيانات */
+function loadW(){
+  if(ST.w&&Date.now()-ST.wAt<180000)return Promise.resolve(ST.w);
+  return stRpc('ad_loc_stats',{p_wil:null}).then(function(r){var m={};(r||[]).forEach(function(x){m[x.w]=+x.n||0});ST.w=m;ST.wAt=Date.now();return m});
+}
+function loadC(w){
+  var c=ST.cm[w];if(c&&Date.now()-c.at<180000)return Promise.resolve(c.rows);
+  return stRpc('ad_loc_stats',{p_wil:w}).then(function(r){var rows=(r||[]).map(function(x){return {c:String(x.c||'').slice(0,80),n:+x.n||0}});ST.cm[w]={at:Date.now(),rows:rows};return rows});
+}
+/* الواجهة */
+function shell(inner){
+  var h='<div class="lcs">'+inner+'</div>';
+  var md=document.getElementById('md');
+  if(document.getElementById('ov').classList.contains('on')&&md.querySelector('.lcs')){md.querySelector('.lcs').outerHTML=h}
+  else openM(h);
+}
+function rowW(code,n,cur){return '<button type="button" class="lcr'+(cur?' cur':'')+'" data-w="'+code+'"><b>'+code+'</b><span>'+esc(wname(code))+'</span>'+(n?'<em>'+n+'</em>':'')+'</button>'}
+function paintW(q){
+  var A0=A(),h='<h3>'+(A0?'اختر الولاية':'Choisir la wilaya')+'</h3>'
+   +'<input class="lcq" id="lcq" placeholder="'+(A0?'ابحث عن ولاية':'Chercher une wilaya')+'" autocomplete="off" maxlength="30" oninput="locFilter(this.value)">'
+   +'<div class="lcl" id="lcl"></div>';
+  shell(h);fillW('');
+  loadW().then(function(){if(VIEW==='w')fillW((document.getElementById('lcq')||{}).value||'')},function(){});
+}
+function fillW(q){
+  var l=document.getElementById('lcl');if(!l)return;
+  var nq=cnorm(q),h='';
+  if(!nq)h+='<button type="button" class="lcr all'+(!LOC.w?' cur':'')+'" data-w=""><span>🇩🇿 '+(A()?'كل الولايات':'Toutes les wilayas')+'</span></button>';
+  WL.forEach(function(w){var code=wcode(w.n);if(+w.n>58)return;
+    if(nq&&cnorm(w.ar+' '+(w.fr||'')+' '+code).indexOf(nq)<0)return;
+    h+=rowW(code,ST.w?ST.w[code]:0,LOC.w===code)});
+  if(!h)h='<div class="lcn">'+(A()?'لا توجد ولاية بهذا الاسم':'Aucune wilaya')+'</div>';
+  l.innerHTML=h;
+}
+function paintC(w){
+  var A0=A();CW=w;
+  var h='<button type="button" class="lcb" id="lcback">'+(A0?'→ الولايات':'← Wilayas')+'</button><h3>'+esc(wname(w))+'</h3>'
+   +'<input class="lcq" id="lcq" placeholder="'+(A0?'ابحث عن منطقة':'Chercher une commune')+'" autocomplete="off" maxlength="40" oninput="locFilter(this.value)">'
+   +'<div class="lcl" id="lcl"><div class="lcn">'+(A0?'جاري التحميل…':'Chargement…')+'</div></div>';
+  shell(h);
+  var bk=document.getElementById('lcback');if(bk)bk.onclick=function(){VIEW='w';paintW()};
+  loadC(w).then(function(rows){if(VIEW==='c'&&CW===w)fillC('')},function(){var l=document.getElementById('lcl');if(l)l.innerHTML='<div class="lcn">'+(A()?'تعذّر التحميل':'Échec')+'</div><button type="button" class="lcr" data-retry="1"><span>'+(A()?'أعد المحاولة':'Réessayer')+'</span></button>'});
+}
+function fillC(q){
+  var l=document.getElementById('lcl');if(!l)return;
+  var c=ST.cm[CW],rows=(c&&c.rows)||[],nq=cnorm(q),h='';
+  if(!nq)h+='<button type="button" class="lcr all'+(LOC.w===CW&&!LOC.c?' cur':'')+'" data-c=""><span>'+(A()?'كل ولاية ':'Toute la wilaya ')+esc(wname(CW))+'</span></button>';
+  rows.forEach(function(r){if(nq&&cnorm(r.c).indexOf(nq)<0)return;
+    h+='<button type="button" class="lcr'+(LOC.w===CW&&cnorm(LOC.c)===cnorm(r.c)?' cur':'')+'" data-c="'+esc(r.c)+'"><span>'+esc(r.c)+'</span><em>'+r.n+'</em></button>'});
+  if(!rows.length)h+='<div class="lcn">'+(A()?'لا توجد مناطق مسجّلة بعد في إعلانات هذه الولاية':'Aucune commune enregistrée')+'</div>';
+  else if(!h)h='<div class="lcn">'+(A()?'لا توجد منطقة بهذا الاسم':'Aucune commune')+'</div>';
+  l.innerHTML=h;
+}
+window.locFilter=function(v){if(VIEW==='w')fillW(v);else fillC(v)};
+function apply(w,c){
+  LOC.w=w||'';LOC.c=w?(c||''):'';save();
+  closeM();
+  try{ADF&&(ADF.st={})}catch(e){}
+  try{draw();scrollTo(0,0)}catch(e){}
+  try{paintBar()}catch(e){}
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('.lcs .lcr');if(!b)return;
+  if(b.hasAttribute('data-retry')){paintC(CW);return}
+  if(b.hasAttribute('data-w')){var w=b.getAttribute('data-w');if(!w){apply('','');return}VIEW='c';paintC(w);return}
+  if(b.hasAttribute('data-c')){apply(CW,b.getAttribute('data-c')||'')}
+});
+window.locOpen=function(){VIEW='w';paintW()};
+try{paintBar()}catch(e){}
 })();
 </script>
 
