@@ -7057,7 +7057,7 @@ function shHomeMount(){
   var h=shHomeHTML();if(el._h!==h){el.innerHTML=h;el._h=h}
   if(Date.now()-STV.homeAt>60000){
     STV.homeAt=Date.now();
-    stRpc('list_stores',{p_limit:8}).then(function(r){STV.home=r||[];if($('shHomeBox'))shHomeMount()},function(){STV.homeAt=Date.now()-45000});
+    stRpc('list_stores',(window.__loc&&window.__loc.w)?{p_limit:8,p_wilaya:+window.__loc.w}:{p_limit:8}).then(function(r){STV.home=r||[];if($('shHomeBox'))shHomeMount()},function(){STV.homeAt=Date.now()-45000});
   }
 }
 var _draw0=draw;
@@ -23335,21 +23335,36 @@ if(typeof sellPub==='function'){
 <style>
 #sqc{display:none!important}
 .sqw{margin-top:2px!important}
-.dv.dvl{cursor:pointer;-webkit-tap-highlight-color:transparent;justify-content:center}
-.dv.dvl .dvlt{font-weight:700}
-.dv.dvl .dvlc{font-size:11px;opacity:.75;margin-inline-start:2px}
-.dv.dvl.on .dvlt{color:var(--gold)}
-.lcs h3{margin:2px 0 10px;font-size:18px;color:#fff;text-align:center}
-.lcs .lcq{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid #ffffff1f;background:#ffffff0a;color:#fff;font-size:15px;margin-bottom:10px}
-.lcs .lcl{display:grid;gap:6px;max-height:58vh;overflow:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
-.lcs .lcr{display:flex;align-items:center;gap:10px;padding:12px 12px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff10;color:#e8eef5;font-size:15px;text-align:start;cursor:pointer;width:100%}
-.lcs .lcr b{min-width:26px;color:var(--gold);font-size:13px}
-.lcs .lcr span{flex:1}
-.lcs .lcr em{font-style:normal;font-size:12px;color:#9fb0c1;background:#ffffff10;border-radius:10px;padding:2px 8px}
-.lcs .lcr.cur{border-color:var(--gold);background:#ffb4001a}
-.lcs .lcr.all{border-color:#ffb40055;font-weight:700}
-.lcs .lcb{background:none;border:0;color:var(--gold);font-size:14px;padding:4px 0 10px;cursor:pointer}
-.lcs .lcn{text-align:center;color:#9fb0c1;font-size:13px;padding:14px 6px}
+.dv.dvl{cursor:pointer;-webkit-tap-highlight-color:transparent;justify-content:center;padding:6px 14px;font-size:13px}
+.dv.dvl .dvp{display:inline-flex;align-items:center;gap:7px;max-width:100%;box-sizing:border-box;height:32px;padding:0 12px;border-radius:16px;border:1px solid #ffffff2e;background:#ffffff0f;color:#e8eef5;font-size:13px;font-weight:700;line-height:1}
+.dv.dvl .dvp svg{width:15px;height:15px;flex:none;color:var(--gold)}
+.dv.dvl .dvlt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.dv.dvl .dvlc{flex:none;font-size:10px;opacity:.7}
+.dv.dvl .dvx{flex:none;width:20px;height:20px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center;font-size:11px;margin-inline-start:2px}
+.dv.dvl:active .dvp{background:#ffffff1c}
+.dv.dvl.on .dvp{border-color:var(--gold);color:var(--gold);background:#ffb4001a}
+/* نافذة الولاية: Bottom Sheet (أسماء فئات خاصة .ls* حتى لا تتعارض مع بطاقات الإعلانات .lcs/.lcb/.lcn) */
+#md:has(.lsx){display:flex;flex-direction:column;padding:0;overflow:hidden;width:100%;max-width:520px;height:auto;max-height:min(80vh,640px);max-height:min(80dvh,640px);border-radius:22px 22px 0 0;transform:none}
+#md:has(.lsx)>.x{display:none}
+.lsx{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;direction:inherit}
+.lsx .lsh{flex:none;padding:8px 14px 10px;border-bottom:1px solid #ffffff12;background:linear-gradient(180deg,#1c2835,#172230)}
+.lsx .lsg{width:38px;height:4px;border-radius:4px;background:#ffffff30;margin:0 auto 8px}
+.lsx .lst{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:6px;margin-bottom:9px}
+.lsx .lst h3{margin:0;padding:0;font-size:18px;font-weight:800;color:#fff;text-align:center;line-height:1.3}
+.lsx .lsc,.lsx .lsbk{width:36px;height:36px;border-radius:50%;border:0;background:#ffffff14;color:#e8eef5;display:grid;place-items:center;font-size:18px;padding:0;cursor:pointer;touch-action:manipulation}
+.lsx .lsbk{background:#ffb4001f;color:var(--gold)}
+.lsx .lsq{display:block;width:100%;box-sizing:border-box;height:40px;padding:0 14px;border-radius:12px;border:1px solid #ffffff1f;background:#ffffff0c;color:#fff;font-size:15px;margin:0}
+.lsx .lsq::placeholder{color:#8fa1b3}
+.lsx .lsq:focus{outline:none;border-color:var(--gold)}
+.lsx .lsl{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:10px 12px calc(14px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:7px}
+.lsx .lsr{flex:none;display:flex;align-items:center;gap:10px;box-sizing:border-box;width:100%;min-height:46px;padding:8px 12px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff10;color:#e8eef5;font-size:15px;text-align:start;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.lsx .lsr:active{background:#ffffff14}
+.lsx .lsr b{flex:none;min-width:24px;color:var(--gold);font-size:13px;font-weight:800;text-align:center}
+.lsx .lsr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lsx .lsr em{flex:none;font-style:normal;font-size:12px;color:#a9b8c8;background:#ffffff12;border-radius:10px;padding:2px 9px}
+.lsx .lsr.cur{border-color:var(--gold);background:#ffb40018}
+.lsx .lsr.all{border-color:#ffb40050;font-weight:800}
+.lsx .lsn{flex:none;text-align:center;color:#9fb0c1;font-size:13px;padding:18px 6px}
 </style>
 <script>
 /* ===== v313: الولاية والمنطقة — فلترة ذكية (ولاية ← منطقة) ===== */
@@ -23381,7 +23396,7 @@ fdScope=function(){
 };
 /* شريط الموقع في الأعلى */
 function label(){
-  if(!LOC.w)return A()?'سوق الجزائر':'Le marché algérien';
+  if(!LOC.w)return A()?'اختر ولايتك':'Choisir ma wilaya';
   return wname(LOC.w)+(LOC.c?' · '+LOC.c:'');
 }
 function paintBar(){
@@ -23391,7 +23406,7 @@ function paintBar(){
   b.style.display='';
   b.classList.add('dvl');b.classList.toggle('on',!!LOC.w);
   b.setAttribute('role','button');b.setAttribute('tabindex','0');
-  var h=ic('pin',18)+'<span class="dvlt">'+esc(label())+'</span><span class="dvlc">▾</span>';
+  var h='<span class="dvp">'+ic('pin',15)+'<span class="dvlt">'+esc(label())+'</span><span class="dvlc">▾</span>'+(LOC.w?'<span class="dvx" role="button" aria-label="'+(A()?'إلغاء الفلتر':'Retirer le filtre')+'" onclick="event.stopPropagation();locClear()">✕</span>':'')+'</span>';
   if(b._h!==h){b.innerHTML=h;b._h=h}
   b.onclick=window.locOpen;
   b.onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();window.locOpen()}};
@@ -23409,46 +23424,50 @@ function loadC(w){
 }
 /* الواجهة */
 function shell(inner){
-  var h='<div class="lcs">'+inner+'</div>';
+  var h='<div class="lsx">'+inner+'</div>';
   var md=document.getElementById('md');
-  if(document.getElementById('ov').classList.contains('on')&&md.querySelector('.lcs')){md.querySelector('.lcs').outerHTML=h}
+  if(document.getElementById('ov').classList.contains('on')&&md.querySelector('.lsx')){md.querySelector('.lsx').outerHTML=h}
   else openM(h);
 }
-function rowW(code,n,cur){return '<button type="button" class="lcr'+(cur?' cur':'')+'" data-w="'+code+'"><b>'+code+'</b><span>'+esc(wname(code))+'</span>'+(n?'<em>'+n+'</em>':'')+'</button>'}
+function hdr(title,back,ph,max){
+  var A0=A();
+  return '<div class="lsh"><div class="lsg"></div><div class="lst">'
+   +(back?'<button type="button" class="lsbk" id="lsbk" aria-label="'+(A0?'رجوع':'Retour')+'">'+(A0?'→':'←')+'</button>':'<span></span>')
+   +'<h3>'+title+'</h3>'
+   +'<button type="button" class="lsc" aria-label="'+(A0?'إغلاق':'Fermer')+'" onclick="closeM()">'+ic('x',18)+'</button></div>'
+   +'<input class="lsq" id="lsq" type="search" enterkeyhint="search" placeholder="'+esc(ph)+'" autocomplete="off" maxlength="'+max+'" oninput="locFilter(this.value)"></div>';
+}
+function rowW(code,n,cur){return '<button type="button" class="lsr'+(cur?' cur':'')+'" data-w="'+code+'"><b>'+code+'</b><span>'+esc(wname(code))+'</span>'+(n?'<em>'+n+'</em>':'')+'</button>'}
 function paintW(q){
-  var A0=A(),h='<h3>'+(A0?'اختر الولاية':'Choisir la wilaya')+'</h3>'
-   +'<input class="lcq" id="lcq" placeholder="'+(A0?'ابحث عن ولاية':'Chercher une wilaya')+'" autocomplete="off" maxlength="30" oninput="locFilter(this.value)">'
-   +'<div class="lcl" id="lcl"></div>';
+  var A0=A(),h=hdr(A0?'اختر الولاية':'Choisir la wilaya',0,A0?'ابحث عن ولاية':'Chercher une wilaya',30)+'<div class="lsl" id="lsl"></div>';
   shell(h);fillW('');
-  loadW().then(function(){if(VIEW==='w')fillW((document.getElementById('lcq')||{}).value||'')},function(){});
+  loadW().then(function(){if(VIEW==='w')fillW((document.getElementById('lsq')||{}).value||'')},function(){});
 }
 function fillW(q){
-  var l=document.getElementById('lcl');if(!l)return;
+  var l=document.getElementById('lsl');if(!l)return;
   var nq=cnorm(q),h='';
-  if(!nq)h+='<button type="button" class="lcr all'+(!LOC.w?' cur':'')+'" data-w=""><span>🇩🇿 '+(A()?'كل الولايات':'Toutes les wilayas')+'</span></button>';
+  if(!nq)h+='<button type="button" class="lsr all'+(!LOC.w?' cur':'')+'" data-w=""><span>🇩🇿 '+(A()?'كل الولايات':'Toutes les wilayas')+'</span></button>';
   WL.forEach(function(w){var code=wcode(w.n);if(+w.n>58)return;
     if(nq&&cnorm(w.ar+' '+(w.fr||'')+' '+code).indexOf(nq)<0)return;
     h+=rowW(code,ST.w?ST.w[code]:0,LOC.w===code)});
-  if(!h)h='<div class="lcn">'+(A()?'لا توجد ولاية بهذا الاسم':'Aucune wilaya')+'</div>';
+  if(!h)h='<div class="lsn">'+(A()?'لا توجد ولاية بهذا الاسم':'Aucune wilaya')+'</div>';
   l.innerHTML=h;
 }
 function paintC(w){
   var A0=A();CW=w;
-  var h='<button type="button" class="lcb" id="lcback">'+(A0?'→ الولايات':'← Wilayas')+'</button><h3>'+esc(wname(w))+'</h3>'
-   +'<input class="lcq" id="lcq" placeholder="'+(A0?'ابحث عن منطقة':'Chercher une commune')+'" autocomplete="off" maxlength="40" oninput="locFilter(this.value)">'
-   +'<div class="lcl" id="lcl"><div class="lcn">'+(A0?'جاري التحميل…':'Chargement…')+'</div></div>';
+  var h=hdr(esc(wname(w)),1,A0?'ابحث عن منطقة':'Chercher une commune',40)+'<div class="lsl" id="lsl"><div class="lsn">'+(A0?'جاري التحميل…':'Chargement…')+'</div></div>';
   shell(h);
-  var bk=document.getElementById('lcback');if(bk)bk.onclick=function(){VIEW='w';paintW()};
-  loadC(w).then(function(rows){if(VIEW==='c'&&CW===w)fillC('')},function(){var l=document.getElementById('lcl');if(l)l.innerHTML='<div class="lcn">'+(A()?'تعذّر التحميل':'Échec')+'</div><button type="button" class="lcr" data-retry="1"><span>'+(A()?'أعد المحاولة':'Réessayer')+'</span></button>'});
+  var bk=document.getElementById('lsbk');if(bk)bk.onclick=function(){VIEW='w';paintW()};
+  loadC(w).then(function(rows){if(VIEW==='c'&&CW===w)fillC('')},function(){var l=document.getElementById('lsl');if(l)l.innerHTML='<div class="lsn">'+(A()?'تعذّر التحميل':'Échec')+'</div><button type="button" class="lsr" data-retry="1"><span>'+(A()?'أعد المحاولة':'Réessayer')+'</span></button>'});
 }
 function fillC(q){
-  var l=document.getElementById('lcl');if(!l)return;
+  var l=document.getElementById('lsl');if(!l)return;
   var c=ST.cm[CW],rows=(c&&c.rows)||[],nq=cnorm(q),h='';
-  if(!nq)h+='<button type="button" class="lcr all'+(LOC.w===CW&&!LOC.c?' cur':'')+'" data-c=""><span>'+(A()?'كل ولاية ':'Toute la wilaya ')+esc(wname(CW))+'</span></button>';
+  if(!nq)h+='<button type="button" class="lsr all'+(LOC.w===CW&&!LOC.c?' cur':'')+'" data-c=""><span>'+(A()?'كل ولاية ':'Toute la wilaya ')+esc(wname(CW))+'</span></button>';
   rows.forEach(function(r){if(nq&&cnorm(r.c).indexOf(nq)<0)return;
-    h+='<button type="button" class="lcr'+(LOC.w===CW&&cnorm(LOC.c)===cnorm(r.c)?' cur':'')+'" data-c="'+esc(r.c)+'"><span>'+esc(r.c)+'</span><em>'+r.n+'</em></button>'});
-  if(!rows.length)h+='<div class="lcn">'+(A()?'لا توجد مناطق مسجّلة بعد في إعلانات هذه الولاية':'Aucune commune enregistrée')+'</div>';
-  else if(!h)h='<div class="lcn">'+(A()?'لا توجد منطقة بهذا الاسم':'Aucune commune')+'</div>';
+    h+='<button type="button" class="lsr'+(LOC.w===CW&&cnorm(LOC.c)===cnorm(r.c)?' cur':'')+'" data-c="'+esc(r.c)+'"><span>'+esc(r.c)+'</span><em>'+r.n+'</em></button>'});
+  if(!rows.length)h+='<div class="lsn">'+(A()?'لا توجد مناطق مسجّلة بعد في إعلانات هذه الولاية':'Aucune commune enregistrée')+'</div>';
+  else if(!h)h='<div class="lsn">'+(A()?'لا توجد منطقة بهذا الاسم':'Aucune commune')+'</div>';
   l.innerHTML=h;
 }
 window.locFilter=function(v){if(VIEW==='w')fillW(v);else fillC(v)};
@@ -23456,15 +23475,18 @@ function apply(w,c){
   LOC.w=w||'';LOC.c=w?(c||''):'';save();
   closeM();
   try{ADF&&(ADF.st={})}catch(e){}
+  try{STV.home=null;STV.homeAt=0}catch(e){}
   try{draw();scrollTo(0,0)}catch(e){}
   try{paintBar()}catch(e){}
 }
 document.addEventListener('click',function(e){
-  var b=e.target.closest&&e.target.closest('.lcs .lcr');if(!b)return;
+  var b=e.target.closest&&e.target.closest('.lsx .lsr');if(!b)return;
   if(b.hasAttribute('data-retry')){paintC(CW);return}
   if(b.hasAttribute('data-w')){var w=b.getAttribute('data-w');if(!w){apply('','');return}VIEW='c';paintC(w);return}
   if(b.hasAttribute('data-c')){apply(CW,b.getAttribute('data-c')||'')}
 });
+try{var _sdir=shDir;shDir=function(){try{STV.dirW=LOC.w?String(+LOC.w):''}catch(e){}return _sdir.apply(this,arguments)}}catch(e){}
+window.locClear=function(){apply('','')};
 window.locOpen=function(){VIEW='w';paintW()};
 try{paintBar()}catch(e){}
 })();
