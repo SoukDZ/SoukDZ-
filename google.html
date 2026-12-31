@@ -23715,6 +23715,25 @@ html.lite #pl .plcd{box-shadow:inset 0 2px 0 #ffffff2e,0 6px 0 var(--pd,#000)}
 .pla .plch button{border:1px solid #ffffff22;background:#1b2531;color:#d7e1ec;border-radius:99px;padding:7px 14px;font:inherit;font-size:13.5px}
 .pla .plch button.on{border-color:#ff9a2e;color:#ffb340;background:#2a1f10}
 .pla .plpf{max-width:100%;max-height:60dvh;border-radius:12px;margin-top:8px;display:block}
+
+.pla .apc{padding:0;overflow:hidden}.pla .aphw{display:flex;align-items:center;gap:10px;padding:14px;cursor:pointer}
+.pla .aph{flex:1;display:flex;align-items:flex-start;gap:10px;min-width:0}.pla .aphm{flex:1;min-width:0}.pla .aphm h4{margin:0 0 2px}
+.pla .apar{flex:none;color:#ffb340;font-size:12.5px;font-weight:800}
+.pla .apchs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pla .apchip{font-size:12px;font-weight:800;padding:3px 10px;border-radius:99px;background:#ffffff14;color:#d7e1ec}
+.pla .apchip.g{background:#123024;color:#b6f2d3}.pla .apchip.o{background:#3a2b16;color:#ffd9a3}.pla .apchip.r{background:#3a1d22;color:#ffc2ca}.pla .apchip.b{background:#14304f;color:#b8dcff}
+.pla .apsw{flex:none;width:52px;height:30px;border-radius:99px;border:0;background:#3a4655;position:relative;padding:0;transition:background .15s}
+.pla .apsw i{position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 2px 4px #0006}
+.pla .apsw.on{background:#2fd08a}.pla .apsw.on i{transform:translateX(-22px)}
+.pla .apbody{padding:0 14px 16px;border-top:1px solid #ffffff12}
+.pla .apsec{margin:16px 0 4px;font-size:13px;font-weight:900;color:#ffb340;letter-spacing:.2px}
+.pla .apf{margin-top:10px}.pla .apf label{display:block;font-size:14px;font-weight:800;color:#e3ebf3;margin-bottom:5px}
+.pla .apf input,.pla .apf select,.pla .apf textarea{width:100%;border-radius:12px;border:1px solid #ffffff22;background:#0f1822;color:#fff;font:inherit;font-size:16px;padding:10px 12px}
+.pla .apf small{display:block;margin-top:5px;color:#9fb0c3;font-size:12.5px;line-height:1.65}
+.pla .apv{border-radius:16px;background:#0f1822;border:1px dashed #ffb34066;padding:12px 14px;font-size:14px;line-height:1.9;color:#dbe5ef}
+.pla .apv b{font-size:16px;color:#fff}.pla .apvp{font-size:20px;font-weight:900;color:#ffd05a}.pla .apvs{margin-top:6px;font-size:12.5px;color:#9fb0c3}
+.pla .apact{margin-top:14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pla details.apx{margin-top:10px;font-size:14px;color:#c9d6e3}.pla details.apx summary{cursor:pointer;color:#ffb340;font-weight:800}.pla details.apx ul{margin:8px 0 0;padding-inline-start:20px;line-height:1.9}
 </style>
 <script>
 /* ===== v319: نظام الباقات والاشتراكات (دفع CCP يدوي بإثبات، تأكيد من الإدارة) ===== */
@@ -23949,78 +23968,169 @@ sellPub=function(){
   },function(){PL.gb=0;_sp3.apply(self,a)});
 };
 window.sellPub=sellPub;
-/* ===== لوحة الإدارة: الباقات والاشتراكات ===== */
-var AP={tab:'subs',st:'pending',plans:null,pay:null,subs:null};
+/* ===== لوحة الإدارة: الباقات والاشتراكات (v319b) ===== */
+var AP={tab:'subs',st:'pending',plans:null,pay:null,subs:null,cfg:{enforce:1,gate_banners:1},open:{},dirty:{}};
 function eh(s){return esc(String(s==null?'':s))}
 function pill(s){var n={pending:'بانتظار المراجعة',active:'فعّال',rejected:'مرفوض',cancelled:'ملغى',expired:'منتهٍ'};return '<span class="plpill '+s+'">'+(n[s]||s)+'</span>'}
 function apBody(h){var b=$('adBody');if(b)b.innerHTML='<div class="pla">'+h+'</div>'}
+var KIND={free:'مجانية · تُمنح تلقائياً لكل حساب',listing:'باقة بائع · إعلانات وممتاز',store:'باقة تاجر · متجر وبانر',banner_home:'بانر الصفحة الرئيسية',banner_section:'بانر داخل قسم'};
+var FIELDS={free:['max_ads'],listing:['price','days','max_ads','max_featured','featured_days'],store:['price','days','max_ads','max_featured','featured_days','has_store','banner_slots','banner_secs'],banner_home:['price','days','banner_slots','banner_secs'],banner_section:['price','days','banner_slots','banner_secs']};
+var FD={
+ price:{l:'السعر (د.ج)',h:'المبلغ الذي يدفعه المستخدم عبر CCP. إن تركته فارغاً تظهر الباقة «السعر قريباً» ولا يمكن شراؤها.',t:'num'},
+ days:{l:'مدة الاشتراك (بالأيام)',h:'بعدها ينتهي الاشتراك. 7 = أسبوع · 30 = شهر. فارغ = لا يمكن شراؤها.',t:'num'},
+ max_ads:{l:'عدد الإعلانات العادية',h:function(k){return k==='free'?'أقصى عدد إعلانات يستطيع نشرها كل حساب مجاني. الإعلانات القديمة لا تُحذف عند بلوغ الحد.':'أقصى عدد إعلانات منشورة في نفس الوقت أثناء الاشتراك.'},t:'num0'},
+ max_featured:{l:'عدد الإعلانات الممتازة',h:'كم إعلاناً ممتازاً (يظهر في المقدمة على مستوى الجزائر) يفعّله المشترك في نفس الوقت. 0 = غير متاح في هذه الباقة.',t:'num0'},
+ featured_days:{l:'مدة كل إعلان ممتاز (أيام)',h:'ينتهي التمييز بعد هذه المدة، ثم يستطيع تمييز إعلان آخر.',t:'num'},
+ has_store:{l:'متجر احترافي مستقل',h:'يظهر ضمن مزايا الباقة للمستخدم. ملاحظة: إنشاء المتجر نفسه ما زال متاحاً للجميع ولم يُربط بالباقة بعد.',t:'bool'},
+ banner_slots:{l:'عدد البانرات المسموحة',h:'كم بانراً يستطيع المشترك رفعه خلال اشتراكه. كل بانر يمرّ على مراجعتك قبل ظهوره.',t:'num0'},
+ banner_secs:{l:'مدة عرض البانر (ثوانٍ)',h:'تظهر للمستخدم ضمن المزايا. السرعة الفعلية للعرض المتحرك تضبطها من صفحة «البنرات الإعلانية».',t:'num'}
+};
+function ready(p){return p.kind==='free'||(p.price!=null&&p.days!=null)}
+function apTabs(){
+  var pend=(AP.plans||[]).reduce(function(a,p){return a+(p.subs_pending||0)},0);
+  return '<div class="plch">'+[['subs','طلبات الاشتراك'+(pend?' ('+pend+')':'')],['plans','الباقات'],['grant','منح باقة'],['pay','بيانات الدفع'],['cfg','الإعدادات']].map(function(t){return '<button type="button" class="'+(AP.tab===t[0]?'on':'')+'" onclick="AP_tab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
+}
 window.plAdmin=function(){
   apBody('<div class="plac">جاري التحميل…</div>');
   Promise.all([sbRpc('admin_plans',{}),sbRpc('admin_subs',{p_status:AP.tab==='subs'?(AP.st||''):'',p_limit:40,p_offset:0})]).then(function(r){
-    AP.plans=r[0].plans;AP.pay=r[0].pay;AP.subs=r[1];apPaint();
+    AP.plans=r[0].plans;AP.pay=r[0].pay;AP.cfg=r[0].cfg||AP.cfg;AP.subs=r[1];apPaint();
   },function(e){apBody('<div class="plac">'+eh(msg(e))+'<br><button class="plbt g" onclick="plAdmin()">أعد المحاولة</button></div>')});
 };
-function apTabs(){return '<div class="plch">'+[['subs','طلبات الاشتراك'],['plans','الباقات'],['pay','بيانات الدفع CCP']].map(function(t){return '<button type="button" class="'+(AP.tab===t[0]?'on':'')+'" onclick="AP_tab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>'}
 window.AP_tab=function(t){AP.tab=t;if(t==='subs')plAdmin();else apPaint()};
 window.AP_st=function(s){AP.st=s;plAdmin()};
+function chip(t,c){return '<span class="apchip '+(c||'')+'">'+t+'</span>'}
+function headHTML(p){
+  var rd=ready(p);
+  return '<div class="aph"><div class="aphm"><h4>'+eh(p.name)+'</h4><small>'+eh(KIND[p.kind]||p.kind)+'</small>'
+   +'<div class="apchs">'+(p.kind==='free'?chip('تُمنح تلقائياً','b'):(p.active?chip('مفعّلة','g'):chip('معطّلة','r')))+(p.kind==='free'?'':(rd?chip('جاهزة للبيع ✓','g'):chip('ناقصة: حدّد السعر والمدة','o')))+chip('مشتركون فعّالون: '+p.subs_active)+(p.subs_pending?chip('طلبات بانتظارك: '+p.subs_pending,'o'):'')+'</div></div>'
+   +(p.kind==='free'?'':'<button type="button" class="apsw'+(p.active?' on':'')+'" onclick="event.stopPropagation();AP_toggle('+p.id+')" aria-label="تفعيل أو تعطيل"><i></i></button>')+'</div>';
+}
+function fieldHTML(p,f){
+  var d=FD[f],v=p[f],id='ap_'+p.id+'_'+f,h=typeof d.h==='function'?d.h(p.kind):d.h,inp;
+  if(d.t==='bool')inp='<select id="'+id+'" onchange="AP_dirty('+p.id+')"><option value="0"'+(v?'':' selected')+'>لا</option><option value="1"'+(v?' selected':'')+'>نعم</option></select>';
+  else inp='<input id="'+id+'" type="number" inputmode="numeric" min="'+(d.t==='num0'?0:1)+'" value="'+(v==null?'':v)+'" oninput="AP_dirty('+p.id+')">';
+  return '<div class="apf"><label for="'+id+'">'+d.l+'</label>'+inp+'<small>'+h+'</small></div>';
+}
+function apRead(p){
+  var o={id:p.id},g=function(x){var e=$('ap_'+p.id+'_'+x);return e?e.value:null};
+  o.name=(g('name')||'').trim();o.tagline=(g('tagline')||'').trim();o.sort=g('sort')===''||g('sort')==null?p.sort:Math.round(+g('sort'));
+  o.perks=(g('perks')||'').split('\n').map(function(x){return x.trim()}).filter(Boolean);
+  FIELDS[p.kind].forEach(function(f){var v=g(f);if(FD[f].t==='bool')o[f]=v==='1';else if(v===''||v==null)o[f]=(f==='price'||f==='days')?null:(f==='featured_days'?7:(f==='banner_secs'?4:0));else o[f]=Math.round(+v)});
+  return o;
+}
+function prevHTML(p){
+  var q=Object.assign({},p,apRead(p)),rd=ready(q);
+  var pr=q.kind==='free'?'مجانية':(q.price!=null?fmt(q.price)+' د.ج'+(q.days?' / '+dur(q.days):''):'السعر قريباً');
+  return '<div class="apv"><b>'+eh(q.name)+'</b><div class="apvp">'+eh(pr)+'</div>'+lines(q).map(function(x){return '<div>✓ '+eh(x)+'</div>'}).join('')
+    +'<div class="apvs">'+(q.kind==='free'?'':(rd?'زر «اشترك الآن» سيكون فعّالاً':'زر «يُعلن عن السعر قريباً» (غير قابل للضغط)'))+'</div></div>';
+}
+function cardHTML(p){
+  var o=AP.open[p.id];
+  var h='<div class="plac apc" id="apc'+p.id+'"><div onclick="AP_open('+p.id+')" class="aphw">'+headHTML(p)+'<div class="apar">'+(o?'▲ إغلاق':'▼ تعديل')+'</div></div>';
+  if(o){
+    h+='<div class="apbody"><div class="apsec">المعلومات العامة</div><div class="apf"><label for="ap_'+p.id+'_name">اسم الباقة</label><input id="ap_'+p.id+'_name" value="'+eh(p.name)+'" maxlength="60" oninput="AP_dirty('+p.id+')"><small>الاسم الكبير الذي يراه المستخدم على البطاقة.</small></div>'
+     +'<div class="apf"><label for="ap_'+p.id+'_tagline">وصف قصير</label><input id="ap_'+p.id+'_tagline" value="'+eh(p.tagline||'')+'" maxlength="120" oninput="AP_dirty('+p.id+')"><small>سطر تحت الاسم.</small></div>';
+    var sec={price:'التسعير والمدة',max_ads:'حدود الإعلانات',max_featured:'الإعلانات الممتازة',has_store:'المتجر',banner_slots:'البانرات'},done={};
+    FIELDS[p.kind].forEach(function(f){var s=(f==='days')?'':sec[f];if(s)h+='<div class="apsec">'+s+'</div>';h+=fieldHTML(p,f)});
+    h+='<div class="apsec">مزايا إضافية</div><div class="apf"><label for="ap_'+p.id+'_perks">سطر لكل ميزة (حتى 8)</label><textarea id="ap_'+p.id+'_perks" rows="3" oninput="AP_dirty('+p.id+')">'+eh((p.perks||[]).join('\n'))+'</textarea><small>تُضاف تحت المزايا التلقائية في بطاقة الباقة.</small></div>'
+     +'<div class="apsec">الترتيب</div><div class="apf"><label for="ap_'+p.id+'_sort">رقم الترتيب</label><input id="ap_'+p.id+'_sort" type="number" value="'+p.sort+'" oninput="AP_dirty('+p.id+')"><small>الأصغر يظهر أولاً في صفحة الباقات.</small></div>'
+     +'<div class="apsec">كيف تظهر للمستخدم</div><div id="apv'+p.id+'">'+prevHTML(p)+'</div>'
+     +'<div class="apact"><button type="button" class="plbt" id="apsv'+p.id+'" onclick="AP_save('+p.id+')">حفظ التغييرات</button><span id="apm'+p.id+'" class="plpill" style="display:none"></span></div></div>';
+  }
+  return h+'</div>';
+}
+window.AP_open=function(id){AP.open[id]=!AP.open[id];apPaint()};
+window.AP_dirty=function(id){
+  AP.dirty[id]=1;var p=(AP.plans||[]).filter(function(x){return x.id===id})[0],v=$('apv'+id);if(p&&v)v.innerHTML=prevHTML(p);
+  var m=$('apm'+id);if(m){m.style.display='inline-block';m.className='plpill pending';m.textContent='تغييرات غير محفوظة'}
+};
 function apPaint(){
   var h=apTabs();
   if(AP.tab==='subs'){
     h+='<div class="plch">'+[['pending','بانتظار'],['active','فعّالة'],['rejected','مرفوضة'],['','الكل']].map(function(x){return '<button type="button" class="'+(AP.st===x[0]?'on':'')+'" onclick="AP_st(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div><div class="plak">';
-    if(!AP.subs.length)h+='<div class="plac">لا توجد طلبات.</div>';
+    if(!AP.subs.length)h+='<div class="plac">لا توجد طلبات في هذه القائمة.</div>';
     AP.subs.forEach(function(s){
-      h+='<div class="plac"><h4>'+eh(s.plan)+' '+pill(s.status)+'</h4><small>'+eh(s.full_name||'—')+' · '+eh(s.email||'')+' · '+eh(s.phone||'')+'</small>'
-       +'<div class="plkv" style="display:flex;justify-content:space-between;margin-top:6px"><span>المبلغ</span><b>'+(s.price==null?'—':fmt(s.price))+' د.ج</b></div>'
+      h+='<div class="plac"><h4>'+eh(s.plan)+' '+pill(s.status)+(s.meta&&s.meta.grant?' '+chip('منحة من الإدارة','b'):'')+'</h4><small>'+eh(s.full_name||'—')+' · '+eh(s.email||'')+' · '+eh(s.phone||'')+'</small>'
+       +'<div class="plkv" style="display:flex;justify-content:space-between;margin-top:6px"><span>المبلغ المطلوب</span><b>'+(s.price==null?'—':fmt(s.price))+' د.ج</b></div>'
        +'<div class="plkv" style="display:flex;justify-content:space-between"><span>المدة</span><b>'+(s.days||'—')+' يوم</b></div>'
        +(s.meta&&s.meta.cat?'<div class="plkv" style="display:flex;justify-content:space-between"><span>القسم</span><b>'+eh(s.meta.cat)+'</b></div>':'')
        +(s.meta&&s.meta.note?'<small>ملاحظة: '+eh(s.meta.note)+'</small><br>':'')
        +'<small>'+eh(String(s.created_at).slice(0,16).replace('T',' '))+(s.ends_at?' · ينتهي '+eh(String(s.ends_at).slice(0,10)):'')+'</small>'
        +(s.reject_reason?'<br><small>سبب الرفض: '+eh(s.reject_reason)+'</small>':'')
-       +'<div id="plPf'+s.id+'"></div><button type="button" class="plbt g" onclick="AP_proof('+s.id+')">عرض إثبات الدفع</button>';
-      if(s.status==='pending')h+=' <button type="button" class="plbt k" onclick="AP_ok('+s.id+','+(s.days||0)+')">تأكيد الدفع وتفعيل</button> <button type="button" class="plbt r" onclick="AP_no('+s.id+')">رفض</button>';
-      if(s.status==='active')h+=' <button type="button" class="plbt r" onclick="AP_rv('+s.id+')">إيقاف الاشتراك</button>';
+       +'<div id="plPf'+s.id+'"></div>';
+      if(s.proof_path)h+='<button type="button" class="plbt g" onclick="AP_proof('+s.id+')">عرض إثبات الدفع</button> ';
+      if(s.status==='pending')h+='<div class="apf" style="margin-top:10px"><label for="apdy'+s.id+'">مدة التفعيل (أيام) — يمكنك تغييرها</label><input id="apdy'+s.id+'" type="number" min="1" value="'+(s.days||'')+'"></div><button type="button" class="plbt k" onclick="AP_ok('+s.id+')">تأكيد الدفع وتفعيل</button> <button type="button" class="plbt r" onclick="AP_no('+s.id+')">رفض</button>';
+      if(s.status==='active')h+='<button type="button" class="plbt r" onclick="AP_rv('+s.id+')">إيقاف الاشتراك</button>';
       h+='</div>';
     });
     h+='</div>';
   }else if(AP.tab==='plans'){
-    h+='<div class="plak">'+AP.plans.map(function(p){
-      var k=p.kind;
-      return '<div class="plac" id="apc'+p.id+'"><h4>'+eh(p.name)+' <small>('+eh(p.code)+')</small></h4><small>فعّالة: '+p.subs_active+' · بانتظار: '+p.subs_pending+'</small><div class="plf">'
-       +'<div class="w"><label>الاسم</label><input id="apn'+p.id+'" value="'+eh(p.name)+'" maxlength="60"></div>'
-       +'<div class="w"><label>وصف قصير</label><input id="apt'+p.id+'" value="'+eh(p.tagline||'')+'" maxlength="120"></div>'
-       +'<div><label>السعر (د.ج) — فارغ = غير محدد</label><input id="app'+p.id+'" type="number" min="0" value="'+(p.price==null?'':p.price)+'"></div>'
-       +'<div><label>المدة (أيام) — فارغ = غير محددة</label><input id="apd'+p.id+'" type="number" min="1" value="'+(p.days==null?'':p.days)+'"></div>'
-       +'<div><label>الإعلانات العادية</label><input id="apa'+p.id+'" type="number" min="0" value="'+p.max_ads+'"></div>'
-       +'<div><label>الإعلانات الممتازة</label><input id="apf'+p.id+'" type="number" min="0" value="'+p.max_featured+'"></div>'
-       +'<div><label>مدة الممتاز (أيام)</label><input id="apfd'+p.id+'" type="number" min="1" value="'+p.featured_days+'"></div>'
-       +'<div><label>عدد البانرات</label><input id="apb'+p.id+'" type="number" min="0" value="'+p.banner_slots+'"></div>'
-       +'<div><label>ثواني عرض البانر</label><input id="aps'+p.id+'" type="number" min="1" value="'+p.banner_secs+'"></div>'
-       +'<div><label>متجر مستقل</label><select id="apst'+p.id+'"><option value="0"'+(p.has_store?'':' selected')+'>لا</option><option value="1"'+(p.has_store?' selected':'')+'>نعم</option></select></div>'
-       +'<div class="w"><label>مزايا إضافية (سطر لكل ميزة)</label><textarea id="app2'+p.id+'" rows="2">'+eh((p.perks||[]).join('\n'))+'</textarea></div>'
-       +(k==='free'?'':'<div><label>الحالة</label><select id="apac'+p.id+'"><option value="1"'+(p.active?' selected':'')+'>مفعّلة</option><option value="0"'+(p.active?'':' selected')+'>معطّلة</option></select></div>')
-       +'<div><label>الترتيب</label><input id="apso'+p.id+'" type="number" value="'+p.sort+'"></div></div>'
-       +'<button type="button" class="plbt" onclick="AP_save('+p.id+',\''+k+'\')">حفظ</button><span id="apm'+p.id+'" class="plpill" style="display:none;margin-inline-start:8px"></span></div>'
-    }).join('')
-    +'<div class="plac"><h4>إضافة باقة جديدة</h4><div class="plf"><div><label>الرمز (حروف لاتينية)</label><input id="apnc" placeholder="vip_seller" maxlength="30"></div><div><label>النوع</label><select id="apnk"><option value="listing">إعلانات (بائع)</option><option value="store">متجر</option><option value="banner_home">بانر الرئيسية</option><option value="banner_section">بانر قسم</option></select></div><div class="w"><label>الاسم</label><input id="apnn" maxlength="60"></div></div><button type="button" class="plbt" onclick="AP_new()">إنشاء</button></div></div>';
+    var P=AP.plans,act=P.reduce(function(a,p){return a+p.subs_active},0),rdy=P.filter(function(p){return p.kind!=='free'&&p.active&&ready(p)}).length,paid=P.filter(function(p){return p.kind!=='free'}).length;
+    h+='<div class="plac"><h4>نظرة عامة</h4><div class="apchs">'+chip('اشتراكات فعّالة: '+act,'g')+chip('باقات جاهزة للبيع: '+rdy+' من '+paid,rdy?'g':'o')+'</div>'
+     +'<details class="apx"><summary>كيف تعمل الباقات؟</summary><ul><li>اضغط على أي باقة لتعديل اسمها وسعرها ومدتها وحدودها. كل حقل تحته شرح بسيط.</li><li>الباقة التي بلا سعر ومدة تظهر للمستخدم «السعر قريباً» ولا تُباع.</li><li>المستخدم يدفع عبر CCP ويرفع الإثبات، ثم تؤكد أنت من «طلبات الاشتراك» فتُفعَّل الباقة.</li><li>تغيير الحدود يسري على النشر الجديد فقط. إعلانات المستخدمين الحالية لا تُحذف ولا تتأثر.</li><li>من «منح باقة» تعطي مستخدماً باقة مجاناً (تجربة أو هدية).</li></ul></details></div>';
+    h+='<div class="plak">'+P.map(cardHTML).join('')
+    +'<div class="plac"><h4>إضافة باقة جديدة</h4><small>اختر نوعها، ثم عدّل تفاصيلها بعد الإنشاء.</small><div class="plf"><div><label>الرمز (لاتيني)</label><input id="apnc" placeholder="vip_seller" maxlength="30"></div><div><label>النوع</label><select id="apnk"><option value="listing">بائع: إعلانات وممتاز</option><option value="store">تاجر: متجر وبانر</option><option value="banner_home">بانر الصفحة الرئيسية</option><option value="banner_section">بانر داخل قسم</option></select></div><div class="w"><label>الاسم</label><input id="apnn" maxlength="60"></div></div><button type="button" class="plbt" onclick="AP_new()">إنشاء</button></div></div>';
+  }else if(AP.tab==='grant'){
+    var opts=AP.plans.filter(function(p){return p.kind!=='free'}).map(function(p){return '<option value="'+p.id+'" data-d="'+(p.days||'')+'" data-k="'+p.kind+'">'+eh(p.name)+'</option>'}).join('');
+    h+='<div class="plac"><h4>منح باقة لمستخدم</h4><small>للتجربة أو الهدية أو بعد دفع خارج التطبيق. تُفعَّل فوراً ويظهر أثرها عند المستخدم مباشرة.</small>'
+     +'<div class="apf"><label for="agu">المستخدم</label><input id="agu" dir="ltr" placeholder="البريد أو رقم الهاتف أو رقم العضوية"><small>يجب أن يطابق حساباً واحداً فقط.</small></div>'
+     +'<div class="apf"><label for="agp">الباقة</label><select id="agp" onchange="AP_gsel()">'+opts+'</select></div>'
+     +'<div class="apf" id="agcw" style="display:none"><label for="agc">القسم</label><select id="agc">'+catOpts()+'</select><small>البانر يظهر في هذا القسم فقط.</small></div>'
+     +'<div class="apf"><label for="agd">المدة (أيام)</label><input id="agd" type="number" min="1" inputmode="numeric"></div>'
+     +'<div class="apf"><label for="agn">ملاحظة (اختياري)</label><input id="agn" maxlength="200"></div>'
+     +'<button type="button" class="plbt" onclick="AP_grant()">منح الباقة</button><span id="apmg" class="plpill" style="display:none;margin-inline-start:8px"></span></div>';
+  }else if(AP.tab==='pay'){
+    var q=AP.pay||{};
+    h+='<div class="plac"><h4>بيانات الدفع التي تظهر للمستخدمين</h4><small>تظهر في نافذة الاشتراك. بدون رقم CCP لا يستطيع أحد إرسال طلب.</small>'
+     +'<div class="apf"><label for="apcc">رقم حساب CCP</label><input id="apcc" dir="ltr" value="'+eh(q.ccp||'')+'" maxlength="60"></div>'
+     +'<div class="apf"><label for="apcn">الاسم على الحساب</label><input id="apcn" value="'+eh(q.name||'')+'" maxlength="80"></div>'
+     +'<div class="apf"><label for="apcm">ملاحظة تحت الرقم (اختياري)</label><textarea id="apcm" rows="2" maxlength="300">'+eh(q.note||'')+'</textarea><small>مثال: اكتب اسمك الكامل في وصل الدفع.</small></div>'
+     +'<button type="button" class="plbt" onclick="AP_pay()">حفظ</button><span id="apmp" class="plpill" style="display:none;margin-inline-start:8px"></span></div>';
   }else{
-    var p=AP.pay||{};
-    h+='<div class="plac"><h4>بيانات الدفع التي تظهر للمستخدمين</h4><div class="plf"><div class="w"><label>رقم حساب CCP</label><input id="apcc" dir="ltr" value="'+eh(p.ccp||'')+'" maxlength="60"></div><div class="w"><label>الاسم على الحساب</label><input id="apcn" value="'+eh(p.name||'')+'" maxlength="80"></div><div class="w"><label>ملاحظة تظهر تحت الرقم (اختياري)</label><textarea id="apcm" rows="2" maxlength="300">'+eh(p.note||'')+'</textarea></div></div><button type="button" class="plbt" onclick="AP_pay()">حفظ</button><span id="apmp" class="plpill" style="display:none;margin-inline-start:8px"></span></div>';
+    var c=AP.cfg||{};
+    h+='<div class="plac"><h4>الإعدادات العامة</h4>'
+     +'<div class="apf"><label for="acf1">فرض حدود الباقات</label><select id="acf1"><option value="1"'+(c.enforce?' selected':'')+'>مفعّل (موصى به)</option><option value="0"'+(c.enforce?'':' selected')+'>متوقف مؤقتاً</option></select><small>عند التوقف يستطيع الجميع النشر وتمييز الإعلانات بلا حد. استعمله للطوارئ فقط.</small></div>'
+     +'<div class="apf"><label for="acf2">ربط بانرات الأقسام بالباقة</label><select id="acf2"><option value="1"'+(c.gate_banners?' selected':'')+'>مفعّل: يحتاج المعلن باقة</option><option value="0"'+(c.gate_banners?'':' selected')+'>متوقف: البانر مفتوح للجميع</option></select><small>عند التفعيل لا يرفع المستخدم بانراً إلا إن اشترك بباقة تسمح له.</small></div>'
+     +'<button type="button" class="plbt" onclick="AP_cfg()">حفظ</button><span id="apmc" class="plpill" style="display:none;margin-inline-start:8px"></span></div>';
   }
   apBody(h);
 }
-function flash(id,t,bad){var e=$(id);if(!e)return;e.style.display='inline-block';e.textContent=t;e.className='plpill'+(bad?' rejected':' active');setTimeout(function(){if(e)e.style.display='none'},2500)}
-window.AP_save=function(id,k){
-  var g=function(x){return ($(x)||{}).value},n=function(x){var v=g(x);return v===''||v==null?null:Math.round(+v)};
-  var o={id:id,name:g('apn'+id),tagline:g('apt'+id),price:n('app'+id),days:n('apd'+id),max_ads:n('apa'+id)||0,max_featured:n('apf'+id)||0,featured_days:n('apfd'+id)||7,banner_slots:n('apb'+id)||0,banner_secs:n('aps'+id)||4,has_store:g('apst'+id)==='1',perks:(g('app2'+id)||'').split('\n').map(function(x){return x.trim()}).filter(Boolean),sort:n('apso'+id)||0};
-  if(k!=='free')o.active=g('apac'+id)==='1';
-  sbRpc('admin_plan_save',{p:o}).then(function(){flash('apm'+id,'تم الحفظ ✓')},function(e){flash('apm'+id,msg(e),1)});
+function flash(id,t,bad){var e=$(id);if(!e)return;e.style.display='inline-block';e.textContent=t;e.className='plpill'+(bad?' rejected':' active');setTimeout(function(){if(e&&!bad)e.style.display='none'},2500)}
+function savePlan(o,id,after){
+  sbRpc('admin_plan_save',{p:o}).then(function(){
+    var p=AP.plans.filter(function(x){return x.id===id})[0];if(p)Object.keys(o).forEach(function(k){if(k!=='id')p[k]=o[k]});
+    delete AP.dirty[id];if(after)after();
+  },function(e){flash('apm'+id,msg(e),1)});
+}
+window.AP_save=function(id){
+  var p=AP.plans.filter(function(x){return x.id===id})[0];if(!p)return;var o=apRead(p);
+  if(o.name.length<2){flash('apm'+id,'اكتب اسم الباقة',1);return}
+  if(o.price!=null&&o.price<0){flash('apm'+id,'السعر غير صحيح',1);return}
+  if(o.days!=null&&o.days<1){flash('apm'+id,'المدة غير صحيحة',1);return}
+  savePlan(o,id,function(){var hw=document.querySelector('#apc'+id+' .aphw');if(hw)hw.innerHTML=headHTML(p)+'<div class="apar">▲ إغلاق</div>';var v=$('apv'+id);if(v)v.innerHTML=prevHTML(p);flash('apm'+id,'تم الحفظ ✓')});
+};
+window.AP_toggle=function(id){
+  var p=AP.plans.filter(function(x){return x.id===id})[0];if(!p)return;var nv=!p.active;
+  var go=function(){sbRpc('admin_plan_save',{p:{id:id,active:nv}}).then(function(){p.active=nv;apPaint();toast(nv?'تم تفعيل الباقة':'تم تعطيل الباقة')},function(e){toast(msg(e))})};
+  if(!nv)try{ask2({t:'تعطيل الباقة؟',m:'لن تظهر للمستخدمين الجدد ولن تُباع. المشتركون الحاليون يبقون حتى انتهاء مدتهم.',yes:'نعم، عطّل',no:'رجوع',ok:go})}catch(e){go()}else go();
 };
 window.AP_new=function(){
   var o={code:($('apnc').value||'').trim(),kind:$('apnk').value,name:($('apnn').value||'').trim()};
-  sbRpc('admin_plan_save',{p:o}).then(function(){plAdmin()},function(e){toast(/bad_code/.test(e.message)?'الرمز: حروف لاتينية صغيرة وأرقام و _':/bad_name/.test(e.message)?'اكتب الاسم':msg(e))});
+  sbRpc('admin_plan_save',{p:o}).then(function(){plAdmin();toast('تم إنشاء الباقة. عدّل تفاصيلها الآن')},function(e){toast(/bad_code/.test(e.message)?'الرمز: حروف لاتينية صغيرة وأرقام و _':/bad_name/.test(e.message)?'اكتب الاسم':/duplicate|unique/.test(e.message)?'هذا الرمز مستخدم':msg(e))});
 };
 window.AP_pay=function(){
-  sbRpc('admin_pay_set',{p_ccp:$('apcc').value,p_name:$('apcn').value,p_note:$('apcm').value}).then(function(){flash('apmp','تم الحفظ ✓')},function(e){flash('apmp',msg(e),1)});
+  sbRpc('admin_pay_set',{p_ccp:$('apcc').value,p_name:$('apcn').value,p_note:$('apcm').value}).then(function(){AP.pay={ccp:$('apcc').value.trim(),name:$('apcn').value.trim(),note:$('apcm').value.trim()};flash('apmp','تم الحفظ ✓')},function(e){flash('apmp',msg(e),1)});
+};
+window.AP_cfg=function(){
+  var e=+$('acf1').value,g=+$('acf2').value;
+  var go=function(){sbRpc('admin_plans_cfg',{p_enforce:e,p_gate_banners:g}).then(function(){AP.cfg={enforce:e,gate_banners:g};flash('apmc','تم الحفظ ✓')},function(x){flash('apmc',msg(x),1)})};
+  if(!e)try{ask2({t:'إيقاف فرض الحدود؟',m:'سيتمكن الجميع من النشر بلا حد حتى تعيده.',yes:'نعم، أوقف',no:'رجوع',ok:go})}catch(x){go()}else go();
+};
+window.AP_gsel=function(){var o=$('agp').selectedOptions[0];if(!o)return;$('agd').value=o.getAttribute('data-d')||'';$('agcw').style.display=o.getAttribute('data-k')==='banner_section'?'block':'none'};
+window.AP_grant=function(){
+  var o=$('agp').selectedOptions[0];if(!o)return;
+  sbRpc('admin_sub_grant',{p_user:$('agu').value,p_plan:+o.value,p_days:+$('agd').value||null,p_note:$('agn').value||null,p_cat:o.getAttribute('data-k')==='banner_section'?($('agc').value||null):null}).then(function(r){flash('apmg','تم منح الباقة لـ '+(r&&r.name||'المستخدم')+' ✓');$('agu').value=''},function(e){
+    var m=String(e.message||'');flash('apmg',/user_not_found/.test(m)?'لا يوجد مستخدم بهذه البيانات':/user_ambiguous/.test(m)?'البيانات تطابق أكثر من مستخدم':/days_required/.test(m)?'حدّد المدة بالأيام':/bad_cat/.test(m)?'اختر القسم':/user_required/.test(m)?'اكتب بيانات المستخدم':msg(e),1)});
 };
 window.AP_proof=function(id){
   var box=$('plPf'+id),s=(AP.subs||[]).filter(function(x){return x.id===id})[0];if(!box||!s||!s.proof_path)return;
@@ -24031,8 +24141,9 @@ window.AP_proof=function(id){
   },function(){box.innerHTML='<small>تعذّر تحميل الصورة</small>'});
 };
 function review(id,a,r,d){return sbRpc('admin_sub_review',{p_id:id,p_action:a,p_reason:r||null,p_days:d||null})}
-window.AP_ok=function(id,days){
-  var go=function(){review(id,'approve',null,null).then(function(){toast('تم التفعيل ✓');plAdmin()},function(e){toast(/days_required/.test(e.message)?'حدّد مدة الباقة أولاً':msg(e))})};
+window.AP_ok=function(id){
+  var d=+(($('apdy'+id)||{}).value)||null;
+  var go=function(){review(id,'approve',null,d).then(function(){toast('تم التفعيل ✓');plAdmin()},function(e){toast(/days_required/.test(e.message)?'حدّد مدة التفعيل':msg(e))})};
   try{ask2({t:'تأكيد الدفع؟',m:'تأكد أنك استلمت المبلغ وراجعت الإثبات. سيُفعَّل الاشتراك فوراً.',yes:'نعم، فعّل',no:'رجوع',ok:go})}catch(e){go()}
 };
 window.AP_no=function(id){
