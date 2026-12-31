@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="sd-build" content="2026-12-31-319"><script>/* ===== v286: عزل بيانات كل حساب على الجهاز (خزنة لكل حساب + تفريغ عند الخروج/التبديل) ===== */
+<meta charset="utf-8"><meta name="sd-build" content="2026-12-31-320"><script>/* ===== v286: عزل بيانات كل حساب على الجهاز (خزنة لكل حساب + تفريغ عند الخروج/التبديل) ===== */
 (function(){
 var LS,SS;try{LS=window.localStorage;LS.getItem('x');SS=Storage.prototype}catch(e){return}
 var _get=SS.getItem,_set=SS.setItem,_rem=SS.removeItem;
@@ -23988,7 +23988,7 @@ var FD={
 function ready(p){return p.kind==='free'||(p.price!=null&&p.days!=null)}
 function apTabs(){
   var pend=(AP.plans||[]).reduce(function(a,p){return a+(p.subs_pending||0)},0);
-  return '<div class="plch">'+[['subs','طلبات الاشتراك'+(pend?' ('+pend+')':'')],['plans','الباقات'],['grant','منح باقة'],['pay','بيانات الدفع'],['cfg','الإعدادات']].map(function(t){return '<button type="button" class="'+(AP.tab===t[0]?'on':'')+'" onclick="AP_tab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
+  return '<div class="plch">'+[['subs','طلبات الاشتراك'+(pend?' ('+pend+')':'')],['plans','الباقات'],['grant','منح باقة'],['pay','💳 رقم CCP'],['cfg','الإعدادات']].map(function(t){return '<button type="button" class="'+(AP.tab===t[0]?'on':'')+'" onclick="AP_tab(\''+t[0]+'\')">'+t[1]+'</button>'}).join('')+'</div>';
 }
 window.plAdmin=function(){
   apBody('<div class="plac">جاري التحميل…</div>');
@@ -24046,6 +24046,7 @@ window.AP_dirty=function(id){
 };
 function apPaint(){
   var h=apTabs();
+  if(AP.pay&&!String(AP.pay.ccp||'').trim()&&AP.tab!=='pay')h+='<div class="plac" style="border:1.5px solid #f59e0b;background:rgba(245,158,11,.12)"><h4 style="color:#fbbf24">⚠️ رقم CCP الخاص بك غير مُدخل</h4><small>بدونه لا يرى المشتركون أين يدفعون. اضغط الزر وأدخل رقمك ثم احفظ.</small><br><button type="button" class="plbt" style="margin-top:8px" onclick="AP_tab(\'pay\')">أدخل رقم CCP الآن</button></div>';
   if(AP.tab==='subs'){
     h+='<div class="plch">'+[['pending','بانتظار'],['active','فعّالة'],['rejected','مرفوضة'],['','الكل']].map(function(x){return '<button type="button" class="'+(AP.st===x[0]?'on':'')+'" onclick="AP_st(\''+x[0]+'\')">'+x[1]+'</button>'}).join('')+'</div><div class="plak">';
     if(!AP.subs.length)h+='<div class="plac">لا توجد طلبات في هذه القائمة.</div>';
