@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Souk DZ</title>
+<style>body{margin:0;background:#070a0f;color:#e6edf5;font:16px/1.9 Tajawal,system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif}main{max-width:720px;margin:0 auto;padding:22px 18px 60px}h1{font-size:24px;margin:0 0 4px;color:#fff}h2{font-size:18px;margin:26px 0 6px;color:#ffb347}p,li{margin:0 0 8px;color:#cfdbe8}ul{padding-inline-start:22px;margin:0 0 8px}small{color:#8fa3b8}nav{margin-bottom:18px}nav a{color:#5fb0ff;margin-inline-end:16px;text-decoration:none;font-weight:700}.b{color:#ff9f1c;font-weight:900;font-size:13px;letter-spacing:.5px}</style></head><body><main>
+<div class="b">SoukDz</div><nav><a href="?p=privacy">سياسة الخصوصية</a><a href="?p=terms">شروط الاستخدام</a><a href="./">العودة للتطبيق</a></nav><div id="o">…</div></main>
+<script>
+(function(){
+var U='https://aanqhjfhtcavnfvbokhz.supabase.co',K='sb_publishable_JC38I-Nyao9rFdeG5ETvmQ_crJ6fHZV';
+var k=(new URLSearchParams(location.search).get('p')==='terms')?'terms':'privacy',o=document.getElementById('o');
+function el(t,x){var e=document.createElement(t);e.textContent=x;return e}
+fetch(U+'/rest/v1/rpc/policy_get',{method:'POST',headers:{'apikey':K,'Authorization':'Bearer '+K,'Content-Type':'application/json'},body:JSON.stringify({p_key:k})}).then(function(r){return r.json()}).then(function(d){
+ o.textContent='';
+ if(!d||!d.body){o.appendChild(el('p','هذه الصفحة غير متاحة حالياً.'));return}
+ document.title=d.title+' - Souk DZ';o.appendChild(el('h1',d.title));
+ try{o.appendChild(el('small','الإصدار '+d.version+' · '+new Date(d.published_at).toLocaleDateString('ar')))}catch(e){}
+ var ul=null;String(d.body).split('\n').forEach(function(l){
+  if(/^- /.test(l)){if(!ul){ul=document.createElement('ul');o.appendChild(ul)}ul.appendChild(el('li',l.slice(2)));return}
+  ul=null;if(/^## /.test(l))o.appendChild(el('h2',l.slice(3)));else if(l.trim())o.appendChild(el('p',l))});
+}).catch(function(){o.textContent='تعذّر التحميل. تحقق من الاتصال وأعد المحاولة.'});
+})();
+</script></body></html>
