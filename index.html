@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="sd-build" content="2026-12-31-320"><script>/* ===== v286: عزل بيانات كل حساب على الجهاز (خزنة لكل حساب + تفريغ عند الخروج/التبديل) ===== */
+<meta charset="utf-8"><meta name="sd-build" content="2027-01-01-321"><script>/* ===== v286: عزل بيانات كل حساب على الجهاز (خزنة لكل حساب + تفريغ عند الخروج/التبديل) ===== */
 (function(){
 var LS,SS;try{LS=window.localStorage;LS.getItem('x');SS=Storage.prototype}catch(e){return}
 var _get=SS.getItem,_set=SS.setItem,_rem=SS.removeItem;
@@ -22219,7 +22219,7 @@ closeM=window.closeM=function(){
 <script id="sbw305js">
 (function(){
 if(window.__sbw305)return;window.__sbw305=1;
-var SBW={c:{},pos:{},seen:{},q:{},tm:0,nt:0,cat:null,tk:0},SND=false;
+var SBW={c:{},pos:{},clk:{},seen:{},q:{},tm:0,nt:0,cat:null,tk:0},SND=false;
 function URLB(p){return SB.url+'/storage/v1/object/public/section-banners/'+p}
 function okCat(c){return typeof c==='string'&&/^[a-z0-9_]{1,30}$/.test(c)}
 function A(){return typeof L==='undefined'||L==='ar'}
@@ -22266,6 +22266,15 @@ function mount(){
   paint(ct,true);
   if(wantFresh(d))fetchCat(ct);
 }
+function slideMs(b){return Math.max(2000,Math.min(60000,(+b.secs||5)*1000))}
+/* عند العودة إلى قسم: نكمل الدوران من حيث يجب أن يكون حسب الساعة، لا من البداية */
+function resumeAt(cat,d){
+  var c=SBW.clk[cat],it=d.items,n=it&&it.length;
+  if(!c||!n||n<2||c.v!==d.ver||c.i>=n||Date.now()-c.t>21600000)return null;
+  var left=c.ms-(Date.now()-c.t),i=c.i,g=0;
+  while(left<=0&&g++<2000){i=(i+1)%n;left+=slideMs(it[i])}
+  return {i:i,rem:Math.max(400,left)};
+}
 function paint(cat,reset){
   if(SBW.cat!==cat)return;
   var app=inApp(),chip=document.getElementById('sqc');if(!app||!chip)return;
@@ -22291,8 +22300,9 @@ function paint(cat,reset){
   });
   if(n>1){var dots=el('div','sqdots','');for(var k=0;k<n;k++)dots.appendChild(el('i',''));w.appendChild(dots)}
   app.insertBefore(w,chip);
-  var p=SBW.pos[cat];if(p==null||p>=n)p=SBW.pos[cat]=n>1?Math.floor(Math.random()*n):0;
-  activate(cat,p,true);
+  var rs=resumeAt(cat,d),p,rem=null;
+  if(rs){p=rs.i;rem=rs.rem}else{p=SBW.pos[cat];if(p==null||p>=n)p=SBW.pos[cat]=n>1?Math.floor(Math.random()*n):0}
+  activate(cat,p,true,rem);
 }
 function loadImg(s,b){
   if(s.getAttribute('data-l'))return;s.setAttribute('data-l','1');
@@ -22319,7 +22329,7 @@ function vStart(s,b){
   var m=el('button','sqmute','🔇');m.type='button';m.setAttribute('aria-label','sound');s.appendChild(m);
   try{var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}
 }
-function activate(cat,i,first){
+function activate(cat,i,first,rem){
   var w=document.getElementById('sqw');if(!w||w.getAttribute('data-c')!==cat||SBW.cat!==cat)return;
   var d=SBW.c[cat],it=d.items,n=it.length;if(!n)return;
   var slides=w.querySelectorAll('.sqs');
@@ -22338,8 +22348,9 @@ function activate(cat,i,first){
     view(b);
     var nx=(i+1)%n;if(n>1)loadImg(slides[nx],it[nx]);
     if(n>1){
-      var ms=Math.max(2000,Math.min(60000,(+b.secs||5)*1000));
-      clearTimeout(SBW.tm);SBW.tm=setTimeout(function(){step(cat)},ms);
+      var ms=slideMs(b);
+      SBW.clk[cat]={i:i,v:d.ver,ms:ms,t:Date.now()-(rem!=null?Math.max(0,ms-rem):0)};
+      clearTimeout(SBW.tm);SBW.tm=setTimeout(function(){step(cat)},rem!=null?Math.max(300,rem):ms);
     }
   };
   if(first&&!s.getAttribute('data-ok'))ready(s,go);else ready(s,go);
@@ -22400,7 +22411,28 @@ document.addEventListener('click',function(ev){
 },true);
 /* ---------- ربط الرسم ---------- */
 var _d=draw;
-draw=function(only){var r=_d.apply(this,arguments);try{mount()}catch(e){console.error(e)}return r};
+draw=function(only){
+  /* نحتفظ بعنصر البنر الحيّ نفسه عبر إعادة رسم القسم (نفس القسم، بلا بحث): لا إعادة بناء ولا إعادة مؤقت ولا وميض */
+  var keep=null;
+  try{
+    var q0=document.getElementById('q'),s0=q0&&q0.value&&q0.value.trim(),c0=null;try{c0=cat}catch(e){}
+    var k0=document.getElementById('sqc'),w0=document.getElementById('sqw');
+    if(k0&&c0&&c0===SBW.cat&&!s0&&k0.getAttribute('data-c')===c0&&(!w0||w0.getAttribute('data-c')===c0))keep={k:k0,w:w0};
+  }catch(e){}
+  var r=_d.apply(this,arguments);
+  try{
+    if(keep){
+      var ap=inApp(),c1=null;try{c1=cat}catch(e){}
+      if(ap&&c1===SBW.cat&&!document.getElementById('sqc')){
+        ap.insertBefore(keep.k,ap.firstChild);if(keep.w)ap.insertBefore(keep.w,keep.k);
+        ap.classList.remove('pgfade');
+        var v0=keep.w&&keep.w.querySelector('.sqs.on video');if(v0){try{var pr=v0.play();if(pr&&pr.catch)pr.catch(function(){})}catch(e){}}
+      }
+    }
+  }catch(e){console.error(e)}
+  try{mount()}catch(e){console.error(e)}
+  return r;
+};
 try{mount()}catch(e){}
 
 /* =================== المستخدم: إعلان في أعلى القسم =================== */
