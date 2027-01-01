@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="sd-build" content="2027-01-01-324"><script>/* ===== v286: عزل بيانات كل حساب على الجهاز (خزنة لكل حساب + تفريغ عند الخروج/التبديل) ===== */
+<meta charset="utf-8"><meta name="sd-build" content="2027-01-01-328"><script>/* ===== v286: عزل بيانات كل حساب على الجهاز (خزنة لكل حساب + تفريغ عند الخروج/التبديل) ===== */
 (function(){
 var LS,SS;try{LS=window.localStorage;LS.getItem('x');SS=Storage.prototype}catch(e){return}
 var _get=SS.getItem,_set=SS.setItem,_rem=SS.removeItem;
@@ -6915,8 +6915,8 @@ function stCoverHTML(s,cls){
   return '<span class="shcover '+(cls||'')+'">'+def+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>';
 }
 function stLogoHTML(s,cls){
-  var u=stMedia(s.logo_path),l=Array.from(String(s.name||'م').trim())[0]||'م';
-  return '<span class="shlogo '+(cls||'')+'"><em>'+esc(l).toUpperCase()+'</em>'+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</span>';
+  var u=stMedia(s.logo_path),g0=u?'':sbPhoto(s.photo),l=Array.from(String(s.name||'م').trim())[0]||'م';
+  return '<span class="shlogo '+(cls||'')+'"><em>'+esc(l).toUpperCase()+'</em>'+((u||g0)?'<img src="'+esc(u||g0)+'" alt="" loading="lazy" decoding="async"'+(g0?' referrerpolicy="no-referrer"':'')+' onerror="this.remove()">':'')+'</span>';
 }
 function shCard(s){
   var id=stId(s.id);
@@ -7513,7 +7513,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)inPo
 
 /* ---------- الرسائل ---------- */
 function chRows(l){
-  return l.length?l.map(function(c,i){var o=c.other||{};return '<button type="button" class="shthread'+(c.unread?' new':'')+'" onclick="chPick('+i+')">'+stLogoHTML({name:o.name,logo_path:o.logo_path})+'<span><b dir="auto">'+esc(o.name)+'</b><small dir="auto">'+(c.mine_last?'أنت: ':'')+esc(c.last_body)+'</small></span>'+(c.unread?'<i>'+(+c.unread)+'</i>':'')+'</button>'}).join(''):'<div class="shload">لا توجد رسائل بعد</div>';
+  return l.length?l.map(function(c,i){var o=c.other||{};return '<button type="button" class="shthread'+(c.unread?' new':'')+'" onclick="chPick('+i+')">'+stLogoHTML({name:o.name,logo_path:o.logo_path,photo:o.photo})+'<span><b dir="auto">'+esc(o.name)+'</b><small dir="auto">'+(c.mine_last?'أنت: ':'')+esc(c.last_body)+'</small></span>'+(c.unread?'<i>'+(+c.unread)+'</i>':'')+'</button>'}).join(''):'<div class="shload">لا توجد رسائل بعد</div>';
 }
 function chFill(boxId){
   var my=++IN.seq;
@@ -7755,7 +7755,7 @@ function chAgo(v){
   if(s<604800)return 'منذ '+Math.floor(s/86400)+' أيام';
   return chDate(v).toLocaleDateString('fr-FR',{timeZone:'Africa/Algiers',day:'2-digit',month:'2-digit'});
 }
-function chAva(o,cls){return stLogoHTML({name:(o&&o.name)||'؟',logo_path:o&&o.logo_path},cls)}
+function chAva(o,cls){return stLogoHTML({name:(o&&o.name)||'؟',logo_path:o&&o.logo_path,photo:o&&o.photo},cls)}
 function chThumb(a,cls){
   var u=a&&a.ok?chImgs(a)[0]:'';
   return '<span class="'+cls+'">'+ic('bag',20)+(u?'<img src="'+esc(u)+'" alt="" loading="lazy" decoding="async" onerror="this.remove()">':'')+'</span>';
@@ -7835,7 +7835,7 @@ chShow=function(c){
 };
 function chWho(o){
   var c=CH.c,e=$('chWho');if(!c||!e||!o)return;c.other=o;
-  var sig=(o.name||'')+'|'+(o.logo_path||'')+'|'+(o.store_id||'');if(e._h===sig)return;e._h=sig;
+  var sig=(o.name||'')+'|'+(o.logo_path||'')+'|'+(o.photo||'')+'|'+(o.store_id||'');if(e._h===sig)return;e._h=sig;
   e.innerHTML=chAva(o,'chbav')+'<span class="sttitle"><b dir="auto">'+esc(o.name||'محادثة')+'</b><small>'+(o.store_id?'متجر · اضغط لعرضه':'مستخدم في SoukDz')+'</small></span>';
 }
 function chStoreGo(){
@@ -17709,123 +17709,15 @@ function prevSend(){
   chPaint(true);chPump(c);
 }
 
-/* ---------- تسجيل الصوت ---------- */
-var REC=null,RMT=[['audio/webm;codecs=opus','audio/webm','webm'],['audio/webm','audio/webm','webm'],['audio/mp4','audio/mp4','m4a'],['audio/ogg;codecs=opus','audio/ogg','ogg']];
-function recUI(mode){
-  var f=document.querySelector('#md .chform'),r=g('chRecBar');if(!f)return;
-  if(!mode){if(r)r.remove();f.hidden=false;return}
-  if(!r){r=document.createElement('div');r.id='chRecBar';r.className='chrec';f.parentNode.insertBefore(r,f.nextSibling)}
-  f.hidden=true;
-  if(mode==='proc')r.innerHTML='<span class="chrh" style="text-align:center">جارٍ تجهيز التسجيل…</span>';else if(mode==='rec')r.innerHTML='<button type="button" class="chrx" data-act="recx" aria-label="إلغاء التسجيل">🗑</button><span class="chrd"><i></i><b id="chRecT">0:00</b></span><span class="chrh">جارٍ التسجيل…</span><button type="button" class="chsendb" data-act="recstop" aria-label="إنهاء التسجيل"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg></button>';
-  else r.innerHTML='<button type="button" class="chrx" data-act="recx" aria-label="حذف التسجيل">🗑</button>'+audioHtml('',REC.dur,REC.prev,'')+'<button type="button" class="chsendb" data-act="recsend" aria-label="إرسال الرسالة الصوتية"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="transform:scaleX(-1)"><path d="M20.9 3.2 3.6 10.1c-1 .4-.9 1.8.1 2.1l6.4 1.7 1.7 6.4c.3 1 1.7 1.1 2.1.1l6.9-17.3c.3-.7-.2-1.2-.9-.9z"/></svg></button>';
-}
-function recCleanup(){
-  if(!REC)return;clearInterval(REC.iv);
-  try{if(REC.mr&&REC.mr.state!=='inactive'){REC.mr.onstop=null;REC.mr.stop()}}catch(e){}
-  try{REC.st&&REC.st.getTracks().forEach(function(t){t.stop()})}catch(e){}
-  if(REC.prev&&!REC.sent){try{URL.revokeObjectURL(REC.prev)}catch(e){}}
-  REC=null;recUI(null);
-}
-function recStart(){
-  var c=CH.c;if(!c||REC)return;
-  if(c.q.some(function(x){return x.state==='fail'})){sbState('هناك رسالة لم تُرسل. اضغط عليها للإعادة أولاً','bad');return}
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toastc('هذا المتصفح لا يدعم تسجيل الصوت');return}
-  if(!window.isSecureContext){toastc('تسجيل الصوت يحتاج اتصالاً آمنًا');return}
-  auStop();
-  navigator.mediaDevices.getUserMedia({audio:{channelCount:{ideal:1},sampleRate:{ideal:48000},echoCancellation:{ideal:true},noiseSuppression:{ideal:true},autoGainControl:{ideal:true}}}).then(function(st){
-    if(CH.c!==c||!g('shMsgs')){st.getTracks().forEach(function(t){t.stop()});return}
-    var pick=null;try{pick=RMT.filter(function(m){return MediaRecorder.isTypeSupported(m[0])})[0]}catch(e){}
-    var mr;try{try{mr=pick?new MediaRecorder(st,{mimeType:pick[0],audioBitsPerSecond:96000}):new MediaRecorder(st,{audioBitsPerSecond:96000})}catch(e0){mr=pick?new MediaRecorder(st,{mimeType:pick[0]}):new MediaRecorder(st)}}catch(e){st.getTracks().forEach(function(t){t.stop()});toastc('تعذر بدء التسجيل على هذا الجهاز');return}
-    var mt=pick||RMT.filter(function(m){return (mr.mimeType||'').indexOf(m[1])===0})[0]||RMT[0];
-    REC={mr:mr,st:st,chunks:[],t0:Date.now(),mime:mt[1],ext:mt[2],dur:0};
-    mr.ondataavailable=function(e){if(e.data&&e.data.size&&REC)REC.chunks.push(e.data)};
-    mr.onstop=recDone;mr.onerror=function(){toastc('انقطع التسجيل');recStop()};
-    try{st.getAudioTracks()[0].onended=function(){if(REC&&REC.mr&&REC.mr.state==='recording')recStop()}}catch(e){}
-    mr.start(500);recUI('rec');
-    REC.iv=setInterval(function(){if(!REC)return;var s=(Date.now()-REC.t0)/1000,t=g('chRecT');if(t)t.textContent=fmtT(s);if(s>=MAXREC)recStop()},250);
-  },function(e){
-    var n=e&&e.name;
-    toastc(n==='NotAllowedError'||n==='SecurityError'?'تم رفض إذن الميكروفون. فعّله من إعدادات المتصفح ثم حاول مجددًا':n==='NotFoundError'?'لم يتم العثور على ميكروفون':'تعذر الوصول إلى الميكروفون');
-  });
-}
-function recStop(){if(REC&&REC.mr&&REC.mr.state==='recording'){REC.dur=Math.round((Date.now()-REC.t0)/1000);clearInterval(REC.iv);try{REC.mr.stop()}catch(e){recCleanup()}}}
-/* ---------- معالجة التسجيل: صيغة عالمية + فحص أنه ليس صامتًا ---------- */
-function rdBuf(b){return new Promise(function(res,rej){var f=new FileReader();f.onload=function(){res(f.result)};f.onerror=function(){rej(new Error('read'))};f.readAsArrayBuffer(b)})}
-function decodeAud(buf){
-  return new Promise(function(res,rej){
-    var C=window.AudioContext||window.webkitAudioContext;if(!C)return rej(new Error('noctx'));
-    var x;try{x=new C()}catch(e){return rej(e)}
-    var fin=false,done=function(v){if(fin)return;fin=true;try{x.close()}catch(e){}res(v)},fail=function(e){if(fin)return;fin=true;try{x.close()}catch(z){}rej(e||new Error('decode'))};
-    try{var p=x.decodeAudioData(buf,done,fail);if(p&&p.then)p.then(done,fail)}catch(e){fail(e)}
-  });
-}
-function mono16(ab){
-  /* تصفية ترددات فوق 6.8kHz ثم إعادة أخذ العينات إلى 16kHz: بدون ذلك يظهر تشويش (aliasing) في الأصوات */
-  return new Promise(function(res,rej){
-    var O=window.OfflineAudioContext||window.webkitOfflineAudioContext;if(!O)return rej(new Error('nooffline'));
-    try{
-      var sr=ab.sampleRate||48000,oc=new O(1,Math.max(1,ab.length),sr),sn=oc.createBufferSource();sn.buffer=ab;
-      var last=sn;
-      if(sr>16000){for(var q=0;q<3;q++){var f=oc.createBiquadFilter();f.type='lowpass';f.frequency.value=6800;f.Q.value=.7071;last.connect(f);last=f}}
-      last.connect(oc.destination);sn.start(0);
-      var fin=function(buf){
-        var d=buf.getChannelData(0);if(sr===16000)return res(d);
-        var n=Math.max(1,Math.floor(d.length*16000/sr)),o=new Float32Array(n),k=sr/16000,i,p,j,t;
-        for(i=0;i<n;i++){p=i*k;j=Math.floor(p);t=p-j;o[i]=d[j]*(1-t)+(d[j+1]!==undefined?d[j+1]:d[j])*t}
-        res(o)};
-      oc.oncomplete=function(e){fin(e.renderedBuffer)};
-      var p0=oc.startRendering();if(p0&&p0.then)p0.then(fin,rej);
-    }catch(e){rej(e)}
-  });
-}
-function wavBlob(f){
-  var n=f.length,b=new ArrayBuffer(44+n*2),v=new DataView(b),i,o;
-  function w(o,t){for(var k=0;k<t.length;k++)v.setUint8(o+k,t.charCodeAt(k))}
-  w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
-  for(i=0,o=44;i<n;i++,o+=2){var x=Math.max(-1,Math.min(1,f[i]));v.setInt16(o,x<0?x*32768:x*32767,true)}
-  return new Blob([b],{type:'audio/wav'});
-}
-/* يرجع {blob,mime,ext,dur} أو يرفض بـ 'short' | 'silent' */
-function recProcess(r,b){
-  return rdBuf(b).then(decodeAud).then(function(ab){
-    if(!ab.duration||ab.duration<0.8)throw 'short';
-    return mono16(ab).then(function(f){
-      var pk=0,i;for(i=0;i<f.length;i++){var v=f[i]<0?-f[i]:f[i];if(v>pk)pk=v}
-      if(pk<0.004)throw 'silent';
-      var dur=Math.max(1,Math.round(ab.duration));
-      if(r.mime==='audio/mp4')return {blob:b,mime:r.mime,ext:r.ext,dur:dur};/* AAC يعمل على كل الأجهزة */
-      return {blob:wavBlob(f),mime:'audio/wav',ext:'wav',dur:dur};/* WebM/Ogg لا يعمل على آيفون → WAV عالمي */
-    });
-  },function(e){return {blob:b,mime:r.mime,ext:r.ext,dur:r.dur,raw:1}});/* المتصفح لا يفك الترميز: نُبقي الأصل */
-}
-function recDone(){
-  if(!REC)return;var r=REC;clearInterval(r.iv);try{r.st.getTracks().forEach(function(t){t.stop()})}catch(e){}
-  var b=new Blob(r.chunks,{type:r.mime});
-  if(r.dur<1||!b.size){toastc('التسجيل قصير جدًا');REC=null;recUI(null);return}
-  r.proc=1;recUI('proc');
-  recProcess(r,b).then(function(o){
-    if(REC!==r)return;/* أُلغي أثناء المعالجة */
-    if(o.blob.size>MAXB||o.blob.size<1500){toastc(o.blob.size>MAXB?'التسجيل كبير جدًا':'التسجيل قصير جدًا');REC=null;recUI(null);return}
-    r.blob=o.blob;r.mime=o.mime;r.ext=o.ext;r.dur=o.dur;r.proc=0;r.prev=URL.createObjectURL(o.blob);recUI('review');
-  },function(e){
-    if(REC!==r)return;REC=null;recUI(null);
-    toastc(e==='silent'?'لم يلتقط الميكروفون أي صوت. تأكد من الميكروفون وأعد التسجيل':'التسجيل قصير جدًا');
-  });
-}
-function recSend(){
-  var c=CH.c;if(!c||!REC||!REC.blob)return;
-  if(c.q.length>=MAXQ){toastc('انتظر حتى تُرسل الرسائل الحالية');return}
-  var r=REC;r.sent=1;REC=null;
-  qItem(c,{kind:'audio',mime:r.mime,ext:r.ext,blob:r.blob,prev:r.prev,dur:r.dur});
-  recUI(null);clearReply();chPaint(true);chPump(c);
-}
+/* التسجيل الصوتي أُزيل */
+var REC=null;function recUI(){}function recCleanup(){REC=null}function recStart(){}function recStop(){}function recSend(){}
 
 /* ---------- الواجهة: الشاشة والأزرار ---------- */
 var SVGPLUS='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
 var SVGMIC='<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v5a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V21h2v-3.1A7 7 0 0 0 19 11h-2z"/></svg>';
 function formMode(){
-  var t=g('shText'),s=g('shSendBtn'),m=g('chMic');if(!t||!s||!m)return;
-  var has=!!t.value.trim();if(has){s.style.removeProperty('display');m.style.setProperty('display','none','important')}else{m.style.removeProperty('display');s.style.setProperty('display','none','important')}
+  var t=g('shText'),s=g('shSendBtn');if(!t||!s)return;
+  s.style.removeProperty('display');s.disabled=!t.value.trim();
 }
 var _chGrow=chGrow;
 chGrow=function(){var r=_chGrow.apply(this,arguments);var t=g('shText');
@@ -17839,8 +17731,8 @@ function downBtn(){
 }
 function pinKey(c){return c.id?'c'+c.id:'n'+(c.ad||c.store||'')}
 var PH=null;
-function pinHidden(c){if(!PH){try{PH=JSON.parse(localStorage.getItem('sd_chpin')||'{}')||{}}catch(e){PH={}}}return !!PH[pinKey(c)]}
-function pinSet(c,v){pinHidden(c);if(v)PH[pinKey(c)]=1;else delete PH[pinKey(c)];var k=Object.keys(PH);if(k.length>200)delete PH[k[0]];try{localStorage.setItem('sd_chpin',JSON.stringify(PH))}catch(e){}}
+function pinHidden(c){if(!PH){try{PH=JSON.parse(localStorage.getItem('sd_chpin')||'{}')||{}}catch(e){PH={}}}return PH[pinKey(c)]!==2}
+function pinSet(c,v){pinHidden(c);PH[pinKey(c)]=v?1:2;var k=Object.keys(PH);if(k.length>200)delete PH[k[0]];try{localStorage.setItem('sd_chpin',JSON.stringify(PH))}catch(e){}}
 chPinPaint=function(){
   var c=CH.c,e=g('chPin');if(!c||!e)return;
   var a=c.pend||c.latest,h='';
@@ -17866,7 +17758,7 @@ chShow=function(c){
   var ta=g('shText'),sb=g('shSendBtn');
   if(!g('chAtt')){
     var att=document.createElement('button');att.type='button';att.id='chAtt';att.className='chatt';att.setAttribute('aria-label','إرفاق صورة أو فيديو');att.setAttribute('data-act','att');att.innerHTML=SVGPLUS;f.insertBefore(att,f.firstChild);
-    var mic=document.createElement('button');mic.type='button';mic.id='chMic';mic.className='chsendb chmic';mic.setAttribute('aria-label','تسجيل رسالة صوتية');mic.setAttribute('data-act','mic');mic.innerHTML=SVGMIC;f.appendChild(mic);
+    
     var pop=document.createElement('div');pop.id='chAttM';pop.className='chattm';pop.hidden=true;
     pop.innerHTML='<button type="button" data-act="pick" data-w="cam"><i>📷</i>كاميرا</button><button type="button" data-act="pick" data-w="vid"><i>🎥</i>تصوير فيديو</button><button type="button" data-act="pick" data-w="gal"><i>🖼</i>المعرض</button>';
     x.appendChild(pop);
@@ -17892,7 +17784,7 @@ document.addEventListener('click',function(ev){
   if(a==='mclose'){closeMenu();return}
   if(a==='att'){var m=g('chAttM');if(m)m.hidden=!m.hidden;return}
   if(a==='pick'){var w=t.getAttribute('data-w'),i=g(w==='cam'?'chFc':w==='vid'?'chFv':'chFg');g('chAttM').hidden=true;if(i)i.click();return}
-  if(a==='mic'){recStart();return}
+  if(a==='mic'){return}
   if(a==='recx'){recCleanup();return}
   if(a==='recstop'){recStop();return}
   if(a==='recsend'){recSend();return}
@@ -19461,7 +19353,7 @@ function ago(v){var d=Date.parse(v);if(!d)return '';var s=(Date.now()-d)/1000;if
 chRows=function(l){
   if(!l.length)return '<div class="msemp s7e">'+ic('chat',28)+'<b>'+(A()?'لا توجد محادثات بعد':'Aucune conversation')+'</b><small>'+(A()?'عندما يراسلك أحد أو تراسل بائعًا ستظهر المحادثة هنا':'Vos conversations apparaîtront ici')+'</small></div>';
   return '<div class="s7ch">'+l.map(function(c,i){var o=c.other||{},u=+c.unread||0;
-    return '<div class="s7r'+(u?' new':'')+'" data-i="'+i+'"><button type="button" class="s7ro" onclick="chPick('+i+')">'+stLogoHTML({name:o.name,logo_path:o.logo_path})
+    return '<div class="s7r'+(u?' new':'')+'" data-i="'+i+'"><button type="button" class="s7ro" onclick="chPick('+i+')">'+stLogoHTML({name:o.name,logo_path:o.logo_path,photo:o.photo})
      +'<span class="s7rt"><b dir="auto">'+esc(o.name||'')+'</b><small dir="auto">'+(c.mine_last?(A()?'أنت: ':'Vous: '):'')+esc(c.last_body||'')+'</small></span>'
      +'<span class="s7rm"><time>'+ago(c.last_at)+'</time>'+(u?'<i class="s7u">'+(u>99?'99+':u)+'</i>':'')+'</span></button>'
      +'<button type="button" class="s7dots" aria-label="more" onclick="chMenu('+i+')">'+'⋮'+'</button></div>'}).join('')+'</div>';
@@ -24291,6 +24183,62 @@ chShow=function(c){
 .ncx{width:26px;height:26px;background:transparent;opacity:.5;font-size:12px!important}
 .ncx:active{opacity:1}
 .ncsk i{height:62px;border-radius:16px;margin-bottom:6px}
+</style>
+<style id="st325">
+.s7 .s7top{padding:10px 14px 0}
+.s7prof{padding:6px 14px 0!important;gap:12px!important}
+.s7av{width:68px!important;height:68px!important;border-width:2px;box-shadow:0 0 0 2px #17331a!important}
+.s7inf{min-width:0}
+.s7nm{direction:rtl;unicode-bidi:isolate;text-align:start;font-size:18px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.s7view{margin-top:6px!important;height:32px!important;font-size:13px!important;padding:0 12px!important}
+.s7stats{gap:6px!important;padding:10px 14px!important}
+.s7stats>div{padding:8px 4px!important;border-radius:14px!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 6px!important}
+.s7stats i svg{width:18px;height:18px}
+.s7stats b{font-size:18px!important;line-height:1.2}
+.s7stats small{flex:0 0 100%;text-align:center;font-size:11.5px!important;margin-top:2px}
+.s7add{box-shadow:none!important;margin-bottom:10px!important}
+.s7tabs.mstabs{padding:0 14px 8px!important;gap:6px}
+.s7tabs button{flex:1 1 0!important;min-width:0;height:40px!important;line-height:1!important;font-size:14px!important;padding:0 8px!important;border-radius:20px!important;gap:5px!important}.s7tabs button svg{width:17px;height:17px;flex:none}
+.s7tabs button .s7b{animation:none!important;height:20px;min-width:20px;line-height:20px;font-size:11.5px}
+.s7 .hubg{gap:6px!important;margin-bottom:8px!important}
+.hubt{padding:8px 2px 6px!important;gap:3px!important;border-radius:14px!important}
+.hubt svg{width:20px;height:20px}
+.s7 .xtb{margin-bottom:10px}
+.s7 .xsb,.s7 .xsort{height:40px}
+.s7 .xsort{padding:0 12px}
+
+</style>
+<style id="ch326">
+.chx{background:#0d131a}
+.chbar{background:#141c26;border-bottom:1px solid #ffffff0d;padding-bottom:6px}
+.chpin{background:#141c26;border-bottom:1px solid #ffffff0d;padding:6px 10px}
+.chx>.chthread{background:#0d131a;padding:8px 10px 4px;-webkit-overflow-scrolling:touch}
+.chday{margin:14px 0 8px;font-size:11px;color:#6f8297}
+.chmw{background:#252f3b;border-radius:20px;max-width:80%}
+.chrow.me .chmw{background:linear-gradient(180deg,#2b95ff,#1a6df0)}
+.chcard{width:min(220px,72%);border-radius:16px;background:#1a2430;border-color:#ffffff10}
+.chcim{height:118px}
+.chform{background:#141c26;border-top:1px solid #ffffff0d;gap:6px;padding-top:7px}
+.chform textarea{background:#222d3a;border:0;border-radius:22px}
+.chform textarea:focus{border:0;box-shadow:0 0 0 1.5px #2492ff88}
+.chform .chatt{background:transparent;color:#3d9bff}
+.chform .chsendb{box-shadow:none}
+.chform .chsendb:disabled{background:transparent;color:#3d9bff55}
+.chform .chsendb:not(:disabled){background:linear-gradient(180deg,#2b95ff,#1a6df0);color:#fff}
+.chattm{background:#1c2632;border-color:#ffffff12}
+.chmeta{font-size:10.5px}
+.chlist .shthread{padding:9px 6px}
+.chbar,.chform,.chpin{-webkit-backdrop-filter:none;backdrop-filter:none}
+</style>
+<style id="ch327">
+.chx,.chx textarea,.chx input{font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Arabic',sans-serif}
+.chx p{margin:0}
+.chmw p,.chmw .chcap,.chcap{font-size:16px;line-height:1.6;font-weight:500;letter-spacing:0;text-rendering:optimizeSpeed;-webkit-font-smoothing:antialiased}
+.chform textarea{font-size:16px;font-weight:500;line-height:24px}
+.chwho .sttitle b{font-size:16.5px;font-weight:800}
+.chlmid b,.chlist .chlmid b{font-size:16px;font-weight:800}
+.chlmid small{font-size:13.5px;font-weight:500}
+.chmeta,.chday{font-weight:600}
 </style>
 </body>
 </html>
